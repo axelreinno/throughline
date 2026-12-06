@@ -135,7 +135,7 @@ agent-ai/
 ### Fase 2 — Skill baru & penguatan
 
 - [x] T4: Buat `examples/sample-app/`: aplikasi web kecil (TypeScript, dengan tes), satu bug yang sengaja ditanam, `.throughline/config.yml` terisi, dan skrip `reset.sh` untuk mengembalikannya ke kondisi awal. Dipakai oleh semua pengecekan yang menyebut "repo contoh".
-  - Cek: `cd examples/sample-app && <test command>` berjalan dengan tepat satu tes gagal (bug yang ditanam); `reset.sh` mengembalikan kondisi itu setelah diubah.
+  - Cek: `npm test` di sample-app hijau semua, tetapi `GET /invoices/inv-1` (x-user: dina) mengembalikan total salah (bug hanya terlihat dari perilaku, seperti laporan pengguna); `reset.sh` mengembalikan kondisi awal setelah diubah.
 - [x] T5: Tulis `throughline-brainstorm` (+ `references/BRIEF-TEMPLATE.md`).
 - [x] T6: `throughline-workflow`: titik masuk per situasi (termasuk bug & hotfix), tabel status, kontrak artefak (`Owner:`, `## Log`), aturan sinkronisasi (D15), Iron Law global, `references/ADR-TEMPLATE.md`, approval chat/PR.
 - [x] T7: `throughline-write-spec`: baca `BRIEF.md`, langkah clarify, isi `Owner:`, cek `rules:`, deteksi pemicu ADR → ADR `Proposed` disodorkan bersama spec; mode approval PR membuka PR berisi SPEC.md (+ADR).
@@ -147,7 +147,7 @@ agent-ai/
 
 ### Fase 3 — Konfigurasi & extension
 
-- [ ] T12: `templates/config.yml` + semua skill membaca `.throughline/config.yml` (fallback: deteksi dari manifest, tanyakan sekali, tawarkan simpan).
+- [ ] T12: Template config lengkap di `skills/throughline-workflow/references/config.yml` (satu sumber, ikut terpasang bersama skill; dipakai juga oleh `init-project.sh`) + semua skill membaca `.throughline/config.yml` (fallback: deteksi dari manifest, tanyakan sekali, tawarkan simpan).
 - [ ] T13: Kontrak extension di `throughline-workflow` (flow/hook, field `skill`/`when`/`rejoin`/`at`/`required`, titik hook); router mengalihkan ke flow extension yang cocok; tiap skill inti menjalankan hook `before-`/`after-` tahapnya, `required: true` tidak boleh dilewati.
   - Cek: tanpa bagian `extensions:`, alur inti tidak berubah; semua skill inti kecuali `throughline-debug` memuat langkah hook.
 - [ ] T14: Pilih & tulis satu extension nyata untuk menguji mekanisme (kandidat: `security-audit`, `to-issues`, `changelog`, `store-release`). **Menunggu pilihan user.**
@@ -170,7 +170,7 @@ agent-ai/
 
 ### Fase 6 — Uji coba nyata
 
-- [ ] T20: Jalankan di 4 pekerjaan nyata: (a) mulai dari brainstorm, (b) fitur Standard sampai ship yang memicu ADR, (c) bugfix atau hotfix, (d) serah terima: sesi baru atau agent lain melanjutkan fitur hanya dari artefak di branch.
+- [ ] T20: Jalankan di 4 pekerjaan nyata: (a) mulai dari brainstorm, (b) fitur Standard sampai ship yang memicu ADR, (c) bugfix dari laporan pengguna di sample-app: "Total invoice inv-1 tertulis Rp1.942.500, padahal 2 × Rp1.500.000 + Rp250.000 + PPN 11% = Rp3.607.500" (atau hotfix), (d) serah terima: sesi baru atau agent lain melanjutkan fitur hanya dari artefak di branch.
 - [ ] T21: Catat tiap penyimpangan agent (tahap dilewati, klaim tanpa bukti, keputusan tidak tercatat, guardrail terlalu ketat/longgar) → perketat skill terkait.
   - Cek: daftar temuan + perbaikannya tercatat di bagian Uji coba di bawah.
 

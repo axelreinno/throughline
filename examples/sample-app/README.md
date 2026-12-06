@@ -9,4 +9,4 @@ npm start     # http://localhost:3000, send the caller as an x-user header (dina
 
 Endpoints: `GET /health`, `GET /workspaces/:id/invoices`, `GET /invoices/:id`.
 
-This app intentionally ships with one bug, used to try `throughline-bugfix`. Leave it unfixed on `main`. After an experiment, run `./reset.sh` to restore the folder.
+This app intentionally ships with one bug that no test catches, used to try `throughline-bugfix` from a user's report. Leave it unfixed on `main`. After an experiment, run `./reset.sh` to restore the folder.
