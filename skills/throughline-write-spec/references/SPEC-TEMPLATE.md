@@ -1,8 +1,11 @@
 # <Title>
 
 Status: draft
+Owner: <name>
 Size: Micro | Standard | Large
 Stack: <web | backend | mobile | ai-app>, <framework>
+ADR: <ADR-NNNN (Proposed | Accepted), or —>
+Brief: <./BRIEF.md, or —>
 Date: <YYYY-MM-DD>
 
 ## Problem
