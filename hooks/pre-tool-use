@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""throughline guardrail, layer C: Claude Code PreToolUse hook.
+
+Denies force pushes, pushes to protected branches, skipping git hooks, editing secret
+files, and rm -rf outside the repository. Asks before deploy commands.
+Rules can be turned off per project with guardrails.forbidden in .throughline/config.yml.
+"""
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "throughline-workflow", "scripts"))
+from tl_config import get, load  # noqa: E402
+
+SECRET_FILE = re.compile(r"(^|/)(\.env(\.(?!example$|sample$|template$)[^/]+)?|[^/]+\.pem|[^/]+\.key|id_rsa|id_ed25519)$")
+DEPLOY = re.compile(
+    r"\b(vercel\b.*--prod|netlify\s+deploy\b.*--prod|fly(ctl)?\s+deploy|firebase\s+deploy|kubectl\s+(apply|delete|rollout)|"
+    r"helm\s+(install|upgrade)|terraform\s+apply|pulumi\s+up|eas\s+submit|fastlane\b|gcloud\b.*\bdeploy|"
+    r"serverless\s+deploy|sls\s+deploy|git\s+push\s+heroku)"
+)
+
+
+def decide(kind, reason):
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": kind,
+        "permissionDecisionReason": f"throughline guardrail: {reason}",
+    }}))
+    sys.exit(0)
+
+
+def git(cwd, *args):
+    r = subprocess.run(["git", "-C", cwd, *args], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def push_targets(tokens, cwd):
+    """Branches a `git push` would update."""
+    args = [t for t in tokens[tokens.index("push") + 1:] if not t.startswith("-")]
+    refspecs = args[1:]
+    if not refspecs:
+        return [git(cwd, "rev-parse", "--abbrev-ref", "HEAD")]
+    return [r.lstrip("+").split(":")[-1].removeprefix("refs/heads/") for r in refspecs]
+
+
+def check_bash(cmd, cwd, forbidden, protected, cfg):
+    for seg in re.split(r"&&|\|\||;|\||\n", cmd):
+        try:
+            tokens = shlex.split(seg)
+        except ValueError:
+            tokens = seg.split()
+        if not tokens:
+            continue
+        is_git = "git" in tokens
+        if "skip-hooks" in forbidden and is_git and (
+            "--no-verify" in tokens
+            or ("commit" in tokens and "-n" in tokens)
+            or any("core.hooksPath" in t for t in tokens)
+        ):
+            decide("deny", "skipping or changing git hooks is not allowed; fix what the hook reports instead.")
+        if is_git and "push" in tokens:
+            if "force-push" in forbidden:
+                if any(t in ("--force", "-f") for t in tokens) or any(t.startswith("+") for t in tokens[tokens.index("push") + 1:]):
+                    decide("deny", "force push is not allowed. Ask the user to do it themselves if it is really needed.")
+                if any(t.startswith("--force-with-lease") for t in tokens):
+                    decide("ask", "force push with lease rewrites remote history; confirm with the user.")
+            if "push-protected" in forbidden:
+                hit = [b for b in push_targets(tokens, cwd) if b in protected]
+                if hit:
+                    decide("deny", f"direct push to protected branch {hit[0]}; push a feature branch and open a PR.")
+        if tokens[0] == "rm" and any(t.startswith("-") and "r" in t.lower() for t in tokens[1:]):
+            root = os.path.realpath(git(cwd, "rev-parse", "--show-toplevel") or cwd)
+            for t in (t for t in tokens[1:] if not t.startswith("-")):
+                if t.startswith(("$", "~")) or "*" in t and os.path.dirname(t) in ("", "/"):
+                    decide("ask", f"rm -r on '{t}' cannot be checked safely; confirm with the user.")
+                path = os.path.realpath(os.path.join(cwd, t))
+                if path == root or not path.startswith(root + os.sep):
+                    decide("deny", f"rm -r outside the repository or of the repository root ('{t}') is not allowed.")
+        if "edit-env" in forbidden and re.search(r"(>>?|\btee\b(\s+-a)?)\s*['\"]?\S*\.env(?!\.example|\.sample|\.template)\b", seg):
+            decide("deny", "writing to an env file is not allowed; ask the user to change it.")
+    deploy_cmd = str(get(cfg, "ship.deploy", "") or "")
+    if DEPLOY.search(cmd) or (deploy_cmd and not deploy_cmd.startswith("auto") and deploy_cmd in cmd):
+        decide("ask", "this looks like a production deploy; the user confirms every deploy.")
+
+
+def main():
+    data = json.load(sys.stdin)
+    tool = data.get("tool_name", "")
+    inp = data.get("tool_input") or {}
+    cwd = data.get("cwd") or os.getcwd()
+    cfg = load(cwd)
+    forbidden = set(get(cfg, "guardrails.forbidden", None) or ["force-push", "push-protected", "edit-env", "skip-hooks"])
+    protected = get(cfg, "guardrails.protected_branches", None) or ["main", "master"]
+
+    if tool in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
+        path = inp.get("file_path") or inp.get("notebook_path") or ""
+        if "edit-env" in forbidden and SECRET_FILE.search(path):
+            decide("deny", f"editing secret file {os.path.basename(path)} is not allowed; ask the user to change it.")
+    elif tool == "Bash":
+        check_bash(inp.get("command", ""), cwd, forbidden, protected, cfg)
+
+
+if __name__ == "__main__":
+    main()
