@@ -13,6 +13,7 @@ description: Fix a bug the throughline way - triage, reproduce it as a failing t
 - Writes: `docs/throughline/fix-<slug>/SPEC.md` and `PLAN.md` (short form below); a regression test; the fix; incident lines in `## Log` for hotfixes.
 - Sets: `Status: implemented` on PLAN.md.
 - Next: load `throughline-verify`, then review and ship as usual (hotfix: see step 6).
+- Hooks: `before-implement` extensions run before the fix in step 5 ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 
 ## 1. Triage
 

@@ -13,6 +13,7 @@ description: Implement an approved PLAN.md with strict test-driven development, 
 - Writes: commits on `feat/<slug>`; ticked tasks and `## Log` lines in PLAN.md; SPEC.md changes (approved) when behaviour must change; `Proposed` ADRs.
 - Sets: `Status: implementing`, then `implemented`.
 - Next: load `throughline-verify`.
+- Hooks: `before-implement` extensions run before the first code change ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 
 ## 1. Set up
 

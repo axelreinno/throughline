@@ -11,6 +11,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 - Reads: the branch; `PLAN.md` Verify and Review sections; `.throughline/config.yml` for PR tool, deploy, smoke check, rollback. Missing config → ask once, offer to save it.
 - Writes: PR, `## Ship` in PLAN.md.
+- Hooks: `before-ship` extensions run before pre-flight; `after-ship` extensions run after the smoke check passes ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 - Sets: `Status: shipped` in PLAN.md and SPEC.md.
 - Requires `## Verify` (and `## Review`, except Micro) in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
 

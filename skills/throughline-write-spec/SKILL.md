@@ -13,6 +13,7 @@ description: Turn an idea, chosen brief, or feature request into an implementati
 - Writes: `docs/throughline/<slug>/SPEC.md`; `Proposed` ADRs in `docs/adr/` (or `adr.dir`) when a trigger fires.
 - Sets: `Status: spec-approved`; ADRs `Accepted` on approval.
 - Next: load `throughline-write-plan`.
+- Hooks: `after-spec` extensions run after the gate, before hand-off ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 
 ## 1. Scan context
 

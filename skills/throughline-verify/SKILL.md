@@ -13,6 +13,7 @@ description: Prove work meets its acceptance criteria with fresh command output 
 - Writes: `## Verify` in PLAN.md.
 - Sets: `Status: verified` (only when the gate holds).
 - Next: load `throughline-review` (Micro: `throughline-ship`).
+- Hooks: `after-verify` extensions run after the gate, before hand-off ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 
 ## 1. Run the checks
 

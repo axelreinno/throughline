@@ -13,6 +13,7 @@ description: Review a branch diff for spec conformance, drift from SPEC.md, miss
 - Writes: `## Review` in PLAN.md. Fix commits on the branch.
 - Sets: `Status: reviewed`.
 - Next: load `throughline-ship`.
+- Hooks: `after-review` extensions run after the gate, before hand-off ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 
 ## 1. Fresh eyes
 

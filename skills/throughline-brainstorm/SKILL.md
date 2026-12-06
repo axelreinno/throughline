@@ -13,6 +13,7 @@ description: Help the user find what to build when they do not know yet, have on
 - Writes: `docs/throughline/<slug>/BRIEF.md` from [`references/BRIEF-TEMPLATE.md`](references/BRIEF-TEMPLATE.md).
 - Sets: `Status: brief-chosen`.
 - Next: load `throughline-write-spec`.
+- Hooks: `after-brainstorm` extensions run after the gate, before hand-off ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 
 ## 1. Find the starting point
 

@@ -33,6 +33,7 @@ Done when you know whether this is new work or work in progress, and who owns it
 | Production is broken now | `throughline-bugfix` (hotfix mode) |
 | Code is done, needs release | `throughline-verify` |
 | Work in progress | the stage after its `Status:` (table below) |
+| Matches the `when` of a flow extension in `extensions:` | that extension's skill ([`references/EXTENSIONS.md`](references/EXTENSIONS.md)) |
 
 Unsure between two rows (a "bug" that is really a new feature, or the reverse)? Ask the user in one question.
 
@@ -47,6 +48,8 @@ Unsure between two rows (a "bug" that is really a new feature, or the reverse)? 
 | `shipped` | done; new work starts a new spec that links the old one |
 
 A stage whose input is missing or not approved stops and routes back to the stage that produces it. Skip a stage only when the user says so, and log the skip with the reason.
+
+Hook extensions run at stage boundaries; each stage skill runs its own hook points ([`references/EXTENSIONS.md`](references/EXTENSIONS.md)).
 
 Say the stage in one line ("Stage 3/6: implement, task 4 of 7") and load the skill. `throughline-debug` can be loaded from any stage when something fails.
 

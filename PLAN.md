@@ -147,7 +147,7 @@ agent-ai/
 ### Fase 3 — Konfigurasi & extension
 
 - [x] T12: Template config lengkap di `skills/throughline-workflow/references/config.yml` (satu sumber, ikut terpasang bersama skill; dipakai juga oleh `init-project.sh`) + semua skill membaca `.throughline/config.yml` (fallback: deteksi dari manifest, tanyakan sekali, tawarkan simpan).
-- [ ] T13: Kontrak extension di `throughline-workflow` (flow/hook, field `skill`/`when`/`rejoin`/`at`/`required`, titik hook); router mengalihkan ke flow extension yang cocok; tiap skill inti menjalankan hook `before-`/`after-` tahapnya, `required: true` tidak boleh dilewati.
+- [x] T13: Kontrak extension di `throughline-workflow` (flow/hook, field `skill`/`when`/`rejoin`/`at`/`required`, titik hook); router mengalihkan ke flow extension yang cocok; tiap skill inti menjalankan hook `before-`/`after-` tahapnya, `required: true` tidak boleh dilewati.
   - Cek: tanpa bagian `extensions:`, alur inti tidak berubah; semua skill inti kecuali `throughline-debug` memuat langkah hook.
 - [ ] T14: Pilih & tulis satu extension nyata untuk menguji mekanisme (kandidat: `security-audit`, `to-issues`, `changelog`, `store-release`). **Menunggu pilihan user.**
 

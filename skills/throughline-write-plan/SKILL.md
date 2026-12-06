@@ -13,6 +13,7 @@ description: Research the codebase, then break an approved SPEC.md into small, o
 - Writes: `docs/throughline/<slug>/PLAN.md`; `Proposed` ADRs for triggers the spec did not foresee.
 - Sets: `Status: plan-approved`.
 - Next: load `throughline-implement`.
+- Hooks: `after-plan` extensions run after the gate, before hand-off ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 
 ## 1. Research
 
