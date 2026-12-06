@@ -1,6 +1,10 @@
+<img src="assets/icon.svg" alt="Throughline" width="96" align="right">
+
 # Throughline
 
 **One disciplined thread from idea to production.**
+
+> A *throughline* is a storytelling term: the red thread that connects a story from beginning to end, so every scene feels like part of one story. Here the scenes are the stages (brainstorm, spec, plan, implement, verify, review, ship), and the thread is the state in your repo that carries each one into the next. The icon shows it: three scenes, one red thread through all of them.
 
 Throughline is a set of agent skills that takes a coding agent from "I don't know what to build yet" to a merged, deployed, smoke-tested change, for web, backend/API, mobile, and AI apps. It is one strict workflow, not a toolbox: every stage ends on a gate, writes its state to files in the repo, and hands off to the next stage. Works with Claude Code (plugin with hooks), and with Codex, Cursor, OpenCode, and Gemini CLI through skill folders and `AGENTS.md`.
 
@@ -147,4 +151,4 @@ claude plugin validate . --strict
 
 ## Credits
 
-Ideas from [obra/superpowers](https://github.com/obra/superpowers) (one gated workflow, verification before claims), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (lifecycle coverage), [mattpocock/skills](https://github.com/mattpocock/skills) (spec → tickets → PR, git guardrails), [github/spec-kit](https://github.com/github/spec-kit) (extensions and hook points), and [hermasyp/snowman](https://github.com/hermasyp/snowman) (structured interview, completion criteria, installer).
+Ideas from [obra/superpowers](https://github.com/obra/superpowers) (one gated workflow, verification before claims), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (lifecycle coverage), [mattpocock/skills](https://github.com/mattpocock/skills) (spec → tickets → PR, git guardrails), and [github/spec-kit](https://github.com/github/spec-kit) (extensions and hook points).

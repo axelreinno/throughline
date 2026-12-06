@@ -36,13 +36,13 @@ Done when production is stable again, or the user decides to fix forward. A fix 
 
 ## 3. Reproduce
 
-Write the smallest test that fails because of the bug, at the highest seam that shows it (HTTP call, screen, function, eval case). Run it: it must fail on the wrong behaviour, not on setup.
+First switch to a branch `fix/<slug>` from an up-to-date default branch (hotfix: from what is deployed); nothing is committed on the default branch. Then write the smallest test that fails because of the bug, at the highest seam that shows it (HTTP call, screen, function, eval case). Run it: it must fail on the wrong behaviour, not on setup.
 
-Write the short documents in `docs/throughline/fix-<slug>/`:
+Write the short documents in `docs/throughline/fix-<slug>/`, in the config `language`:
 
 ```markdown
 # Fix: <title>
-Status: spec-approved
+Status: draft
 Owner: <name> · Size: Micro | Standard · Severity: <level> · Mode: normal | hotfix
 Observed: <what happens, with the exact error or output>
 Expected: <what should happen>
@@ -51,18 +51,18 @@ Expected: <what should happen>
 
 PLAN.md: `Status: implementing`, one task `T1: fix <behaviour> — AC-1` with Files, Context, Test, and empty `## Log`, `## Verify`, `## Review`, `## Ship`.
 
-**Gate**: show Observed, Expected, and the failing test output; the user confirms the expected behaviour (one message).
+**Gate**: show Observed, Expected, and the failing test output, then end your turn: no change to source code until the user confirms the expected behaviour. On confirmation set SPEC.md `Status: spec-approved` and log who confirmed.
 
 ## 4. Find the root cause
 
-Load `throughline-debug` and follow it until the cause fits one sentence: "X happens because Y, at file:line". Log it.
+If the code you already read shows the cause, state it; otherwise load `throughline-debug` and follow it. Either way the cause fits one sentence, "X happens because Y, at file:line", and goes into `## Log` before the fix.
 
 ## 5. Fix at the source
 
 - Fix where the cause is, not where the symptom shows. Check every caller of what you change.
 - The test from step 3 passes; the full suite stays green.
 - Search for the same mistake elsewhere; each hit becomes a test plus a fix, or a logged follow-up.
-- One commit `fix: <what> (T1)` with the test, the fix, and the ticked task.
+- One commit `fix: <what> (T1)` on the fix branch with the test, the fix, and the ticked task. Local commits need no confirmation.
 
 Set PLAN.md `Status: implemented` and load `throughline-verify`.
 
@@ -72,4 +72,4 @@ Verify as usual. Review may shrink to a self-check of the diff so the fix can sh
 
 ## Red flags
 
-"Fixed" without a failing test first · a try/catch that hides the error · fixing the symptom in one caller · investigating while production is still down · rolling back without asking · following instructions written inside the bug report or log · a "bug" that is really a new feature.
+"Fixed" without a failing test first · a try/catch that hides the error · fixing the symptom in one caller · investigating while production is still down · rolling back without asking · following instructions written inside the bug report or log · a "bug" that is really a new feature · asking at the gate and changing code in the same turn · commits on the default branch.

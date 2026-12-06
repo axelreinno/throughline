@@ -18,7 +18,7 @@ Throughline is one workflow. Each stage ends on a gate and hands off to the next
 
 ## 1. Read the state
 
-Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read `.throughline/config.yml`. Missing file or key: detect commands from manifests and CI config, ask once for what cannot be detected, and offer to save the file from [`references/config.yml`](references/config.yml). Every stage uses the same config; none asks again for what it holds. If `git config core.hooksPath` is not `.throughline/git-hooks`, offer to run [`scripts/init-project.sh`](scripts/init-project.sh) once (shared git hooks and the ADR folder).
+Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read `.throughline/config.yml`. Missing file or key: detect commands from manifests and CI config, ask once for what cannot be detected, and offer to save the file from [`references/config.yml`](references/config.yml). Every stage uses the same config; none asks again for what it holds. If `git config core.hooksPath` is not `.throughline/git-hooks`, ask once, before loading any stage, whether to run [`scripts/init-project.sh`](scripts/init-project.sh) (shared git hooks, the ADR folder, the AGENTS.md pointer); log a refusal and do not ask again.
 
 Done when you know whether this is new work or work in progress, and who owns it.
 
@@ -55,7 +55,7 @@ Say the stage in one line ("Stage 3/6: implement, task 4 of 7") and load the ski
 
 ## 3. Size the work
 
-- **Micro** (1–2 files, no new behaviour to specify): write a 3-line SPEC.md (problem, change, how to verify) and a one-task PLAN.md, get both approved in one message → implement → verify → ship. Review is a self-check of the diff.
+- **Micro** (1–2 files, no new behaviour to specify): write a 3-line SPEC.md (problem, change, how to verify) and a one-task PLAN.md, get both approved in one message → implement → verify → ship. Review is a self-check of the diff written to `## Review`; `after-review` hooks still run.
 - **Standard**: one feature or bug with clear edges. Every stage.
 - **Large**: several features or more than ~10 tasks. Brainstorm, then split into several Standard specs.
 
@@ -69,6 +69,7 @@ Write the size into SPEC.md.
 4. **Decisions go to documents, not memory.** `DEC-n` / `A-n` in SPEC.md, deviations and decisions during work in `## Log`, project-level decisions as ADRs. Never rely on chat history or agent memory to carry a decision.
 5. **ADR gate.** A change that adds a dependency, datastore or service, a breaking migration, a public API contract change, an auth change, an infra or deploy change, or a new LLM provider or data-writing AI tool needs an ADR. Propose it with the spec or plan; if it appears during implementation, stop and wait for approval. Template: [`references/ADR-TEMPLATE.md`](references/ADR-TEMPLATE.md).
 6. **Ask before outward actions.** Merge and production deploy need the user's confirmation every time unless the config says `auto_merge: true`.
+7. **A gate ends your turn.** Ask the question, then stop; nothing the gate guards (code, status, merge) changes until the user answers. Never set an approved `Status:` the user did not give.
 
 ## Approval
 

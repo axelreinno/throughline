@@ -28,6 +28,8 @@ Commands from `.throughline/config.yml` if present; else detect from manifests a
    - **Mobile**: build each platform; run on simulator/emulator; flows marked for device checks; offline path if spec'd.
    - **AI app**: run evals; compare to the spec target and previous run; read every failed case; check latency/cost budget.
 
+Stop every process you started for these checks (servers, watchers) before moving on.
+
 ## 2. Check criteria one by one
 
 For each criterion: the test or observation that proves it, and its result. A criterion without evidence is not met, even if every test is green.
@@ -46,7 +48,7 @@ For each criterion: the test or observation that proves it, and its result. A cr
 
 ## Gate
 
-All green, all ✅ → `Status: verified`. Any ❌ → back to implementation (or `throughline-debug`) with the exact failure.
+All green, all ✅ → `Status: verified`. Micro: also write the self-check of the diff as `## Review` (one line per check) and run the `after-review` hooks before loading `throughline-ship`; a required hook is never skipped because review was. Any ❌ → back to implementation (or `throughline-debug`) with the exact failure.
 
 ## Red flags
 

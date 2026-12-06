@@ -11,16 +11,17 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 - Reads: the branch; `PLAN.md` Verify and Review sections; `.throughline/config.yml` for PR tool, deploy, smoke check, rollback. Missing config → ask once, offer to save it.
 - Writes: PR, `## Ship` in PLAN.md.
-- Hooks: `before-ship` extensions run before pre-flight; `after-ship` extensions run after the smoke check passes ([contract](../throughline-workflow/references/EXTENSIONS.md)).
+- Hooks: `before-ship` extensions run before pre-flight; `after-ship` extensions run after the smoke check passes. Optional hooks run too; one that is skipped or fails gets a line in `## Log` ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 - Sets: `Status: shipped` in PLAN.md and SPEC.md.
-- Requires `## Verify` (and `## Review`, except Micro) in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
+- Requires `## Verify`, `## Review` (Micro: the self-check), and a `## Ext: <name>` result for every required `after-review` hook in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
 
 ## 1. Pre-flight
 
-- Up to date with the default branch; tests green after the update.
+- Each `before-ship` extension in `extensions:` has run (optional ones too) and left its result or a `## Log` line.
+- The work is on its own branch, not the default branch (work committed straight on it: stop and tell the user). Up to date with the default branch; tests green after the update.
 - Diff free of secrets, debug code, stray files (`git diff --stat <default>...HEAD`).
 - Migrations backward compatible with production.
-- `python3 ../throughline-workflow/scripts/adr-check.py` lists no trigger without an `Accepted` ADR.
+- `python3 <scripts>/adr-check.py` (located as in `throughline-review`) lists no trigger without an `Accepted` ADR.
 - Rollback known and written down.
 
 ## 2. PR

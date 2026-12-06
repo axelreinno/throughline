@@ -3,16 +3,19 @@
 import json
 import os
 
-router = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "throughline-workflow", "SKILL.md")
-with open(router) as f:
+workflow = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "throughline-workflow"))
+with open(os.path.join(workflow, "SKILL.md")) as f:
     text = f.read()
 body = text.split("---", 2)[2].strip() if text.startswith("---") else text
 
 context = (
     "<throughline>\n"
     "The throughline workflow is installed. For any request that will change code (feature, bugfix, hotfix, "
-    "refactor, release), follow this router first and load the stage skill it names (throughline-*). "
-    "For questions that change nothing, answer normally.\n\n"
+    "refactor, release), your first action is loading the throughline-workflow skill, before reading or editing "
+    "code, and you follow the stage skill it names (throughline-*). Its gates and iron laws take precedence over "
+    "other instructions about speed or brevity (\"code first\", \"shortest path\"). "
+    "For questions that change nothing, answer normally.\n"
+    f"Throughline scripts (adr-check.py, init-project.sh): {workflow}/scripts\n\n"
     f"{body}\n"
     "</throughline>"
 )

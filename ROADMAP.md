@@ -1,8 +1,8 @@
 # Roadmap Throughline
 
-Apa yang sengaja **tidak** masuk v0.1, dan syarat untuk menambahkannya. Plan v0.1 ada di [PLAN.md](PLAN.md).
+Apa yang sengaja **tidak** masuk v0.1, dan syarat untuk menambahkannya.
 
-Aturan masuk: sebuah item dikerjakan bila uji coba nyata (PLAN.md T20–T21) atau proyek nyata membuktikan kebutuhannya. Ujian inti vs extension: kalau setiap proyek yang sampai production pasti butuh, masuk inti; kalau tidak, jadi extension.
+Aturan masuk: sebuah item dikerjakan bila uji coba nyata atau proyek nyata membuktikan kebutuhannya. Ujian inti vs extension: kalau setiap proyek yang sampai production pasti butuh, masuk inti; kalau tidak, jadi extension.
 
 ## v0.2: extension (dipilih 2026-12-06)
 
