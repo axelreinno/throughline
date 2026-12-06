@@ -136,7 +136,7 @@ agent-ai/
 
 - [x] T4: Buat `examples/sample-app/`: aplikasi web kecil (TypeScript, dengan tes), satu bug yang sengaja ditanam, `.throughline/config.yml` terisi, dan skrip `reset.sh` untuk mengembalikannya ke kondisi awal. Dipakai oleh semua pengecekan yang menyebut "repo contoh".
   - Cek: `cd examples/sample-app && <test command>` berjalan dengan tepat satu tes gagal (bug yang ditanam); `reset.sh` mengembalikan kondisi itu setelah diubah.
-- [ ] T5: Tulis `throughline-brainstorm` (+ `references/BRIEF-TEMPLATE.md`).
+- [x] T5: Tulis `throughline-brainstorm` (+ `references/BRIEF-TEMPLATE.md`).
 - [ ] T6: `throughline-workflow`: titik masuk per situasi (termasuk bug & hotfix), tabel status, kontrak artefak (`Owner:`, `## Log`), aturan sinkronisasi (D15), Iron Law global, `references/ADR-TEMPLATE.md`, approval chat/PR.
 - [ ] T7: `throughline-write-spec`: baca `BRIEF.md`, langkah clarify, isi `Owner:`, cek `rules:`, deteksi pemicu ADR → ADR `Proposed` disodorkan bersama spec; mode approval PR membuka PR berisi SPEC.md (+ADR).
 - [ ] T8: `throughline-write-plan`: riset kode, task format story file, deteksi pemicu ADR baru, cek `rules:`.
