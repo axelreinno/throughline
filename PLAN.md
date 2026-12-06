@@ -21,7 +21,7 @@ Workflow coding agent terintegrasi (gaya superpowers) dari brainstorming sampai 
 | D8 | Artefak fitur di `docs/throughline/<slug>/`: `BRIEF.md` (opsional), `SPEC.md` (dengan `Owner:`), `PLAN.md`. State = baris `Status:` + bagian `## Log` / `## Verify` / `## Review` / `## Ship` di PLAN.md. Keputusan tingkat proyek di `docs/adr/NNNN-<judul>.md`. |
 | D9 | Satu file konfigurasi per proyek: `.throughline/config.yml` (stack, commands, ship, adr, rules, guardrails, extensions). `AGENTS.md` / `CLAUDE.md` cukup menunjuk ke file ini dan ke `throughline-workflow`. |
 | D10 | Skill ditulis dalam bahasa Inggris; agent membalas dalam bahasa user; trigger di `description` memuat frasa Inggris + Indonesia. |
-| D11 | Inti + extension (model spec-kit). Dua jenis: **flow** (jalur alternatif yang kembali ke tahap inti lewat `rejoin`) dan **hook** (sisipan di batas tahap). Didaftarkan per proyek di bagian `extensions:` pada `.throughline/config.yml`. Extension wajib memakai format artefak & `Status:` inti dan tidak boleh melonggarkan Iron Law. Ujian masuk inti vs extension: *apakah setiap proyek yang sampai production pasti butuh ini?* Ya → inti, tidak → extension. Extension pertama untuk menguji mekanisme: **belum dipilih** (lihat T14). |
+| D11 | Inti + extension (model spec-kit). Dua jenis: **flow** (jalur alternatif yang kembali ke tahap inti lewat `rejoin`) dan **hook** (sisipan di batas tahap). Didaftarkan per proyek di bagian `extensions:` pada `.throughline/config.yml`. Extension wajib memakai format artefak & `Status:` inti dan tidak boleh melonggarkan Iron Law. Ujian masuk inti vs extension: *apakah setiap proyek yang sampai production pasti butuh ini?* Ya → inti, tidak → extension. Extension v0.1: `security-audit` (required) dan `changelog` (optional), lihat T14. |
 | D12 | `throughline-bugfix` masuk **inti** (lolos ujian D11: setiap proyek di production pasti punya bug), dengan **mode hotfix** untuk production yang rusak: mitigasi/rollback dulu, baru akar masalah. Bergabung kembali ke alur utama sebelum `throughline-verify`. |
 | D13 | Yang disimpan adalah **keputusan, bukan transkrip** atau memori agent: `DEC-n` / `A-n` di SPEC.md, penyimpangan & keputusan selama kerja di `## Log` PLAN.md (satu baris per entri, dengan siapa yang memutuskan), keputusan proyek sebagai ADR. Setiap keputusan yang mengubah arah ditulis ke artefak di sesi yang sama. |
 | D14 | Kolaborasi lewat git: artefak di-commit di branch yang sama dengan kodenya dan di-merge dalam PR yang sama; satu fitur = satu folder = satu `Owner:`; serah terima = checkout branch, router membaca `Status:` + `## Log`. |
@@ -149,7 +149,8 @@ agent-ai/
 - [x] T12: Template config lengkap di `skills/throughline-workflow/references/config.yml` (satu sumber, ikut terpasang bersama skill; dipakai juga oleh `init-project.sh`) + semua skill membaca `.throughline/config.yml` (fallback: deteksi dari manifest, tanyakan sekali, tawarkan simpan).
 - [x] T13: Kontrak extension di `throughline-workflow` (flow/hook, field `skill`/`when`/`rejoin`/`at`/`required`, titik hook); router mengalihkan ke flow extension yang cocok; tiap skill inti menjalankan hook `before-`/`after-` tahapnya, `required: true` tidak boleh dilewati.
   - Cek: tanpa bagian `extensions:`, alur inti tidak berubah; semua skill inti kecuali `throughline-debug` memuat langkah hook.
-- [ ] T14: Pilih & tulis satu extension nyata untuk menguji mekanisme (kandidat: `security-audit`, `to-issues`, `changelog`, `store-release`). **Menunggu pilihan user.**
+- [ ] T14: Tulis dua extension untuk menguji kedua jalur mekanisme: `throughline-security-audit` (hook `after-review`, **required**: temuan Critical/High menggagalkan gate review) dan `throughline-changelog` (hook `before-ship`, optional: entri CHANGELOG.md dari SPEC). Keduanya tinggal di `skills/`, aktif hanya bila terdaftar di `extensions:`; sample-app mendaftarkan keduanya.
+  - Cek: `check-skills.sh` lolos untuk keduanya; config sample-app valid dan mendaftarkan keduanya; uji perilaku (endpoint tanpa authz memicu temuan High, entri changelog muncul sebelum PR) dijalankan di T20.
 
 ### Fase 4 — Guardrail & ADR mekanis
 
@@ -165,7 +166,7 @@ agent-ai/
 - [ ] T18: Hook SessionStart (`hooks/hooks.json` + `hooks/session-start`), digabung dengan PreToolUse dari T16.
   - Cek: sesi baru Claude Code dengan plugin terpasang menyebut stage/router tanpa diminta.
 - [ ] T19: Manifest → `throughline`; `AGENTS.md` (baca config + throughline-workflow dulu; konvensi edit); `install.sh`; `init-project.sh`; `README.md`.
-  - Cek: `claude plugin validate . --strict` lolos; `bash -n` untuk semua skrip; install ke folder temp berisi 10 skill inti (+ extension T14); `init-project.sh` di repo kosong menghasilkan `.throughline/`, `docs/adr/`, dan `core.hooksPath` terset.
+  - Cek: `claude plugin validate . --strict` lolos; `bash -n` untuk semua skrip; install ke folder temp berisi 10 skill inti + 2 extension; `init-project.sh` di repo kosong menghasilkan `.throughline/`, `docs/adr/`, dan `core.hooksPath` terset.
 
 ### Fase 6 — Uji coba nyata
 
@@ -173,19 +174,9 @@ agent-ai/
 - [ ] T21: Catat tiap penyimpangan agent (tahap dilewati, klaim tanpa bukti, keputusan tidak tercatat, guardrail terlalu ketat/longgar) → perketat skill terkait.
   - Cek: daftar temuan + perbaikannya tercatat di bagian Uji coba di bawah.
 
-## Ditunda (tambahkan bila uji coba membuktikan perlu)
+## Ditunda
 
-- `throughline-write-architecture` untuk ukuran Large
-- Extension selain yang dipilih di T14: `security-audit` (after-review), `to-issues` (after-plan), `changelog` (before-ship), `store-release` (after-ship)
-- Katalog / installer extension pihak ketiga (ala `extensions/catalog.json` spec-kit)
-- Spec yang tetap hidup (ala OpenSpec), integrasi issue tracker
-- Slash command pintasan (skill sudah bisa dipanggil `/throughline-*`)
-- Eval untuk skill itu sendiri
-- Retro setelah ship (ala mattpocock `retro`): selama uji coba, T21 sudah berfungsi sebagai retro
-- Dukungan monorepo (beberapa stack/service per repo): tunggu proyek monorepo nyata
-- Pemantauan setelah deploy (mis. error tracker 30 menit setelah rilis): smoke check dulu
-- Feature flag untuk perubahan berisiko: bergantung tool tiap proyek
-- Dukungan Windows untuk skrip dan hook
+Semua yang ditunda, termasuk extension v0.2, dicatat di [ROADMAP.md](ROADMAP.md).
 
 ## Risiko
 
