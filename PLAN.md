@@ -149,7 +149,7 @@ agent-ai/
 - [x] T12: Template config lengkap di `skills/throughline-workflow/references/config.yml` (satu sumber, ikut terpasang bersama skill; dipakai juga oleh `init-project.sh`) + semua skill membaca `.throughline/config.yml` (fallback: deteksi dari manifest, tanyakan sekali, tawarkan simpan).
 - [x] T13: Kontrak extension di `throughline-workflow` (flow/hook, field `skill`/`when`/`rejoin`/`at`/`required`, titik hook); router mengalihkan ke flow extension yang cocok; tiap skill inti menjalankan hook `before-`/`after-` tahapnya, `required: true` tidak boleh dilewati.
   - Cek: tanpa bagian `extensions:`, alur inti tidak berubah; semua skill inti kecuali `throughline-debug` memuat langkah hook.
-- [ ] T14: Tulis dua extension untuk menguji kedua jalur mekanisme: `throughline-security-audit` (hook `after-review`, **required**: temuan Critical/High menggagalkan gate review) dan `throughline-changelog` (hook `before-ship`, optional: entri CHANGELOG.md dari SPEC). Keduanya tinggal di `skills/`, aktif hanya bila terdaftar di `extensions:`; sample-app mendaftarkan keduanya.
+- [x] T14: Tulis dua extension untuk menguji kedua jalur mekanisme: `throughline-security-audit` (hook `after-review`, **required**: temuan Critical/High menggagalkan gate review) dan `throughline-changelog` (hook `before-ship`, optional: entri CHANGELOG.md dari SPEC). Keduanya tinggal di `skills/`, aktif hanya bila terdaftar di `extensions:`; sample-app mendaftarkan keduanya.
   - Cek: `check-skills.sh` lolos untuk keduanya; config sample-app valid dan mendaftarkan keduanya; uji perilaku (endpoint tanpa authz memicu temuan High, entri changelog muncul sebelum PR) dijalankan di T20.
 
 ### Fase 4 — Guardrail & ADR mekanis
