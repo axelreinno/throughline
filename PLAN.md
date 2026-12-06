@@ -168,7 +168,7 @@ agent-ai/
 
 - [x] T18: Hook SessionStart (`hooks/hooks.json` + `hooks/session-start`), digabung dengan PreToolUse dari T16.
   - Cek: sesi baru Claude Code dengan plugin terpasang menyebut stage/router tanpa diminta.
-- [ ] T19: Manifest → `throughline`; `AGENTS.md` (baca config + throughline-workflow dulu; konvensi edit); `install.sh`; `init-project.sh`; `README.md`.
+- [x] T19: Manifest → `throughline`; `AGENTS.md` (baca config + throughline-workflow dulu; konvensi edit); `install.sh`; `init-project.sh`; `README.md`.
   - Cek: `claude plugin validate . --strict` lolos; `bash -n` untuk semua skrip; install ke folder temp berisi 10 skill inti + 2 extension; `init-project.sh` di repo kosong menghasilkan `.throughline/`, `docs/adr/`, dan `core.hooksPath` terset.
 
 ### Fase 6 — Uji coba nyata

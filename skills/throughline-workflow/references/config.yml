@@ -27,7 +27,7 @@ approval: chat                 # chat | pr  (pr: spec, plan and ADRs are approve
 adr:
   dir: docs/adr
   triggers: [dependency, datastore, breaking-migration, public-api, auth, infra, llm-provider]
-  paths:                       # file patterns for mechanical detection (scripts/adr-check.sh)
+  paths:                       # file patterns for mechanical detection (scripts/adr-check.py)
     dependency: [package.json, pnpm-lock.yaml]
     infra: [Dockerfile, "infra/**", ".github/workflows/**"]
     auth: ["src/auth/**"]
