@@ -64,7 +64,7 @@ If the code you already read shows the cause, state it; otherwise load `throughl
 - Search for the same mistake elsewhere; each hit becomes a test plus a fix, or a logged follow-up.
 - One commit `fix: <what> (T1)` on the fix branch with the test, the fix, and the ticked task. Local commits need no confirmation.
 
-Set PLAN.md `Status: implemented` and load `throughline-verify`.
+Set PLAN.md `Status: implemented` and load `throughline-verify` without asking.
 
 ## 6. Hotfix: release and close
 

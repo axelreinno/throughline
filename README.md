@@ -1,4 +1,17 @@
-<img src="assets/icon.svg" alt="Throughline" width="96" align="right">
+<p align="center">
+  <img src="assets/icon.svg" alt="Throughline" width="96">
+</p>
+
+<p align="center">
+  <img alt="Version: 0.1.0" src="https://img.shields.io/badge/version-0.1.0-E5383B?style=flat-square">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F80ED?style=flat-square"></a>
+  <img alt="Claude Code ready" src="https://img.shields.io/badge/Claude%20Code-ready-2EA44F?style=flat-square&logo=claude&logoColor=white">
+  <img alt="Codex ready" src="https://img.shields.io/badge/Codex-ready-2EA44F?style=flat-square">
+  <img alt="Cursor ready" src="https://img.shields.io/badge/Cursor-ready-2EA44F?style=flat-square&logo=cursor&logoColor=white">
+  <img alt="OpenCode ready" src="https://img.shields.io/badge/OpenCode-ready-2EA44F?style=flat-square&logo=opencode&logoColor=white">
+  <img alt="Gemini CLI ready" src="https://img.shields.io/badge/Gemini%20CLI-ready-2EA44F?style=flat-square&logo=googlegemini&logoColor=white">
+  <img alt="Hooks need Python 3" src="https://img.shields.io/badge/hooks-python3-3776AB?style=flat-square">
+</p>
 
 # Throughline
 
@@ -8,45 +21,100 @@
 
 Throughline is a set of agent skills that takes a coding agent from "I don't know what to build yet" to a merged, deployed, smoke-tested change, for web, backend/API, mobile, and AI apps. It is one strict workflow, not a toolbox: every stage ends on a gate, writes its state to files in the repo, and hands off to the next stage. Works with Claude Code (plugin with hooks), and with Codex, Cursor, OpenCode, and Gemini CLI through skill folders and `AGENTS.md`.
 
+```mermaid
+flowchart LR
+  R([🧭 router]) -- idea is vague --> B[💡 brainstorm<br/>BRIEF.md]
+  B --> S
+  R --> S[📝 write-spec<br/>SPEC.md + ADR gate]
+  S --> P[🗺️ write-plan<br/>PLAN.md + ADR gate]
+  P --> I[🔨 implement<br/>TDD, commits, ADR stop]
+  I --> V[✅ verify<br/>evidence]
+  V --> RV[🔍 review<br/>findings]
+  RV --> SH[🚀 ship<br/>PR → CI → merge<br/>→ deploy → smoke]
+  R -- something broke --> BF[🐛 bugfix<br/>failing test → root cause → fix<br/>hotfix mode for production down]
+  D[🩺 debug<br/>called from any stage<br/>when something fails]
+  linkStyle default stroke:#E5383B,stroke-width:2px
 ```
-          brainstorm ─┐   (idea is vague)
-                      ▼
- router ─────────► write-spec ─► write-plan ─► implement ─► verify ─► review ─► ship
-(throughline-        SPEC.md       PLAN.md      TDD, commits  evidence  findings  PR → CI → merge
- workflow)         + ADR gate    + ADR gate     ADR stop                          → deploy → smoke
-    │
-    └─► bugfix (reproduce as a failing test → root cause → fix; hotfix mode for production down)
-        debug  (support skill, called from any stage when something fails)
-```
 
-## Why
+## 🤔 Why
 
-- **Gates, not vibes.** Spec and plan are approved before code; "done" needs command output from the same session; merge and deploy need your confirmation.
-- **State lives in files, not chat.** `docs/throughline/<slug>/` holds BRIEF.md, SPEC.md, and PLAN.md with a `Status:` line. Decisions go into the documents (`DEC-n`, `## Log`) and ADRs, so a new session, another agent, or a teammate on the same branch picks up exactly where work stopped.
-- **ADR gate.** New dependencies, datastores, breaking migrations, public API changes, auth, infra, and new LLM providers need an Architecture Decision Record before they land.
-- **Guardrails in three layers.** Project rules the agent checks, shared git hooks, and an agent hook that blocks force pushes, pushes to `main`, edits to secrets, and skipped hooks.
-- **Extensible.** Add your own stages at fixed hook points (security audit, changelog, ...) without touching the core.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-## Skills
+### 🚦 Gates, not vibes
+Spec and plan are approved before code; "done" needs command output from the same session; merge and deploy need your confirmation.
 
-| Skill | Stage | What it does | Writes |
-|-------|-------|--------------|--------|
-| `throughline-workflow` | router | Reads state and config, picks the entry point and size (Micro / Standard / Large), loads the next stage | — |
-| `throughline-brainstorm` | 0 | Turns a vague idea into 2–3 options and one chosen direction | BRIEF.md |
-| `throughline-write-spec` | 1 | Scans the repo, interviews you, writes acceptance criteria (`AC-n`) and decisions | SPEC.md, ADRs |
-| `throughline-write-plan` | 2 | Researches, then splits the spec into self-contained tasks with tests | PLAN.md |
-| `throughline-implement` | 3 | One task at a time: failing test first, minimal code, commit; logs deviations | code, `## Log` |
-| `throughline-verify` | 4 | Runs test/lint/typecheck/build/evals fresh and maps evidence to every `AC-n` | `## Verify` |
-| `throughline-review` | 5 | Reviews against the spec, drift, ADRs, rules, correctness, security | `## Review` |
-| `throughline-ship` | 6 | Pre-flight, PR, CI, merge, deploy, smoke test, rollback plan | `## Ship` |
-| `throughline-bugfix` | entry | Triage → (hotfix mitigation) → reproduce as a failing test → debug → fix | `fix-<slug>/` |
-| `throughline-debug` | support | Root cause before fix: reproduce, isolate, hypothesise, prove | — |
-| `throughline-security-audit` | extension | Hook after review: 8 categories, every finding traced; open Critical/High fails the gate | `## Ext: security-audit` |
-| `throughline-changelog` | extension | Hook before ship: Keep a Changelog entry and a semver suggestion | CHANGELOG.md |
+</td>
+<td width="50%" valign="top">
 
-## Install
+### 📁 State lives in files, not chat
+`docs/throughline/<slug>/` holds BRIEF.md, SPEC.md, and PLAN.md with a `Status:` line. Decisions go into the documents (`DEC-n`, `## Log`) and ADRs, so a new session, another agent, or a teammate on the same branch picks up exactly where work stopped.
 
-**Claude Code (recommended: plugin, includes the hooks)**
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 📜 ADR gate
+New dependencies, datastores, breaking migrations, public API changes, auth, infra, and new LLM providers need an Architecture Decision Record before they land.
+
+</td>
+<td width="50%" valign="top">
+
+### 🛡️ Guardrails in three layers
+Project rules the agent checks, shared git hooks, and an agent hook that blocks force pushes, pushes to `main`, edits to secrets, and skipped hooks.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧩 Extensible
+Add your own stages at fixed hook points (security audit, changelog, ...) without touching the core.
+
+</td>
+<td width="50%" valign="top">
+
+### 🧵 One thread, any agent
+The same skills run in Claude Code, Codex, Cursor, OpenCode, and Gemini CLI, so the thread holds even when the agent changes.
+
+</td>
+</tr>
+</table>
+
+## 🧰 Skills
+
+**The thread: one stage after another**
+
+| | Skill | Stage | What it does | Writes |
+|---|-------|-------|--------------|--------|
+| 🧭 | `throughline-workflow` | router | Reads state and config, picks the entry point and size (Micro / Standard / Large), loads the next stage | — |
+| 💡 | `throughline-brainstorm` | 0 | Turns a vague idea into 2–3 options and one chosen direction | BRIEF.md |
+| 📝 | `throughline-write-spec` | 1 | Scans the repo, interviews you, writes acceptance criteria (`AC-n`) and decisions | SPEC.md, ADRs |
+| 🗺️ | `throughline-write-plan` | 2 | Researches, then splits the spec into self-contained tasks with tests | PLAN.md |
+| 🔨 | `throughline-implement` | 3 | One task at a time: failing test first, minimal code, commit; logs deviations | code, `## Log` |
+| ✅ | `throughline-verify` | 4 | Runs test/lint/typecheck/build/evals fresh and maps evidence to every `AC-n` | `## Verify` |
+| 🔍 | `throughline-review` | 5 | Reviews against the spec, drift, ADRs, rules, correctness, security | `## Review` |
+| 🚀 | `throughline-ship` | 6 | Pre-flight, PR, CI, merge, deploy, smoke test, rollback plan | `## Ship` |
+
+**When something breaks**
+
+| | Skill | Stage | What it does | Writes |
+|---|-------|-------|--------------|--------|
+| 🐛 | `throughline-bugfix` | entry | Triage → (hotfix mitigation) → reproduce as a failing test → debug → fix | `fix-<slug>/` |
+| 🩺 | `throughline-debug` | support | Root cause before fix: reproduce, isolate, hypothesise, prove | — |
+
+**Extensions that ship with it**
+
+| | Skill | Stage | What it does | Writes |
+|---|-------|-------|--------------|--------|
+| 🔐 | `throughline-security-audit` | extension | Hook after review: 8 categories, every finding traced; open Critical/High fails the gate | `## Ext: security-audit` |
+| 📰 | `throughline-changelog` | extension | Hook before ship: Keep a Changelog entry and a semver suggestion | CHANGELOG.md |
+
+## 📦 Install
+
+### Claude Code (recommended: plugin, includes the hooks)
 
 ```
 /plugin marketplace add axelreinno/throughline
@@ -55,7 +123,7 @@ Throughline is a set of agent skills that takes a coding agent from "I don't kno
 
 The plugin adds two hooks: **SessionStart** puts the router into every session, so the agent follows the workflow without being asked, and **PreToolUse** is guardrail layer C. Both need `python3`.
 
-**Other agents (skill folders only, no hooks)**
+### Other agents (skill folders only, no hooks)
 
 ```bash
 git clone https://github.com/axelreinno/throughline && cd throughline
@@ -65,11 +133,13 @@ PROJECT=1 bash scripts/install.sh        # into the current repo instead of ~
 LINK=1 bash scripts/install.sh           # symlink, stays in sync with your clone
 ```
 
-These agents have no SessionStart hook; the `AGENTS.md` block written by `init-project.sh` (below) is what sends them to the router. Gemini CLI reads `GEMINI.md` by default: point it at `AGENTS.md` with `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` in `.gemini/settings.json`.
+> [!NOTE]
+> These agents have no SessionStart hook; the `AGENTS.md` block written by `init-project.sh` (below) is what sends them to the router. Gemini CLI reads `GEMINI.md` by default: point it at `AGENTS.md` with `"context": {"fileName": ["AGENTS.md", "GEMINI.md"]}` in `.gemini/settings.json`.
 
-## Set up a project
+## 🛠️ Set up a project
 
-Once per repository **and once per teammate** (git does not share `core.hooksPath`):
+> [!IMPORTANT]
+> Run this once per repository **and once per teammate** (git does not share `core.hooksPath`).
 
 ```bash
 bash ~/.claude/skills/throughline-workflow/scripts/init-project.sh
@@ -95,7 +165,7 @@ guardrails: { protected_branches: [main], forbidden: [force-push, push-protected
 extensions: {}
 ```
 
-## What lands in your repo
+## 🗂️ What lands in your repo
 
 ```
 .throughline/
@@ -108,24 +178,31 @@ docs/throughline/<slug>/
 docs/adr/NNNN-<title>.md   Architecture Decision Records
 ```
 
-Status moves `brief-chosen → spec-approved → plan-approved → implementing → implemented → verified → reviewed → shipped`. Documents are committed on the feature branch with the code and merged in the same PR. To continue someone else's work: check out the branch and say "lanjutkan" / "continue"; the router reads `Status:` and `## Log`. Formats: [`ARTIFACTS.md`](skills/throughline-workflow/references/ARTIFACTS.md).
+Status moves through:
 
-## Guardrails
+`brief-chosen` → `spec-approved` → `plan-approved` → `implementing` → `implemented` → `verified` → `reviewed` → `shipped`
+
+Documents are committed on the feature branch with the code and merged in the same PR. Formats: [`ARTIFACTS.md`](skills/throughline-workflow/references/ARTIFACTS.md).
+
+> [!TIP]
+> To continue someone else's work: check out the branch and say "lanjutkan" / "continue"; the router reads `Status:` and `## Log`.
+
+## 🛡️ Guardrails
 
 | Layer | Where | What it stops |
 |-------|-------|---------------|
-| A: rules | `rules:` in config | Project rules checked by spec, plan, and review |
-| B: git hooks | `.throughline/git-hooks/` | Commits with secrets or `.env` files; pushes to protected branches; pushes with failing tests. Works for every agent and every human |
-| C: agent hook | Claude Code `PreToolUse` | Force push, push to protected branches, `--no-verify`, changing `core.hooksPath`, `rm -r` outside the repo, writing secret files; asks before deploy commands |
+| 📏 A: rules | `rules:` in config | Project rules checked by spec, plan, and review |
+| 🪝 B: git hooks | `.throughline/git-hooks/` | Commits with secrets or `.env` files; pushes to protected branches; pushes with failing tests. Works for every agent and every human |
+| 🛑 C: agent hook | Claude Code `PreToolUse` | Force push, push to protected branches, `--no-verify`, changing `core.hooksPath`, `rm -r` outside the repo, writing secret files; asks before deploy commands |
 
 Turn a rule off per project by removing it from `guardrails.forbidden`.
 
-## Extensions
+## 🧩 Extensions
 
 Two kinds, registered under `extensions:` in the config:
 
-- **hook**: runs at a fixed point (`after-brainstorm`, `after-spec`, `after-plan`, `before-implement`, `after-verify`, `after-review`, `before-ship`, `after-ship`). A `required: true` hook that fails, fails the gate.
-- **flow**: its own entry point, chosen by the router when a request matches its `when`.
+- 🪝 **hook**: runs at a fixed point (`after-brainstorm`, `after-spec`, `after-plan`, `before-implement`, `after-verify`, `after-review`, `before-ship`, `after-ship`). A `required: true` hook that fails, fails the gate.
+- 🔀 **flow**: its own entry point, chosen by the router when a request matches its `when`.
 
 ```yaml
 extensions:
@@ -135,11 +212,14 @@ extensions:
 
 Write your own: [`EXTENSIONS.md`](skills/throughline-workflow/references/EXTENSIONS.md). The test for core vs extension: does every project that reaches production need it? Planned extensions are in [ROADMAP.md](ROADMAP.md).
 
-## Try it
+## 🧪 Try it
 
-[`examples/sample-app`](examples/sample-app) is a zero-dependency invoice API (Node ≥ 22.18) with a planted bug that its tests do not catch. Open it with your agent and report: *"Total invoice inv-1 shows Rp1.942.500, but 2 × Rp1.500.000 + Rp250.000 + 11% VAT = Rp3.607.500"*, then watch `throughline-bugfix` reproduce it as a failing test before fixing it. `reset.sh` puts the bug back.
+[`examples/sample-app`](examples/sample-app) is a zero-dependency invoice API (Node ≥ 22.18) with a planted bug that its tests do not catch.
 
-## Development
+> [!TIP]
+> Open it with your agent and report: *"Total invoice inv-1 shows Rp1.942.500, but 2 × Rp1.500.000 + Rp250.000 + 11% VAT = Rp3.607.500"*, then watch `throughline-bugfix` reproduce it as a failing test before fixing it. `reset.sh` puts the bug back.
+
+## 👩‍💻 Development
 
 See [AGENTS.md](AGENTS.md) for the skill contract and editing conventions.
 
@@ -148,7 +228,3 @@ bash scripts/check-skills.sh
 python3 tests/test-pre-tool-use.py && bash tests/test-git-hooks.sh && bash tests/test-adr-check.sh
 claude plugin validate . --strict
 ```
-
-## Credits
-
-Ideas from [obra/superpowers](https://github.com/obra/superpowers) (one gated workflow, verification before claims), [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (lifecycle coverage), [mattpocock/skills](https://github.com/mattpocock/skills) (spec → tickets → PR, git guardrails), and [github/spec-kit](https://github.com/github/spec-kit) (extensions and hook points).
