@@ -139,7 +139,7 @@ agent-ai/
 - [x] T5: Tulis `throughline-brainstorm` (+ `references/BRIEF-TEMPLATE.md`).
 - [x] T6: `throughline-workflow`: titik masuk per situasi (termasuk bug & hotfix), tabel status, kontrak artefak (`Owner:`, `## Log`), aturan sinkronisasi (D15), Iron Law global, `references/ADR-TEMPLATE.md`, approval chat/PR.
 - [x] T7: `throughline-write-spec`: baca `BRIEF.md`, langkah clarify, isi `Owner:`, cek `rules:`, deteksi pemicu ADR → ADR `Proposed` disodorkan bersama spec; mode approval PR membuka PR berisi SPEC.md (+ADR).
-- [ ] T8: `throughline-write-plan`: riset kode, task format story file, deteksi pemicu ADR baru, cek `rules:`.
+- [x] T8: `throughline-write-plan`: riset kode, task format story file, deteksi pemicu ADR baru, cek `rules:`.
 - [ ] T9: `throughline-implement`: catat keputusan & penyimpangan di `## Log`; pemicu ADR baru → berhenti, tulis ADR, tunggu persetujuan; perubahan perilaku → update spec dulu.
 - [ ] T10: `throughline-review`: cek drift (perilaku berubah tanpa update spec), cek ADR (pemicu tanpa `Accepted`, pelanggaran ADR `Accepted`), cek `rules:`. Ketiganya Blocking.
 - [ ] T11: Tulis `throughline-bugfix` (inti) dengan mode hotfix; hotfix ditutup catatan insiden di `## Log`.
