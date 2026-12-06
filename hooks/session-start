@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Claude Code SessionStart hook: put the throughline router into the session's context."""
+import json
+import os
+
+router = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "throughline-workflow", "SKILL.md")
+with open(router) as f:
+    text = f.read()
+body = text.split("---", 2)[2].strip() if text.startswith("---") else text
+
+context = (
+    "<throughline>\n"
+    "The throughline workflow is installed. For any request that will change code (feature, bugfix, hotfix, "
+    "refactor, release), follow this router first and load the stage skill it names (throughline-*). "
+    "For questions that change nothing, answer normally.\n\n"
+    f"{body}\n"
+    "</throughline>"
+)
+print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}}))
