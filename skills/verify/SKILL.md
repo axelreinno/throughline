@@ -1,0 +1,52 @@
+---
+name: verify
+description: Prove work meets its acceptance criteria with fresh command output before anyone calls it done. Use before claiming anything is complete, fixed, or passing, before commit/PR/merge, when PLAN.md has Status implemented, or when the user asks "is it done", "verify", "cek dulu", "sudah jalan?". Works alone.
+---
+
+# Verify
+
+**Iron law: no completion claim without fresh evidence.** If you did not run it in this session, you cannot say it passes.
+
+## Interface
+
+- Reads: acceptance criteria from `docs/specs/<slug>/SPEC.md`. If there is none: list what the user asked for as numbered criteria and check those.
+- Writes: `## Verify` in PLAN.md when it exists; otherwise the same report in chat.
+- Sets: `Status: verified` (only when the gate holds).
+- Next: `review` if installed; otherwise report the result.
+
+## 1. Run the checks
+
+Commands from `## spec2ship` in `AGENTS.md` / `CLAUDE.md` if present; else detect from manifests and CI config. Run each fully; read output and exit code.
+
+1. Full test suite
+2. Lint and typecheck
+3. Production build
+4. Stack checks:
+   - **Web**: open changed pages in a real browser; each spec'd state (loading, empty, error); no new console errors; keyboard reachable.
+   - **Backend**: hit changed endpoints on a running instance; 401 / 404-for-outsider paths; migrations up and down on a scratch DB.
+   - **Mobile**: build each platform; run on simulator/emulator; flows marked for device checks; offline path if spec'd.
+   - **AI app**: run evals; compare to the spec target and previous run; read every failed case; check latency/cost budget.
+
+## 2. Check criteria one by one
+
+For each criterion: the test or observation that proves it, and its result. A criterion without evidence is not met, even if every test is green.
+
+## 3. Report
+
+```markdown
+## Verify (<date>)
+- Tests: <command> → <N passed, 0 failed>
+- Lint/typecheck: <command> → clean
+- Build: <command> → exit 0
+- Stack checks: <what you did and saw>
+- AC-1: ✅ <evidence>
+- AC-2: ❌ <what is missing>
+```
+
+## Gate
+
+All green, all ✅ → `Status: verified`. Any ❌ → back to implementation (or `debug`) with the exact failure.
+
+## Red flags
+
+"should work" · "probably passes" · "looks good" · trusting a subagent's success report · a previous run's output · partial suite runs presented as the full result.

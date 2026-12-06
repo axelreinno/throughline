@@ -1,0 +1,47 @@
+# Interview guide
+
+## Format
+
+- One round = at most 4–5 questions. Ask a question only when its answer changes the spec.
+- Each question offers 2–4 concrete options; put your recommendation first and mark it **(Recommended)** with a one-line reason.
+- Questions that depend on an unanswered one wait for the next round.
+- Text format when there is no question tool:
+
+```
+1. Who can export invoices?
+   A. Only workspace admins (Recommended: matches existing billing permissions)
+   B. Any workspace member
+   C. Admins + accountants role (new role)
+```
+
+- Stop at 3 rounds. Anything still open becomes an assumption `A-n` or an Open Question.
+
+## Question bank
+
+Pick only what the request and repo leave open.
+
+**Every change**
+- Who is the primary user, and what triggers the need?
+- What does success look like in numbers or observable behaviour?
+- What is explicitly out of scope for this round?
+- Deadline or hard constraint (compliance, platform, budget)?
+
+**Web**
+- New page vs. change in an existing page? Which states (loading, empty, error) matter?
+- Public (SEO, unauthenticated) or behind login?
+
+**Backend/API**
+- Who may call it, and which data relation authorizes them?
+- Sync response or background job? Expected volume?
+- Is a schema migration needed; can it be backward compatible?
+
+**Mobile**
+- iOS, Android, or both? Minimum OS versions?
+- Must it work offline? What happens on reconnect?
+- Ship via store release or remote config / OTA?
+
+**AI app**
+- Which model, and what is the fallback when it fails or times out?
+- What does a correct answer look like? Who writes the first eval cases?
+- Latency and cost budget per request?
+- Can user input reach tools that write data or call external services? (prompt-injection boundary)

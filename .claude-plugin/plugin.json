@@ -1,0 +1,10 @@
+{
+  "name": "spec2ship",
+  "version": "0.1.0",
+  "description": "Strict spec → plan → implement → verify → review → ship pipeline for web, backend, mobile and AI apps.",
+  "license": "MIT",
+  "skills": "./skills",
+  "author": {
+    "name": "spec2ship"
+  }
+}
