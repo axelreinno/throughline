@@ -27,7 +27,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 ## 2. PR
 
-Push and open (`gh pr create` / `glab mr create`):
+Push the branch (the pre-push hook checks its name and runs `guardrails.pre_push`) and open the PR (`gh pr create` / `glab mr create`). With `pr: none` there is no PR: push the branch if a remote exists and merge locally in step 4. PR body:
 
 ```markdown
 ## What
@@ -51,9 +51,17 @@ With `ship.merge: squash` the PR title becomes the commit message, so it follows
 
 Watch until done. Failure → read the log, reproduce locally, fix, push (load `throughline-debug` when the cause is not obvious). Re-run only for a proven infrastructure flake, and say so.
 
-## 4. Merge
+## 4. Record, then merge
 
-Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`).
+Documents merge with the code, and a protected default branch takes no follow-up commit, so the record is the branch's last commit before the merge:
+
+```markdown
+## Ship (<date>)
+- PR: <url or "none (pr: none)">, merge: <ship.merge>
+- Deploy: <how, or none> · Smoke: <check> · Rollback: <command>
+```
+
+Set `Status: shipped` in PLAN.md and SPEC.md in that commit. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
 
 ## 5. Deploy
 
@@ -66,17 +74,10 @@ Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash`
 
 Run it against production; scan logs/error tracker for new errors. Failure → tell the user now, propose rollback, run it on their go.
 
-## 7. Record
+## 7. Close
 
-```markdown
-## Ship (<date>)
-- PR: <url>, merged <sha>
-- Deploy: <how, run url>
-- Smoke: <check> → ok
-```
-
-Set `Status: shipped`. Remove the local branch/worktree. Give the user the PR link.
+Report the merge sha, the deploy run, and the smoke result to the user (and on the PR). A failed smoke check after merge is a rollback plus a new bugfix, not an edit of the merged record; on an unprotected default branch the results may go into `## Ship` in a follow-up commit. Remove the local branch/worktree.
 
 ## Red flags
 
-Merging on yellow CI · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.
+Merging on yellow CI · `Status: shipped` with an empty `## Ship` · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.

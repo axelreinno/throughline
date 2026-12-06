@@ -52,7 +52,7 @@ Severity: **Critical** (remote exploit, data of other users or tenants, secret l
 
 - No open Critical or High → pass.
 - Any open Critical or High → **fail**: list them; fixes go through `throughline-implement` with a failing test first, then the stage re-runs and so does this hook.
-- Medium and Low: fix now or log as accepted risk with the user's name in `## Log`.
+- Medium and Low: fix now, or ask the user to accept the risk; only after they accept in chat, log it in `## Log` with their name. Until then the finding stays open in the gate summary.
 
 ## Red flags
 

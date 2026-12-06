@@ -69,7 +69,7 @@ Write the size into SPEC.md.
 4. **Decisions go to documents, not memory.** `DEC-n` / `A-n` in SPEC.md, deviations and decisions during work in `## Log`, project-level decisions as ADRs. Never rely on chat history or agent memory to carry a decision.
 5. **ADR gate.** A change that adds a dependency, datastore or service, a breaking migration, a public API contract change, an auth change, an infra or deploy change, or a new LLM provider or data-writing AI tool needs an ADR. Propose it with the spec or plan; if it appears during implementation, stop and wait for approval. Template: [`references/ADR-TEMPLATE.md`](references/ADR-TEMPLATE.md).
 6. **Ask before outward actions.** Merge and production deploy need the user's confirmation every time unless the config says `auto_merge: true`.
-7. **A gate ends your turn.** Ask the question, then stop; nothing the gate guards (code, status, merge) changes until the user answers. Never set an approved `Status:` the user did not give. Where there is no gate, hand off to the next stage without asking; never offer to stop before verify, review, or ship.
+7. **A gate ends your turn.** Ask the question, then stop; nothing the gate guards (code, status, merge) changes until the user answers. Never set an approved `Status:`, or write an approval or risk acceptance in the user's name, that the user did not give. Where there is no gate, hand off to the next stage without asking; never offer to stop before verify, review, or ship.
 
 ## Approval
 
