@@ -1,6 +1,6 @@
 ---
 name: throughline-verify
-description: Prove work meets its acceptance criteria with fresh command output before anyone calls it done. Use before claiming anything is complete, fixed, or passing, before commit/PR/merge, when PLAN.md has Status implemented, or when the user asks "is it done", "verify", "cek dulu", "sudah jalan?". Works alone.
+description: Prove work meets its acceptance criteria with fresh command output before anyone calls it done. Use before claiming anything is complete, fixed, or passing, before commit/PR/merge, when PLAN.md has Status implemented, or when the user asks "is it done", "verify", "cek dulu", "sudah jalan?". Hands off to throughline-review.
 ---
 
 # Verify
@@ -9,10 +9,10 @@ description: Prove work meets its acceptance criteria with fresh command output 
 
 ## Interface
 
-- Reads: acceptance criteria from `docs/throughline/<slug>/SPEC.md`. If there is none: list what the user asked for as numbered criteria and check those.
-- Writes: `## Verify` in PLAN.md when it exists; otherwise the same report in chat.
+- Reads: acceptance criteria from `docs/throughline/<slug>/SPEC.md`. Missing → stop and load `throughline-write-spec`.
+- Writes: `## Verify` in PLAN.md.
 - Sets: `Status: verified` (only when the gate holds).
-- Next: `throughline-review` if installed; otherwise report the result.
+- Next: load `throughline-review` (Micro: `throughline-ship`).
 
 ## 1. Run the checks
 

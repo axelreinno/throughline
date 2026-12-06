@@ -1,6 +1,6 @@
 ---
 name: throughline-review
-description: Review a branch diff for spec conformance, correctness, security, data safety, and simplicity, then fix Blocking findings. Also for handling review feedback from humans or bots. Use before opening or merging a PR, when PLAN.md has Status verified, or when the user says "review", "code review", "cek kodenya". Works alone.
+description: Review a branch diff for spec conformance, correctness, security, data safety, and simplicity, then fix Blocking findings. Also for handling review feedback from humans or bots. Use before opening or merging a PR, when PLAN.md has Status verified, or when the user says "review", "code review", "cek kodenya". Hands off to throughline-ship.
 ---
 
 # Review
@@ -9,10 +9,10 @@ description: Review a branch diff for spec conformance, correctness, security, d
 
 ## Interface
 
-- Reads: `git diff <default-branch>...HEAD`, plus `SPEC.md` / `PLAN.md` when they exist. Without a spec, review against the PR description or the user's stated intent.
-- Writes: `## Review` in PLAN.md when it exists; otherwise the findings in chat. Fix commits on the branch.
+- Reads: `git diff <default-branch>...HEAD`, `SPEC.md`, `PLAN.md`. For feedback on someone else's PR without a spec, review against the PR description.
+- Writes: `## Review` in PLAN.md. Fix commits on the branch.
 - Sets: `Status: reviewed`.
-- Next: `throughline-ship` if installed; otherwise tell the user it is ready for a PR.
+- Next: load `throughline-ship`.
 
 ## 1. Fresh eyes
 
@@ -41,7 +41,7 @@ Blocking = wrong behaviour, security hole, data-loss risk, or spec violation.
 
 ## 4. Fix
 
-Every Blocking and cheap Should, one commit each, affected tests re-run. A behaviour change → re-verify (`throughline-verify` if installed).
+Every Blocking and cheap Should, one commit each, affected tests re-run. A behaviour change → re-run `throughline-verify`.
 
 ## Receiving feedback
 

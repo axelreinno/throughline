@@ -8,8 +8,6 @@ write-spec → write-plan → implement → verify → review → ship
                         debug (support, called from any stage)
 ```
 
-**Lego bricks**: every skill works on its own (install just `verify` or `debug`), and they snap together through shared files when installed together. See the contract in [AGENTS.md](AGENTS.md).
-
 Each stage ends on a gate (user approval or fresh evidence) and writes its state to `docs/throughline/<slug>/`, so any agent or session can resume. `throughline-workflow` reads the `Status:` line and routes to the right stage.
 
 ## Install
@@ -25,7 +23,6 @@ Any agent (copy into user skill folders):
 bash scripts/install.sh            # claude + agents (.agents/skills) + gemini
 bash scripts/install.sh claude     # just one
 PROJECT=1 bash scripts/install.sh  # into the current repo
-SKILLS="verify debug" bash scripts/install.sh claude   # only some bricks
 ```
 
 ## Per-project setup

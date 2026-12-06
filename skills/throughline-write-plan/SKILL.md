@@ -1,6 +1,6 @@
 ---
 name: throughline-write-plan
-description: Break a spec or a clear request into small, ordered, independently testable tasks in PLAN.md, each mapped to an acceptance criterion with its test command. Use when a SPEC.md has Status spec-approved, or the user says "plan this", "break it down", "buat task/plan". Works alone; feeds implement when installed.
+description: Break a spec or a clear request into small, ordered, independently testable tasks in PLAN.md, each mapped to an acceptance criterion with its test command. Use when a SPEC.md has Status spec-approved, or the user says "plan this", "break it down", "buat task/plan". Hands off to throughline-implement.
 ---
 
 # Write plan
@@ -9,10 +9,10 @@ description: Break a spec or a clear request into small, ordered, independently 
 
 ## Interface
 
-- Reads: `docs/throughline/<slug>/SPEC.md`. If there is none: restate the request as 3–7 numbered acceptance criteria (`AC-n`), confirm them with the user, and save them as a minimal SPEC.md with `Status: spec-approved`.
+- Reads: `docs/throughline/<slug>/SPEC.md` with `Status: spec-approved`. Missing or not approved → stop and load `throughline-write-spec`.
 - Writes: `docs/throughline/<slug>/PLAN.md`.
 - Sets: `Status: plan-approved`.
-- Next: `throughline-implement` if installed; otherwise the plan is the checklist to code from.
+- Next: load `throughline-implement`.
 
 ## 1. Read
 

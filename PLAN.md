@@ -125,11 +125,11 @@ agent-ai/
 
 ### Fase 1 — Migrasi draf spec2ship → Throughline
 
-- [ ] T1: Rename 8 folder skill ke `throughline-*` (`using-spec2ship` → `throughline-workflow`), perbarui `name:` di frontmatter.
+- [x] T1: Rename 8 folder skill ke `throughline-*` (`using-spec2ship` → `throughline-workflow`), perbarui `name:` di frontmatter.
   - Cek: `name` = nama folder untuk semua skill (skrip awk kecil).
-- [ ] T2: Ganti semua rujukan `spec2ship` → `throughline`, path artefak → `docs/throughline/<slug>/`, rujukan config → `.throughline/config.yml`.
+- [x] T2: Ganti semua rujukan `spec2ship` → `throughline`, path artefak → `docs/throughline/<slug>/`, rujukan config → `.throughline/config.yml`.
   - Cek: `grep -ri spec2ship .` kosong.
-- [ ] T3: Ubah dari kontrak Lego ke terintegrasi: hapus jalur cadangan & "if installed", hand-off jadi wajib ("Next: load `throughline-verify`").
+- [x] T3: Ubah dari kontrak Lego ke terintegrasi: hapus jalur cadangan & "if installed", hand-off jadi wajib ("Next: load `throughline-verify`").
   - Cek: `grep -r "if installed" skills/` kosong.
 
 ### Fase 2 — Skill baru & penguatan

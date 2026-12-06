@@ -1,6 +1,6 @@
 ---
 name: throughline-debug
-description: Find the root cause of a bug, failing test, CI failure, or unexpected behaviour before changing code. Use when something fails and the cause is not obvious after one look, after a fix attempt did not work, or when the user says "debug", "kenapa error", "why is this failing". Works alone; any throughline stage can call it.
+description: Find the root cause of a bug, failing test, CI failure, or unexpected behaviour before changing code. Use when something fails and the cause is not obvious after one look, after a fix attempt did not work, or when the user says "debug", "kenapa error", "why is this failing". Any throughline stage calls it.
 ---
 
 # Debug
@@ -11,7 +11,7 @@ description: Find the root cause of a bug, failing test, CI failure, or unexpect
 
 - Reads: the failure (error, failing test, CI log, user report).
 - Writes: a failing test for the cause, the fix, and a one-line cause note in PLAN.md when it exists.
-- Next: return to whatever called you; standalone, report cause and fix with the passing test output.
+- Next: return to the stage that called you; when the user called it directly, report cause and fix with the passing test output.
 
 ## 1. Reproduce
 

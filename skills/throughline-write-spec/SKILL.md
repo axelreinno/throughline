@@ -1,6 +1,6 @@
 ---
 name: throughline-write-spec
-description: Turn an idea, feature request, or bug report into an implementation-ready SPEC.md with numbered, testable acceptance criteria, through a short structured interview. Use when the user wants to build, add, or change something and there is no approved spec, or says "spec this", "write a spec/PRD", "define requirements", "buatkan spec/PRD". Works alone; feeds write-plan when installed.
+description: Turn an idea, feature request, or bug report into an implementation-ready SPEC.md with numbered, testable acceptance criteria, through a short structured interview. Use when the user wants to build, add, or change something and there is no approved spec, or says "spec this", "write a spec/PRD", "define requirements", "buatkan spec/PRD". Hands off to throughline-write-plan.
 ---
 
 # Write spec
@@ -9,10 +9,10 @@ description: Turn an idea, feature request, or bug report into an implementation
 
 ## Interface
 
-- Reads: the request, the repo. Optional: `.throughline/config.yml`.
+- Reads: the request, the repo. `.throughline/config.yml` when present.
 - Writes: `docs/throughline/<slug>/SPEC.md` (`<slug>` = short kebab-case name).
 - Sets: `Status: spec-approved`.
-- Next: `throughline-write-plan` if installed; otherwise tell the user the spec is ready to build from.
+- Next: load `throughline-write-plan`.
 
 ## 1. Scan context
 

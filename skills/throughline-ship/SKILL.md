@@ -1,6 +1,6 @@
 ---
 name: throughline-ship
-description: Take a finished branch to production - PR with evidence and risk, CI green, merge, deploy, smoke check, rollback ready. Use when PLAN.md has Status reviewed, or the user says "ship it", "open a PR", "merge", "deploy", "rilis", "naikkan ke production". Works alone.
+description: Take a finished branch to production - PR with evidence and risk, CI green, merge, deploy, smoke check, rollback ready. Use when PLAN.md has Status reviewed, or the user says "ship it", "open a PR", "merge", "deploy", "rilis", "naikkan ke production". Last stage of throughline.
 ---
 
 # Ship
@@ -9,10 +9,10 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 ## Interface
 
-- Reads: the branch; `PLAN.md` Verify/Review sections when present; `.throughline/config.yml` for PR tool, deploy, smoke check, rollback. Missing config → ask once, offer to save it.
-- Writes: PR, `## Ship` in PLAN.md when it exists.
+- Reads: the branch; `PLAN.md` Verify and Review sections; `.throughline/config.yml` for PR tool, deploy, smoke check, rollback. Missing config → ask once, offer to save it.
+- Writes: PR, `## Ship` in PLAN.md.
 - Sets: `Status: shipped` in PLAN.md and SPEC.md.
-- Without verify/review evidence: run the test suite, lint, and build now and put the output in the PR. Never open a PR on unverified code.
+- Requires `## Verify` (and `## Review`, except Micro) in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
 
 ## 1. Pre-flight
 
@@ -40,7 +40,7 @@ Push and open (`gh pr create` / `glab mr create`):
 
 ## 3. CI
 
-Watch until done. Failure → read the log, reproduce locally, fix, push (`throughline-debug` if installed). Re-run only for a proven infrastructure flake, and say so.
+Watch until done. Failure → read the log, reproduce locally, fix, push (load `throughline-debug` when the cause is not obvious). Re-run only for a proven infrastructure flake, and say so.
 
 ## 4. Merge
 
