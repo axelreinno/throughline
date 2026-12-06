@@ -141,7 +141,7 @@ agent-ai/
 - [x] T7: `throughline-write-spec`: baca `BRIEF.md`, langkah clarify, isi `Owner:`, cek `rules:`, deteksi pemicu ADR → ADR `Proposed` disodorkan bersama spec; mode approval PR membuka PR berisi SPEC.md (+ADR).
 - [x] T8: `throughline-write-plan`: riset kode, task format story file, deteksi pemicu ADR baru, cek `rules:`.
 - [x] T9: `throughline-implement`: catat keputusan & penyimpangan di `## Log`; pemicu ADR baru → berhenti, tulis ADR, tunggu persetujuan; perubahan perilaku → update spec dulu.
-- [ ] T10: `throughline-review`: cek drift (perilaku berubah tanpa update spec), cek ADR (pemicu tanpa `Accepted`, pelanggaran ADR `Accepted`), cek `rules:`. Ketiganya Blocking.
+- [x] T10: `throughline-review`: cek drift (perilaku berubah tanpa update spec), cek ADR (pemicu tanpa `Accepted`, pelanggaran ADR `Accepted`), cek `rules:`. Ketiganya Blocking.
 - [ ] T11: Tulis `throughline-bugfix` (inti) dengan mode hotfix; hotfix ditutup catatan insiden di `## Log`.
   - Cek T5–T11: tiap SKILL.md punya Iron law, langkah ber-gate, Red flags; description ≤ 1024 char; ≤ ~150 baris (D19); router memuat aturan D18. Di repo contoh dengan bug yang ditanam, "kenapa error X" → bugfix → tes gagal → fix → verify; "production down" → mitigasi/rollback dulu.
 
