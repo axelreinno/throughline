@@ -1,6 +1,6 @@
 ---
 name: throughline-implement
-description: Implement a plan or a well-defined change with strict test-driven development, one commit per task, on a feature branch. Use when PLAN.md has Status plan-approved or implementing, or the user says "implement", "start coding", "lanjut task berikutnya", "kerjakan". Hands off to throughline-verify.
+description: Implement an approved PLAN.md with strict test-driven development, one commit per task, on a feature branch, logging every decision and deviation and stopping for an ADR when a new architectural trigger appears. Use when PLAN.md has Status plan-approved or implementing, or the user says "implement", "start coding", "lanjut task berikutnya", "kerjakan". Hands off to throughline-verify.
 ---
 
 # Implement
@@ -10,14 +10,14 @@ description: Implement a plan or a well-defined change with strict test-driven d
 ## Interface
 
 - Reads: `docs/throughline/<slug>/PLAN.md` with `Status: plan-approved` or `implementing`. Missing or not approved → stop and load `throughline-write-plan`.
-- Writes: commits on `feat/<slug>`; ticks tasks in PLAN.md when it exists.
+- Writes: commits on `feat/<slug>`; ticked tasks and `## Log` lines in PLAN.md; SPEC.md changes (approved) when behaviour must change; `Proposed` ADRs.
 - Sets: `Status: implementing`, then `implemented`.
 - Next: load `throughline-verify`.
 
 ## 1. Set up
 
 - Create or switch to the feature branch from an up-to-date default branch. Use a worktree if supported and other work is in progress.
-- Run the full test suite once and record the baseline. Red baseline → stop and tell the user; it hides your regressions.
+- Run the full test suite once and record the baseline in `## Log`. Red baseline → stop and tell the user; it hides your regressions. Continue only if the user accepts the known failures, and log that.
 
 ## 2. Per task, in order
 
@@ -25,7 +25,7 @@ description: Implement a plan or a well-defined change with strict test-driven d
 2. **Green**: minimum code to pass. Reuse existing helpers and patterns.
 3. **Refactor**: only what this task touched. Stay green.
 4. **Check**: the task's test → the touched area's tests → lint/typecheck.
-5. **Commit**: one per task, conventional message referencing the task (`feat: ... (T3)`), checkbox ticked in the same commit.
+5. **Commit**: one per task, conventional message referencing the task (`feat: ... (T3)`), checkbox and any `## Log` line in the same commit.
 
 Red step by stack:
 - **Web**: test at the user-visible level (rendered text, roles).
@@ -33,15 +33,22 @@ Red step by stack:
 - **Mobile**: widget/unit tests for logic; mark device-only checks for verification.
 - **AI app**: add eval cases for the behaviour; parsing, tool routing, and guards get unit tests.
 
-## 3. When stuck
+## 3. Decisions during work
+
+- **Small deviation** (another approach for the same behaviour, a task split in two): decide, then log one line in `## Log`: `<date> Tn: <what and why> · agent`.
+- **Behaviour must change** (an AC is wrong or missing): stop, propose the SPEC.md change, wait for approval, update SPEC.md and log it, then continue. Code never runs ahead of the spec.
+- **ADR trigger appears** (a new dependency, datastore or service, breaking migration, public contract change, auth or infra change, new LLM provider or data-writing AI tool, per `adr.triggers`): stop. Write a `Proposed` ADR from [`../throughline-workflow/references/ADR-TEMPLATE.md`](../throughline-workflow/references/ADR-TEMPLATE.md), present it, and wait. On approval mark it `Accepted`, log it, continue.
+- **Conflict with `rules:` or an `Accepted` ADR**: change the approach, or propose a superseding ADR. Never ship the conflict.
+
+## 4. When stuck
 
 - Cause not obvious after one look → load `throughline-debug`. No guess-and-retry.
-- Plan or spec is wrong → stop, explain, propose the change, wait for the user. Never silently diverge.
+- Plan is wrong (task impossible, missing step) → stop, explain, propose the PLAN.md change, wait for the user.
 - Same task fails 3 times → stop and report with evidence.
 
-## 4. Gate
+## 5. Gate
 
-All tasks done, full suite green against baseline, lint/typecheck clean. Set `Status: implemented`.
+All tasks done, full suite green against baseline, lint/typecheck clean, every deviation logged. Set `Status: implemented` and load `throughline-verify`.
 
 ## Delegation
 
@@ -49,4 +56,4 @@ With subagent support and independent tasks, give each task to a fresh subagent 
 
 ## Red flags
 
-Code before test · "I'll add tests after" · a test that never failed · several tasks in one commit · editing tests to make them pass.
+Code before test · "I'll add tests after" · a test that never failed · several tasks in one commit · editing tests to make them pass · a new dependency without an ADR · a deviation that is not in `## Log` · behaviour that differs from SPEC.md.
