@@ -19,6 +19,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 - Each `before-ship` extension in `extensions:` has run (optional ones too) and left its result or a `## Log` line.
 - The work is on its own branch, not the default branch (work committed straight on it: stop and tell the user). Up to date with the default branch; tests green after the update.
+- Branch name and every commit message (and the squash title) follow `git:` in the config.
 - Diff free of secrets, debug code, stray files (`git diff --stat <default>...HEAD`).
 - Migrations backward compatible with production.
 - `python3 <scripts>/adr-check.py` (located as in `throughline-review`) lists no trigger without an `Accepted` ADR.
@@ -39,7 +40,12 @@ Push and open (`gh pr create` / `glab mr create`):
 - Door: one-way | two-way
 - Blast radius: <who is affected if it breaks>
 - Rollback: <command/procedure>
+
+## Deferred
+<Should findings deferred and open Nits from ## Review; omit when empty>
 ```
+
+The PR title is the squash commit message: it follows `git.commits`.
 
 ## 3. CI
 

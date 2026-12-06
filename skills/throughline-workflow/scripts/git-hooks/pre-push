@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# throughline guardrail, layer B: no direct pushes to protected branches, and tests pass before any push.
+# throughline guardrail, layer B: no direct pushes to protected branches, branch names follow git.branch,
+# and tests pass before any push.
 set -uo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cfg() { python3 "$here/tl_config.py" get "$1" "$2" 2>/dev/null || echo "$2"; }
 
 protected=$(cfg guardrails.protected_branches "main master")
 test_cmd=$(cfg commands.test "")
+pattern=$(cfg git.branch "")
 root=$(python3 "$here/tl_config.py" root 2>/dev/null)
 [[ -n "$root" ]] || root=$(git rev-parse --show-toplevel)
 
@@ -20,6 +22,10 @@ while read -r _local_ref local_sha remote_ref _remote_sha; do
       exit 1
     fi
   done
+  if [[ -n "$pattern" && "$remote_ref" == refs/heads/* ]] && ! [[ "$branch" =~ $pattern ]]; then
+    echo "throughline: branch '$branch' does not match git.branch ($pattern). Rename it: git branch -m <new-name>"
+    exit 1
+  fi
   pushing=1
 done
 (( pushing )) || exit 0

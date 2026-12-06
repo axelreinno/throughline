@@ -17,7 +17,7 @@ description: Implement an approved PLAN.md with strict test-driven development, 
 
 ## 1. Set up
 
-- Create or switch to the feature branch from an up-to-date default branch. Use a worktree if supported and other work is in progress.
+- Create or switch to the feature branch (the `Branch:` in PLAN.md, matching `git.branch`) from an up-to-date default branch. Use a worktree if supported and other work is in progress.
 - Take test, lint, and typecheck commands from `.throughline/config.yml` (`commands`).
 - Run the full test suite once and record the baseline in `## Log`. Red baseline → stop and tell the user; it hides your regressions. Continue only if the user accepts the known failures, and log that.
 
@@ -27,7 +27,7 @@ description: Implement an approved PLAN.md with strict test-driven development, 
 2. **Green**: minimum code to pass. Reuse existing helpers and patterns.
 3. **Refactor**: only what this task touched. Stay green.
 4. **Check**: the task's test → the touched area's tests → lint/typecheck.
-5. **Commit**: one per task, conventional message referencing the task (`feat: ... (T3)`), checkbox and any `## Log` line in the same commit.
+5. **Commit**: one per task, message per `git.commits` (default Conventional Commits) referencing the task (`feat(invoices): ... (T3)`), checkbox and any `## Log` line in the same commit.
 
 Red step by stack:
 - **Web**: test at the user-visible level (rendered text, roles).

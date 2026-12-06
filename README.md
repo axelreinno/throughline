@@ -146,7 +146,7 @@ bash ~/.claude/skills/throughline-workflow/scripts/init-project.sh
 # or from a clone: bash <throughline>/skills/throughline-workflow/scripts/init-project.sh
 ```
 
-It creates `.throughline/git-hooks/` (commit it), sets `core.hooksPath`, creates `docs/adr/`, and adds a short throughline block to `AGENTS.md`. The router offers to run it if it sees the hooks are missing.
+It creates `.throughline/git-hooks/` (commit it), sets `core.hooksPath`, creates `docs/adr/`, and adds a short throughline block to `AGENTS.md`. The router offers to run it if it sees the hooks are missing. Run it again after updating throughline to pick up new hooks.
 
 `.throughline/config.yml` is written by the agent on first use: it detects your commands from manifests and CI and asks only for what it cannot detect. Every stage reads the same file. Full annotated template: [`skills/throughline-workflow/references/config.yml`](skills/throughline-workflow/references/config.yml).
 
@@ -157,6 +157,8 @@ stack: { type: web, framework: nextjs }       # web | backend | mobile | ai-app
 commands: { test: pnpm test, lint: pnpm lint, typecheck: pnpm typecheck, build: pnpm build, evals: none }
 ship: { default_branch: main, pr: gh, deploy: "auto on merge via Vercel",
         smoke: "curl -fsS https://example.com/health", rollback: "vercel rollback", auto_merge: false }
+git: { branch: "^(feat|fix|hotfix|chore|refactor|docs)/[a-z0-9._-]+$", commits: conventional }
+review: { nits: report }         # report | fix | ignore
 approval: chat                   # chat | pr  (pr: spec, plan and ADRs approved in a PR)
 adr: { dir: docs/adr, triggers: [dependency, datastore, breaking-migration, public-api, auth, infra, llm-provider] }
 rules:                           # guardrail layer A, checked in spec, plan and review
@@ -192,7 +194,7 @@ Documents are committed on the feature branch with the code and merged in the sa
 | Layer | Where | What it stops |
 |-------|-------|---------------|
 | 📏 A: rules | `rules:` in config | Project rules checked by spec, plan, and review |
-| 🪝 B: git hooks | `.throughline/git-hooks/` | Commits with secrets or `.env` files; pushes to protected branches; pushes with failing tests. Works for every agent and every human |
+| 🪝 B: git hooks | `.throughline/git-hooks/` | Commits with secrets or `.env` files; commit messages that are not Conventional Commits; pushes to protected branches or of branches off `git.branch`; pushes with failing tests. Works for every agent and every human |
 | 🛑 C: agent hook | Claude Code `PreToolUse` | Force push, push to protected branches, `--no-verify`, changing `core.hooksPath`, `rm -r` outside the repo, writing secret files; asks before deploy commands |
 
 Turn a rule off per project by removing it from `guardrails.forbidden`.

@@ -24,7 +24,7 @@ With subagent support, give the review to a fresh subagent with only the diff, S
 1. **Spec**: every AC implemented as written; nothing out of scope.
 2. **Drift**: behaviour in the diff that SPEC.md does not describe, or a decision in the diff that is not in `## Log` or SPEC.md. Either the spec and log are updated (with the user's approval) or the code changes.
 3. **ADRs**: run `python3 <scripts>/adr-check.py` (`<scripts>` is the throughline scripts folder named at session start, else `../throughline-workflow/scripts` from this skill's folder; never search the disk for it, and if it is missing say so and mark the ADR check unverified) for the candidate triggers, then judge: every real trigger has an `Accepted` ADR; nothing contradicts an `Accepted` ADR. Triggers the script cannot see by file (a new external service called over HTTP, a model change in code) are checked by reading the diff.
-4. **Rules**: every item in `rules:` holds for the diff.
+4. **Rules**: every item in `rules:` holds for the diff; branch name and commit messages follow `git:`.
 5. **Correctness**: empty/null/max, concurrency, time zones, error paths, cleanup.
 6. **Security**: authz on every new access path, validation at trust boundaries, no secrets in code or logs, injection (SQL, shell, prompt), needless new dependencies.
 7. **Data safety**: reversible migrations, backward compatible with the running version during deploy.
@@ -40,6 +40,8 @@ With subagent support, give the review to a fresh subagent with only the diff, S
 - [Should] ... → fixed | deferred <issue>
 - [Nit] ...
 ```
+
+Nits follow `review.nits`: `report` (default) lists them, `fix` fixes the cheap ones, `ignore` leaves them out. A Nit never blocks.
 
 Blocking = wrong behaviour, security hole, data-loss risk, spec violation, drift, a fired trigger without an `Accepted` ADR, a contradicted ADR, or a broken rule.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Set up throughline guardrails in the current git repository:
-#   .throughline/git-hooks/  shared pre-commit and pre-push hooks (commit this folder)
+#   .throughline/git-hooks/  shared pre-commit, commit-msg and pre-push hooks (commit this folder)
 #   core.hooksPath           points git at them (each teammate runs this script once)
 #   docs/adr/                ADR folder (or adr.dir from the config)
 #   AGENTS.md                a short block that sends other agents to the router
@@ -11,8 +11,8 @@ src="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 root="$(git rev-parse --show-toplevel)"
 
 mkdir -p "$root/.throughline/git-hooks"
-cp "$src/git-hooks/pre-commit" "$src/git-hooks/pre-push" "$src/tl_config.py" "$root/.throughline/git-hooks/"
-chmod +x "$root/.throughline/git-hooks/pre-commit" "$root/.throughline/git-hooks/pre-push"
+cp "$src/git-hooks/pre-commit" "$src/git-hooks/commit-msg" "$src/git-hooks/pre-push" "$src/tl_config.py" "$root/.throughline/git-hooks/"
+chmod +x "$root/.throughline/git-hooks/pre-commit" "$root/.throughline/git-hooks/commit-msg" "$root/.throughline/git-hooks/pre-push"
 git -C "$root" config core.hooksPath .throughline/git-hooks
 
 adr_dir=$(cd "$root" && python3 "$src/tl_config.py" get adr.dir docs/adr 2>/dev/null || echo docs/adr)

@@ -22,4 +22,11 @@ git push -q origin feat/x >/dev/null 2>&1; check "push with failing tests is ref
 git revert --no-edit HEAD >/dev/null
 git push -q origin feat/x >/dev/null 2>&1; check "push with passing tests is allowed" $? 0
 git push -q origin --delete feat/x >/dev/null 2>&1; check "branch deletion skips tests" $? 0
+
+printf 'git:\n  branch: "^(feat|fix)/[a-z0-9-]+$"\n  commits: conventional\n' >> .throughline/config.yml
+git add -A; git commit -qm "add git rules" >/dev/null 2>&1; check "non-conventional message is refused" $? 1
+git commit -qm "chore(config): add git rules" >/dev/null 2>&1; check "conventional message is allowed" $? 0
+git commit -q --allow-empty -m "feat!: breaking change (T2)" >/dev/null 2>&1; check "breaking-change marker is allowed" $? 0
+git checkout -qb wip/y; git push -q origin wip/y >/dev/null 2>&1; check "push of a branch off git.branch is refused" $? 1
+git branch -qm feat/y; git push -q origin feat/y >/dev/null 2>&1; check "push of a branch matching git.branch is allowed" $? 0
 exit $fail

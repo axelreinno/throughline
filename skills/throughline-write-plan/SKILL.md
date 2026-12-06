@@ -51,7 +51,7 @@ Each task is a story file: someone with only this task, SPEC.md, and the repo ca
 
 Status: draft
 Spec: ./SPEC.md
-Branch: feat/<slug>
+Branch: feat/<slug>          (must match git.branch from the config)
 
 ## Tasks
 - [ ] T1: <behaviour> — AC-1
