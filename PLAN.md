@@ -154,7 +154,7 @@ agent-ai/
 
 ### Fase 4 — Guardrail & ADR mekanis
 
-- [ ] T15: Lapis B: `templates/git-hooks/pre-commit` (scan secret via gitleaks bila ada, fallback pola sederhana; tolak `.env`) dan `pre-push` (tolak push ke `protected_branches`, jalankan `commands.test`). Dipasang `scripts/init-project.sh` lewat `core.hooksPath`.
+- [x] T15: Lapis B: `templates/git-hooks/pre-commit` (scan secret via gitleaks bila ada, fallback pola sederhana; tolak `.env`) dan `pre-push` (tolak push ke `protected_branches`, jalankan `commands.test`). Dipasang `scripts/init-project.sh` lewat `core.hooksPath`.
   - Cek: di repo contoh, commit berisi `AWS_SECRET_ACCESS_KEY=...` ditolak; `git push origin main` ditolak; push branch fitur dengan tes merah ditolak.
 - [ ] T16: Lapis C: `hooks/pre-tool-use` untuk Claude Code (blokir force-push, push ke branch terlindungi, edit `.env`/secret, `--no-verify`, `rm -rf` di luar repo; perintah deploy → minta konfirmasi). Pelajari mattpocock `git-guardrails-claude-code`.
   - Cek: tiap perintah terlarang diblokir dengan pesan alasan; perintah biasa (`git push origin feat/x`) lolos.

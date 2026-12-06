@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# throughline guardrail, layer B: no direct pushes to protected branches, and tests pass before any push.
+set -uo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cfg() { python3 "$here/tl_config.py" get "$1" "$2" 2>/dev/null || echo "$2"; }
+
+protected=$(cfg guardrails.protected_branches "main master")
+test_cmd=$(cfg commands.test "")
+root=$(python3 "$here/tl_config.py" root 2>/dev/null)
+[[ -n "$root" ]] || root=$(git rev-parse --show-toplevel)
+
+zero=0000000000000000000000000000000000000000
+pushing=0
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [[ "$local_sha" == "$zero" ]] && continue   # deleting a remote branch
+  branch=${remote_ref#refs/heads/}
+  for p in $protected; do
+    if [[ "$branch" == "$p" ]]; then
+      echo "throughline: direct push to protected branch '$p' refused. Push a feature branch and open a PR."
+      exit 1
+    fi
+  done
+  pushing=1
+done
+(( pushing )) || exit 0
+
+if [[ -z "$test_cmd" || "$test_cmd" == none ]]; then
+  echo "throughline: no commands.test in .throughline/config.yml; tests not run before push"
+  exit 0
+fi
+echo "throughline: running '$test_cmd' before push"
+if ! out=$(cd "$root" && bash -c "$test_cmd" 2>&1); then
+  echo "$out" | tail -20
+  echo "throughline: tests failed; push refused"
+  exit 1
+fi
