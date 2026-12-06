@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # throughline guardrail, layer B: no direct pushes to protected branches, branch names follow git.branch,
-# and tests pass before any push.
+# and the checks in guardrails.pre_push (default: test) pass before any push.
 set -uo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cfg() { python3 "$here/tl_config.py" get "$1" "$2" 2>/dev/null || echo "$2"; }
 
 protected=$(cfg guardrails.protected_branches "main master")
-test_cmd=$(cfg commands.test "")
+checks=$(cfg guardrails.pre_push "test")
 pattern=$(cfg git.branch "")
 root=$(python3 "$here/tl_config.py" root 2>/dev/null)
 [[ -n "$root" ]] || root=$(git rev-parse --show-toplevel)
@@ -30,13 +30,16 @@ while read -r _local_ref local_sha remote_ref _remote_sha; do
 done
 (( pushing )) || exit 0
 
-if [[ -z "$test_cmd" || "$test_cmd" == none ]]; then
-  echo "throughline: no commands.test in .throughline/config.yml; tests not run before push"
-  exit 0
-fi
-echo "throughline: running '$test_cmd' before push"
-if ! out=$(cd "$root" && bash -c "$test_cmd" 2>&1); then
-  echo "$out" | tail -20
-  echo "throughline: tests failed; push refused"
-  exit 1
-fi
+for check in $checks; do   # names of commands.* keys, e.g. test lint typecheck
+  cmd=$(cfg "commands.$check" "")
+  if [[ -z "$cmd" || "$cmd" == none ]]; then
+    echo "throughline: no commands.$check in .throughline/config.yml; $check not run before push"
+    continue
+  fi
+  echo "throughline: running $check ('$cmd') before push"
+  if ! out=$(cd "$root" && bash -c "$cmd" 2>&1); then
+    echo "$out" | tail -20
+    echo "throughline: $check failed; push refused"
+    exit 1
+  fi
+done

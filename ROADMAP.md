@@ -12,9 +12,16 @@ Aturan masuk: sebuah item dikerjakan bila uji coba nyata atau proyek nyata membu
 | `eval-gate` | `after-verify` | ya | AI app: jalankan `commands.evals`, skor tidak boleh turun dari baseline, baca setiap kasus gagal | sample-app punya fitur AI tiruan + eval set |
 | `perf-budget` | `after-verify` | opsional | Web: Lighthouse / ukuran bundle di bawah batas di config | sample-app punya halaman web |
 | `a11y-audit` | `after-review` | opsional | Web: axe / pemeriksaan keyboard, label, kontras | sample-app punya halaman web |
+| `release-tag` | `after-ship` | opsional | Buat tag semver dari saran `changelog`, push tag, rilis GitHub/GitLab dengan isi entry changelog | repo uji dengan remote dan `pr: gh` |
 | `sonarqube` | `after-verify` | konfigurabel | `sonar-scanner` + baca quality gate; tentukan aturan bila bertentangan dengan `security-audit` | server SonarQube atau token SonarCloud |
 
 Pekerjaan pendukung: perluas `examples/sample-app/` dengan halaman web kecil, fitur AI tiruan beserta eval set, dan beberapa dependency.
+
+## Aturan git dan MR (tunggu proyek yang butuh)
+
+- Nomor tiket di branch dan commit (`git.ticket: "PROJ-[0-9]+"`), dicek `commit-msg` dan `pre-push`: untuk tim dengan Jira/Linear.
+- Menghormati template MR repo (`.github/pull_request_template.md`): isi template digabung dengan Evidence/Risk/Deferred, bukan ditimpa.
+- Reviewer otomatis di ship (`ship.reviewers` atau CODEOWNERS).
 
 ## Extension lain (belum dijadwalkan)
 

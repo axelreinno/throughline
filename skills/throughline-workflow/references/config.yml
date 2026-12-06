@@ -20,14 +20,18 @@ ship:
   deploy: "auto on merge via Vercel"
   smoke: "curl -fsS https://example.com/health"
   rollback: "vercel rollback"
+  merge: squash                # squash | merge | rebase
   auto_merge: false            # true skips the merge confirmation; deploy still asks
 
 git:                           # checked by the commit-msg and pre-push hooks; leave a key out to turn its check off
   branch: "^(feat|fix|hotfix|chore|refactor|docs)/[a-z0-9._-]+$"   # pattern for work branches (protected branches excepted)
   commits: conventional        # conventional | none
+  update: merge                # how a branch catches up with the default branch: merge | rebase
+                               # (rebase on a pushed branch needs --force-with-lease, which the agent hook asks you to confirm)
 
 review:
   nits: report                 # report: list them · fix: fix the cheap ones · ignore: leave them out
+  max_diff_lines: 400          # a bigger diff (lockfiles and generated files excluded) is a Should finding: split it
 
 approval: chat                 # chat | pr  (pr: spec, plan and ADRs are approved in a PR)
 
@@ -45,5 +49,6 @@ rules:                         # project rules (guardrail layer A), checked in s
 guardrails:                    # layers B (git hooks) and C (agent hooks)
   protected_branches: [main]
   forbidden: [force-push, push-protected, edit-env, skip-hooks]
+  pre_push: [test, lint, typecheck]   # commands.* run by the pre-push hook; default [test]
 
 extensions: {}                 # see EXTENSIONS.md

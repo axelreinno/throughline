@@ -18,7 +18,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 ## 1. Pre-flight
 
 - Each `before-ship` extension in `extensions:` has run (optional ones too) and left its result or a `## Log` line.
-- The work is on its own branch, not the default branch (work committed straight on it: stop and tell the user). Up to date with the default branch; tests green after the update.
+- The work is on its own branch, not the default branch (work committed straight on it: stop and tell the user). Up to date with the default branch, by `git.update` (default `merge`; `rebase` on a pushed branch needs `--force-with-lease`, which asks the user); tests green after the update.
 - Branch name and every commit message (and the squash title) follow `git:` in the config.
 - Diff free of secrets, debug code, stray files (`git diff --stat <default>...HEAD`).
 - Migrations backward compatible with production.
@@ -45,7 +45,7 @@ Push and open (`gh pr create` / `glab mr create`):
 <Should findings deferred and open Nits from ## Review; omit when empty>
 ```
 
-The PR title is the squash commit message: it follows `git.commits`.
+With `ship.merge: squash` the PR title becomes the commit message, so it follows `git.commits`.
 
 ## 3. CI
 
@@ -53,7 +53,7 @@ Watch until done. Failure → read the log, reproduce locally, fix, push (load `
 
 ## 4. Merge
 
-Show CI status, review state, risk block; ask. Merge per project convention (squash by default).
+Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`).
 
 ## 5. Deploy
 

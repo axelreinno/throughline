@@ -29,4 +29,11 @@ git commit -qm "chore(config): add git rules" >/dev/null 2>&1; check "convention
 git commit -q --allow-empty -m "feat!: breaking change (T2)" >/dev/null 2>&1; check "breaking-change marker is allowed" $? 0
 git checkout -qb wip/y; git push -q origin wip/y >/dev/null 2>&1; check "push of a branch off git.branch is refused" $? 1
 git branch -qm feat/y; git push -q origin feat/y >/dev/null 2>&1; check "push of a branch matching git.branch is allowed" $? 0
+
+sed -i.bak 's/lint: none/lint: "echo lint broke; exit 1"/' .throughline/config.yml && rm .throughline/config.yml.bak
+printf 'guardrails:\n  pre_push: [test, lint]\n' >> .throughline/config.yml
+git checkout -qb feat/z; git commit -qam "chore: run lint before push"
+git push -q origin feat/z >/dev/null 2>&1; check "push with failing lint is refused" $? 1
+sed -i.bak 's/lint: "echo lint broke; exit 1"/lint: "true"/' .throughline/config.yml && rm .throughline/config.yml.bak
+git commit -qam "chore: fix lint"; git push -q origin feat/z >/dev/null 2>&1; check "push with passing test and lint is allowed" $? 0
 exit $fail
