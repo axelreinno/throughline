@@ -17,6 +17,7 @@ description: Implement an approved PLAN.md with strict test-driven development, 
 ## 1. Set up
 
 - Create or switch to the feature branch from an up-to-date default branch. Use a worktree if supported and other work is in progress.
+- Take test, lint, and typecheck commands from `.throughline/config.yml` (`commands`).
 - Run the full test suite once and record the baseline in `## Log`. Red baseline → stop and tell the user; it hides your regressions. Continue only if the user accepts the known failures, and log that.
 
 ## 2. Per task, in order

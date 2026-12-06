@@ -56,14 +56,4 @@ Branch: feat/<slug>
 
 ## Config
 
-```yaml
-version: 1
-language: en            # language of SPEC/PLAN/ADR documents
-stack: { type: web, framework: nextjs }
-commands: { test: pnpm test, lint: pnpm lint, typecheck: pnpm typecheck, build: pnpm build, evals: none }
-ship: { default_branch: main, pr: gh, deploy: "auto on merge via Vercel", smoke: "curl -fsS https://example.com/health", rollback: "vercel rollback", auto_merge: false }
-approval: chat          # chat | pr
-adr:
-  dir: docs/adr
-  triggers: [dependency, datastore, breaking-migration, public-api, auth, infra, llm-provider]
-```
+`.throughline/config.yml`, every key optional. Full annotated template: [`config.yml`](config.yml).

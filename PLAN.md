@@ -111,8 +111,7 @@ agent-ai/
   hooks/hooks.json                               SessionStart → hooks/session-start
   hooks/session-start                            cetak isi throughline-workflow/SKILL.md ke konteks
   hooks/pre-tool-use                             guardrail lapis C (Claude Code)
-  skills/throughline-*/SKILL.md (+ references/)  10 skill inti; ADR template di throughline-workflow/references/
-  templates/config.yml                           contoh .throughline/config.yml
+  skills/throughline-*/SKILL.md (+ references/)  10 skill inti; ADR template, ARTIFACTS.md, config.yml, EXTENSIONS.md di throughline-workflow/references/
   templates/git-hooks/pre-commit, pre-push       guardrail lapis B
   scripts/install.sh                             salin skills ke .claude/.agents/.gemini
   scripts/init-project.sh                        di proyek: buat .throughline/ (config + git-hooks), set core.hooksPath, docs/adr/
@@ -147,7 +146,7 @@ agent-ai/
 
 ### Fase 3 — Konfigurasi & extension
 
-- [ ] T12: Template config lengkap di `skills/throughline-workflow/references/config.yml` (satu sumber, ikut terpasang bersama skill; dipakai juga oleh `init-project.sh`) + semua skill membaca `.throughline/config.yml` (fallback: deteksi dari manifest, tanyakan sekali, tawarkan simpan).
+- [x] T12: Template config lengkap di `skills/throughline-workflow/references/config.yml` (satu sumber, ikut terpasang bersama skill; dipakai juga oleh `init-project.sh`) + semua skill membaca `.throughline/config.yml` (fallback: deteksi dari manifest, tanyakan sekali, tawarkan simpan).
 - [ ] T13: Kontrak extension di `throughline-workflow` (flow/hook, field `skill`/`when`/`rejoin`/`at`/`required`, titik hook); router mengalihkan ke flow extension yang cocok; tiap skill inti menjalankan hook `before-`/`after-` tahapnya, `required: true` tidak boleh dilewati.
   - Cek: tanpa bagian `extensions:`, alur inti tidak berubah; semua skill inti kecuali `throughline-debug` memuat langkah hook.
 - [ ] T14: Pilih & tulis satu extension nyata untuk menguji mekanisme (kandidat: `security-audit`, `to-issues`, `changelog`, `store-release`). **Menunggu pilihan user.**

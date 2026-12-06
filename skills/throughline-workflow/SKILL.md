@@ -18,7 +18,7 @@ Throughline is one workflow. Each stage ends on a gate and hands off to the next
 
 ## 1. Read the state
 
-Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read the config; if it is missing, detect commands from manifests and CI config, ask once for the rest, and offer to save `.throughline/config.yml` (format: [`references/ARTIFACTS.md`](references/ARTIFACTS.md)).
+Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read `.throughline/config.yml`. Missing file or key: detect commands from manifests and CI config, ask once for what cannot be detected, and offer to save the file from [`references/config.yml`](references/config.yml). Every stage uses the same config; none asks again for what it holds.
 
 Done when you know whether this is new work or work in progress, and who owns it.
 

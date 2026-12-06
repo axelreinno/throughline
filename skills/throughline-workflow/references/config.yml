@@ -1,0 +1,42 @@
+# .throughline/config.yml — one file per project. Every key is optional;
+# a missing key falls back to detection from manifests and CI config.
+version: 1                     # config and document format version
+language: en                   # language of SPEC/PLAN/ADR documents: en | id | ...
+
+stack:
+  type: web                    # web | backend | mobile | ai-app
+  framework: nextjs
+
+commands:                      # "none" when a command does not exist
+  test: pnpm test
+  lint: pnpm lint
+  typecheck: pnpm typecheck
+  build: pnpm build
+  evals: none                  # AI apps: the command that runs the eval set
+
+ship:
+  default_branch: main
+  pr: gh                       # gh | glab | none
+  deploy: "auto on merge via Vercel"
+  smoke: "curl -fsS https://example.com/health"
+  rollback: "vercel rollback"
+  auto_merge: false            # true skips the merge confirmation; deploy still asks
+
+approval: chat                 # chat | pr  (pr: spec, plan and ADRs are approved in a PR)
+
+adr:
+  dir: docs/adr
+  triggers: [dependency, datastore, breaking-migration, public-api, auth, infra, llm-provider]
+  paths:                       # file patterns for mechanical detection (scripts/adr-check.sh)
+    dependency: [package.json, pnpm-lock.yaml]
+    infra: [Dockerfile, "infra/**", ".github/workflows/**"]
+    auth: ["src/auth/**"]
+
+rules:                         # project rules (guardrail layer A), checked in spec, plan, review
+  - "Every new endpoint has a resource-level authz check"
+
+guardrails:                    # layers B (git hooks) and C (agent hooks)
+  protected_branches: [main]
+  forbidden: [force-push, push-protected, edit-env, skip-hooks]
+
+extensions: {}                 # see EXTENSIONS.md
