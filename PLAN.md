@@ -110,12 +110,15 @@ agent-ai/
   .claude-plugin/plugin.json, marketplace.json   (name: throughline)
   hooks/hooks.json                               SessionStart → hooks/session-start
   hooks/session-start                            cetak isi throughline-workflow/SKILL.md ke konteks
-  hooks/pre-tool-use                             guardrail lapis C (Claude Code)
+  hooks/pre-tool-use                             guardrail lapis C (Claude Code), Python stdlib
   skills/throughline-*/SKILL.md (+ references/)  10 skill inti; ADR template, ARTIFACTS.md, config.yml, EXTENSIONS.md di throughline-workflow/references/
-  templates/git-hooks/pre-commit, pre-push       guardrail lapis B
-  scripts/install.sh                             salin skills ke .claude/.agents/.gemini
-  scripts/init-project.sh                        di proyek: buat .throughline/ (config + git-hooks), set core.hooksPath, docs/adr/
-  scripts/adr-check.sh                           git diff --name-only vs adr.paths → daftar pemicu
+  skills/throughline-workflow/scripts/           ikut terpasang bersama skill:
+    git-hooks/pre-commit, pre-push               guardrail lapis B
+    init-project.sh                              di proyek: .throughline/git-hooks, core.hooksPath, docs/adr/
+    adr-check.py                                 diff vs adr.paths (+ scan manifest) → daftar pemicu
+    tl_config.py                                 pembaca config (PyYAML → Ruby → default)
+  scripts/install.sh, check-skills.sh            salin skills; cek bentuk SKILL.md
+  tests/                                         uji regresi guardrail dan adr-check
   AGENTS.md                                      pengganti hook untuk agent non-Claude
   README.md
 ```
@@ -158,7 +161,7 @@ agent-ai/
   - Cek: di repo contoh, commit berisi `AWS_SECRET_ACCESS_KEY=...` ditolak; `git push origin main` ditolak; push branch fitur dengan tes merah ditolak.
 - [x] T16: Lapis C: `hooks/pre-tool-use` untuk Claude Code (blokir force-push, push ke branch terlindungi, edit `.env`/secret, `--no-verify`, `rm -rf` di luar repo; perintah deploy → minta konfirmasi). Pelajari mattpocock `git-guardrails-claude-code`.
   - Cek: tiap perintah terlarang diblokir dengan pesan alasan; perintah biasa (`git push origin feat/x`) lolos.
-- [ ] T17: `scripts/adr-check.sh`: `git diff --name-only <base>...HEAD` dicocokkan ke `adr.paths` → daftar pemicu; dipakai `throughline-review` dan `throughline-ship` pre-flight.
+- [x] T17: `scripts/adr-check.sh`: `git diff --name-only <base>...HEAD` dicocokkan ke `adr.paths` → daftar pemicu; dipakai `throughline-review` dan `throughline-ship` pre-flight.
   - Cek: menambah dependency di repo contoh memunculkan pemicu `dependency`; diff tanpa pemicu → kosong.
 
 ### Fase 5 — Packaging

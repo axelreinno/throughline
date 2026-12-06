@@ -18,7 +18,7 @@ Throughline is one workflow. Each stage ends on a gate and hands off to the next
 
 ## 1. Read the state
 
-Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read `.throughline/config.yml`. Missing file or key: detect commands from manifests and CI config, ask once for what cannot be detected, and offer to save the file from [`references/config.yml`](references/config.yml). Every stage uses the same config; none asks again for what it holds.
+Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read `.throughline/config.yml`. Missing file or key: detect commands from manifests and CI config, ask once for what cannot be detected, and offer to save the file from [`references/config.yml`](references/config.yml). Every stage uses the same config; none asks again for what it holds. If `git config core.hooksPath` is not `.throughline/git-hooks`, offer to run [`scripts/init-project.sh`](scripts/init-project.sh) once (shared git hooks and the ADR folder).
 
 Done when you know whether this is new work or work in progress, and who owns it.
 

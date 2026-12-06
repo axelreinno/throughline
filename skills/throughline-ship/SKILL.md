@@ -20,6 +20,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 - Up to date with the default branch; tests green after the update.
 - Diff free of secrets, debug code, stray files (`git diff --stat <default>...HEAD`).
 - Migrations backward compatible with production.
+- `python3 ../throughline-workflow/scripts/adr-check.py` lists no trigger without an `Accepted` ADR.
 - Rollback known and written down.
 
 ## 2. PR
