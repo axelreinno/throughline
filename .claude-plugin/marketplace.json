@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
-  "name": "spec2ship",
-  "description": "Spec-to-ship agent skills pipeline.",
+  "name": "throughline",
+  "description": "Throughline: one disciplined thread from idea to production.",
   "owner": {
-    "name": "spec2ship"
+    "name": "throughline"
   },
   "plugins": [
     {
-      "name": "spec2ship",
+      "name": "throughline",
       "source": "./",
       "description": "Strict spec → plan → implement → verify → review → ship pipeline for web, backend, mobile and AI apps.",
       "version": "0.1.0"

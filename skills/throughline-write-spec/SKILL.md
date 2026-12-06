@@ -9,14 +9,14 @@ description: Turn an idea, feature request, or bug report into an implementation
 
 ## Interface
 
-- Reads: the request, the repo. Optional: `## spec2ship` in `AGENTS.md` / `CLAUDE.md`.
-- Writes: `docs/specs/<slug>/SPEC.md` (`<slug>` = short kebab-case name).
+- Reads: the request, the repo. Optional: `.throughline/config.yml`.
+- Writes: `docs/throughline/<slug>/SPEC.md` (`<slug>` = short kebab-case name).
 - Sets: `Status: spec-approved`.
-- Next: `write-plan` if installed; otherwise tell the user the spec is ready to build from.
+- Next: `throughline-write-plan` if installed; otherwise tell the user the spec is ready to build from.
 
 ## 1. Scan context
 
-Read before you ask: `README*`, `AGENTS.md` / `CLAUDE.md`, manifests (`package.json`, `pyproject.toml`, `go.mod`, `pubspec.yaml`, `build.gradle`, ...), existing `docs/specs/` and `docs/adr/`, and the code the change touches.
+Read before you ask: `README*`, `AGENTS.md` / `CLAUDE.md`, manifests (`package.json`, `pyproject.toml`, `go.mod`, `pubspec.yaml`, `build.gradle`, ...), existing `docs/throughline/` and `docs/adr/`, and the code the change touches.
 
 Classify greenfield (stack is open) or brownfield (stack is a fact; list what the change can reuse: auth, logging, flags, queues, LLM client, design system).
 

@@ -1,4 +1,4 @@
-# spec2ship
+# Throughline
 
 A strict pipeline of agent skills from idea to production, for web, backend/API, mobile, and AI apps. Works with Claude Code, Codex, Cursor, OpenCode, and Gemini CLI.
 
@@ -10,14 +10,14 @@ write-spec → write-plan → implement → verify → review → ship
 
 **Lego bricks**: every skill works on its own (install just `verify` or `debug`), and they snap together through shared files when installed together. See the contract in [AGENTS.md](AGENTS.md).
 
-Each stage ends on a gate (user approval or fresh evidence) and writes its state to `docs/specs/<slug>/`, so any agent or session can resume. `using-spec2ship` reads the `Status:` line and routes to the right stage.
+Each stage ends on a gate (user approval or fresh evidence) and writes its state to `docs/throughline/<slug>/`, so any agent or session can resume. `throughline-workflow` reads the `Status:` line and routes to the right stage.
 
 ## Install
 
 Claude Code (plugin):
 ```
 /plugin marketplace add <path-or-github-repo>
-/plugin install spec2ship@spec2ship
+/plugin install throughline@throughline
 ```
 
 Any agent (copy into user skill folders):
@@ -30,21 +30,14 @@ SKILLS="verify debug" bash scripts/install.sh claude   # only some bricks
 
 ## Per-project setup
 
-Add to the project's `AGENTS.md` or `CLAUDE.md` (the skills ask for it the first time if missing):
+Settings live in `.throughline/config.yml` (the skills offer to create it the first time):
 
-```markdown
-## spec2ship
-- Stack: web, Next.js
-- Test: pnpm test
-- Lint / typecheck: pnpm lint && pnpm typecheck
-- Build: pnpm build
-- Evals (AI apps): none
-- Default branch: main
-- PR: gh
-- Deploy: auto on merge via Vercel
-- Smoke check: curl -fsS https://example.com/api/health
-- Rollback: vercel rollback
-- Auto-merge allowed: no
+```yaml
+version: 1
+language: en
+stack: { type: web, framework: nextjs }
+commands: { test: pnpm test, lint: pnpm lint, typecheck: pnpm typecheck, build: pnpm build, evals: none }
+ship: { default_branch: main, pr: gh, deploy: "auto on merge via Vercel", smoke: "curl -fsS https://example.com/api/health", rollback: "vercel rollback", auto_merge: false }
 ```
 
 ## Credits

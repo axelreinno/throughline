@@ -1,6 +1,6 @@
 ---
 name: throughline-debug
-description: Find the root cause of a bug, failing test, CI failure, or unexpected behaviour before changing code. Use when something fails and the cause is not obvious after one look, after a fix attempt did not work, or when the user says "debug", "kenapa error", "why is this failing". Works alone; any spec2ship stage can call it.
+description: Find the root cause of a bug, failing test, CI failure, or unexpected behaviour before changing code. Use when something fails and the cause is not obvious after one look, after a fix attempt did not work, or when the user says "debug", "kenapa error", "why is this failing". Works alone; any throughline stage can call it.
 ---
 
 # Debug

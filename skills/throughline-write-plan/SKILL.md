@@ -9,10 +9,10 @@ description: Break a spec or a clear request into small, ordered, independently 
 
 ## Interface
 
-- Reads: `docs/specs/<slug>/SPEC.md`. If there is none: restate the request as 3–7 numbered acceptance criteria (`AC-n`), confirm them with the user, and save them as a minimal SPEC.md with `Status: spec-approved`.
-- Writes: `docs/specs/<slug>/PLAN.md`.
+- Reads: `docs/throughline/<slug>/SPEC.md`. If there is none: restate the request as 3–7 numbered acceptance criteria (`AC-n`), confirm them with the user, and save them as a minimal SPEC.md with `Status: spec-approved`.
+- Writes: `docs/throughline/<slug>/PLAN.md`.
 - Sets: `Status: plan-approved`.
-- Next: `implement` if installed; otherwise the plan is the checklist to code from.
+- Next: `throughline-implement` if installed; otherwise the plan is the checklist to code from.
 
 ## 1. Read
 

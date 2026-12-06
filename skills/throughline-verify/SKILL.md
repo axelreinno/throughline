@@ -9,14 +9,14 @@ description: Prove work meets its acceptance criteria with fresh command output 
 
 ## Interface
 
-- Reads: acceptance criteria from `docs/specs/<slug>/SPEC.md`. If there is none: list what the user asked for as numbered criteria and check those.
+- Reads: acceptance criteria from `docs/throughline/<slug>/SPEC.md`. If there is none: list what the user asked for as numbered criteria and check those.
 - Writes: `## Verify` in PLAN.md when it exists; otherwise the same report in chat.
 - Sets: `Status: verified` (only when the gate holds).
-- Next: `review` if installed; otherwise report the result.
+- Next: `throughline-review` if installed; otherwise report the result.
 
 ## 1. Run the checks
 
-Commands from `## spec2ship` in `AGENTS.md` / `CLAUDE.md` if present; else detect from manifests and CI config. Run each fully; read output and exit code.
+Commands from `.throughline/config.yml` if present; else detect from manifests and CI config. Run each fully; read output and exit code.
 
 1. Full test suite
 2. Lint and typecheck
@@ -45,7 +45,7 @@ For each criterion: the test or observation that proves it, and its result. A cr
 
 ## Gate
 
-All green, all ✅ → `Status: verified`. Any ❌ → back to implementation (or `debug`) with the exact failure.
+All green, all ✅ → `Status: verified`. Any ❌ → back to implementation (or `throughline-debug`) with the exact failure.
 
 ## Red flags
 

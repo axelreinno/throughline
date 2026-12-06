@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install spec2ship skills for coding agents.
+# Install throughline skills for coding agents.
 #
 #   bash scripts/install.sh                 # all agents, user-level (~)
 #   bash scripts/install.sh claude          # only Claude Code

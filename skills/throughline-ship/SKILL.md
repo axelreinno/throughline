@@ -9,7 +9,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 ## Interface
 
-- Reads: the branch; `PLAN.md` Verify/Review sections when present; `## spec2ship` in `AGENTS.md` / `CLAUDE.md` for PR tool, deploy, smoke check, rollback. Missing config → ask once, offer to save it.
+- Reads: the branch; `PLAN.md` Verify/Review sections when present; `.throughline/config.yml` for PR tool, deploy, smoke check, rollback. Missing config → ask once, offer to save it.
 - Writes: PR, `## Ship` in PLAN.md when it exists.
 - Sets: `Status: shipped` in PLAN.md and SPEC.md.
 - Without verify/review evidence: run the test suite, lint, and build now and put the output in the PR. Never open a PR on unverified code.
@@ -27,7 +27,7 @@ Push and open (`gh pr create` / `glab mr create`):
 
 ```markdown
 ## What
-<1–3 lines; link to docs/specs/<slug>/SPEC.md if any>
+<1–3 lines; link to docs/throughline/<slug>/SPEC.md if any>
 
 ## Evidence
 <test counts, eval score, screenshots for UI>
@@ -40,7 +40,7 @@ Push and open (`gh pr create` / `glab mr create`):
 
 ## 3. CI
 
-Watch until done. Failure → read the log, reproduce locally, fix, push (`debug` if installed). Re-run only for a proven infrastructure flake, and say so.
+Watch until done. Failure → read the log, reproduce locally, fix, push (`throughline-debug` if installed). Re-run only for a proven infrastructure flake, and say so.
 
 ## 4. Merge
 
