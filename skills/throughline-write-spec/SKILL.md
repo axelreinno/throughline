@@ -1,5 +1,5 @@
 ---
-name: write-spec
+name: throughline-write-spec
 description: Turn an idea, feature request, or bug report into an implementation-ready SPEC.md with numbered, testable acceptance criteria, through a short structured interview. Use when the user wants to build, add, or change something and there is no approved spec, or says "spec this", "write a spec/PRD", "define requirements", "buatkan spec/PRD". Works alone; feeds write-plan when installed.
 ---
 

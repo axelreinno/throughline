@@ -1,5 +1,5 @@
 ---
-name: verify
+name: throughline-verify
 description: Prove work meets its acceptance criteria with fresh command output before anyone calls it done. Use before claiming anything is complete, fixed, or passing, before commit/PR/merge, when PLAN.md has Status implemented, or when the user asks "is it done", "verify", "cek dulu", "sudah jalan?". Works alone.
 ---
 

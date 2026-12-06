@@ -1,5 +1,5 @@
 ---
-name: implement
+name: throughline-implement
 description: Implement a plan or a well-defined change with strict test-driven development, one commit per task, on a feature branch. Use when PLAN.md has Status plan-approved or implementing, or the user says "implement", "start coding", "lanjut task berikutnya", "kerjakan". Works alone; uses debug and verify when installed.
 ---
 

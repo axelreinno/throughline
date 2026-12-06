@@ -1,5 +1,5 @@
 ---
-name: review
+name: throughline-review
 description: Review a branch diff for spec conformance, correctness, security, data safety, and simplicity, then fix Blocking findings. Also for handling review feedback from humans or bots. Use before opening or merging a PR, when PLAN.md has Status verified, or when the user says "review", "code review", "cek kodenya". Works alone.
 ---
 

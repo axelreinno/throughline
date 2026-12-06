@@ -1,5 +1,5 @@
 ---
-name: ship
+name: throughline-ship
 description: Take a finished branch to production - PR with evidence and risk, CI green, merge, deploy, smoke check, rollback ready. Use when PLAN.md has Status reviewed, or the user says "ship it", "open a PR", "merge", "deploy", "rilis", "naikkan ke production". Works alone.
 ---
 

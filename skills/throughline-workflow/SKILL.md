@@ -1,5 +1,5 @@
 ---
-name: using-spec2ship
+name: throughline-workflow
 description: Optional router for the spec2ship skills (write-spec, write-plan, implement, verify, review, ship, debug). Use at the start of a feature, bugfix, or change request when several spec2ship skills are installed, when the user says "build", "add", "implement", "ship", "bikin fitur", "kerjakan", or asks which stage comes next. Reads docs/specs/*/ Status lines and loads the right stage skill.
 ---
 

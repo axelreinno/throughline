@@ -1,5 +1,5 @@
 ---
-name: write-plan
+name: throughline-write-plan
 description: Break a spec or a clear request into small, ordered, independently testable tasks in PLAN.md, each mapped to an acceptance criterion with its test command. Use when a SPEC.md has Status spec-approved, or the user says "plan this", "break it down", "buat task/plan". Works alone; feeds implement when installed.
 ---
 
