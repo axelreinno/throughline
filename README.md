@@ -228,6 +228,6 @@ See [AGENTS.md](AGENTS.md) for the skill contract and editing conventions.
 
 ```bash
 bash scripts/check-skills.sh
-python3 tests/test-pre-tool-use.py && bash tests/test-git-hooks.sh && bash tests/test-adr-check.sh
+python3 tests/test-pre-tool-use.py && python3 tests/test-session-start.py && bash tests/test-git-hooks.sh && bash tests/test-adr-check.sh
 claude plugin validate . --strict
 ```

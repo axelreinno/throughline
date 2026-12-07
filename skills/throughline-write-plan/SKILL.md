@@ -44,7 +44,7 @@ Done when no task violates a rule or an `Accepted` ADR, and every new trigger ha
 
 ## 4. Write PLAN.md
 
-Each task is a story file: someone with only this task, SPEC.md, and the repo can do it.
+Prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)). Each task is a story file: someone with only this task, SPEC.md, and the repo can do it.
 
 ```markdown
 # Plan: <title>

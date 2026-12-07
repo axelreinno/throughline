@@ -33,7 +33,7 @@ Done when settled (by user, brief, repo, or assumption): problem and who has it 
 
 ## 3. Write SPEC.md
 
-Fill [`references/SPEC-TEMPLATE.md`](references/SPEC-TEMPLATE.md):
+Fill [`references/SPEC-TEMPLATE.md`](references/SPEC-TEMPLATE.md), prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)):
 - `Owner:` is the person driving the work (ask once if unclear).
 - Every user-visible behaviour becomes `AC-n` in Given / When / Then, checkable by a command or scripted check.
 - Include failure paths: invalid input, unauthorized caller, provider/network/LLM failure, empty state.
@@ -51,7 +51,7 @@ Done when no AC can be read two ways.
 
 ## 5. ADR check
 
-Compare the design with the ADR triggers (config `adr.triggers`; default: dependency, datastore or service, breaking migration, public API contract, auth, infra or deploy, LLM provider or data-writing AI tool). For each trigger that fires, write an ADR from `throughline-workflow`'s [`references/ADR-TEMPLATE.md`](../throughline-workflow/references/ADR-TEMPLATE.md) with `Status: Proposed`, and list it in SPEC.md's `ADR:` line.
+Compare the design with the ADR triggers (config `adr.triggers`; default: dependency, datastore or service, breaking migration, public API contract, auth, infra or deploy, LLM provider or data-writing AI tool). For each trigger that fires, write an ADR from `throughline-workflow`'s [`references/ADR-TEMPLATE.md`](../throughline-workflow/references/ADR-TEMPLATE.md) with `Status: Proposed`, prose in the config `language`, and list it in SPEC.md's `ADR:` line.
 
 Done when every fired trigger has a Proposed ADR, or the design no longer fires it.
 

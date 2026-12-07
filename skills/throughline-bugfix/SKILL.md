@@ -38,7 +38,7 @@ Done when production is stable again, or the user decides to fix forward. A fix 
 
 First switch to a branch `fix/<slug>` (or `hotfix/<slug>`, matching `git.branch`) from an up-to-date default branch (hotfix: from what is deployed); nothing is committed on the default branch. Then write the smallest test that fails because of the bug, at the highest seam that shows it (HTTP call, screen, function, eval case). Run it: it must fail on the wrong behaviour, not on setup.
 
-Write the short documents in `docs/throughline/fix-<slug>/`, in the config `language`:
+Write the short documents in `docs/throughline/fix-<slug>/`, prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)):
 
 ```markdown
 # Fix: <title>
