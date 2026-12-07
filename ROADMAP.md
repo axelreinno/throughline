@@ -83,6 +83,23 @@ Prinsipnya: throughline mengatur alur kerja, bukan gaya kode atau arsitektur. Ga
 
 Diputuskan di e1: memakai atomic design atau tidak, Storybook (hanya untuk island Svelte?), dan level tes per jenis komponen. Bentuk `conventions:` dibangun dari draf konvensi pertama yang nyata itu; bila ternyata `rules:` yang ditulis lebih baik sudah cukup, kunci baru tidak dibuat.
 
+### Instalasi bertahap (sebelum tag 1.0.0)
+
+Sekarang `install.sh` dan plugin Claude Code selalu memasang ke-30 skill. Extension yang tidak terdaftar di config memang tidak jalan, tetapi deskripsinya tetap dimuat di setiap sesi: 18 extension opsional ≈ 9.600 karakter (≈ 2.400 token), hampir dua kali lipat 12 skill inti + wajib (≈ 5.300 karakter). Rencananya:
+
+- Agen selain Claude Code: `npx skills add axelreinno/throughline` (vercel-labs/skills) sudah bisa instal bertahap tanpa kode baru. Diuji 2026-12-08 dengan skills 1.10.1: ke-30 skill terdeteksi, `-s <nama>` memasang 12 skill inti + wajib ke `.claude/skills` dan `.agents/skills`, isi folder (scripts, references, bit executable) identik dengan repo, `init-project.sh` dari folder hasil instal berjalan, dan `-s throughline-ui-design` bisa ditambah belakangan (tercatat di `skills-lock.json`). Yang perlu dibuat: daftar perintah instal inti + wajib di README, dan catatan bahwa jalur ini tanpa hook. `install.sh` tetap sebagai cadangan tanpa Node; `--ext` tidak perlu.
+- Celah yang ditemukan saat uji: Claude Code yang dipasang tanpa plugin tidak punya SessionStart, dan `init-project.sh` hanya menulis blok ke `AGENTS.md`, padahal Claude Code membaca `CLAUDE.md`. Cek apakah Claude Code kini membaca `AGENTS.md`; bila tidak, `init-project.sh` menambah baris `@AGENTS.md` ke `CLAUDE.md`.
+- Plugin Claude Code `throughline` berisi inti + extension wajib; extension opsional menjadi plugin terpisah di marketplace yang sama (`/plugin install throughline-<nama>@throughline`). Cek dulu apakah `skills` di plugin.json bisa berupa daftar folder; bila tidak, folder extension pindah dan path di tes serta skill ikut berubah.
+- Router: saat menawarkan extension untuk config dan skill-nya belum terpasang, router menampilkan perintah instalnya, dan hook yang skill-nya tidak ada tidak dijalankan diam-diam (dilaporkan sebagai hook yang terlewat).
+
+### Hook agen di luar plugin Claude Code
+
+Hook SessionStart dan PreToolUse hanya terpasang lewat plugin Claude Code. Di jalur lain (`npx skills`, `install.sh`, dan semua agen selain Claude Code) router hanya masuk lewat blok `AGENTS.md`, `status.py` baru jalan saat router dimuat, dan guardrail lapis C tidak ada; lapis A dan B tetap berlaku.
+
+- Hook ikut tersalin: pindahkan skrip hook ke `throughline-workflow/scripts/` (folder `hooks/` plugin cukup memanggilnya), lalu `init-project.sh` mendaftarkannya di `.claude/settings.json` proyek bila plugin tidak terpasang.
+- Agen lain yang punya sistem hook sendiri (cek dulu, misalnya Gemini CLI, Cursor, Codex): tambahkan pendaftaran hook untuk mereka, memakai skrip yang sama.
+- Uji di agen lain (improvement 5, belum jalan karena belum ada CLI-nya): seberapa patuh agen pada blok `AGENTS.md` tanpa SessionStart, dan apakah guardrail lapis B cukup tanpa lapis C.
+
 ## Setelah 1.0.0
 
 Tidak masuk baseline karena belum ada studi kasus yang mengujinya. Masuk rilis 1.x bila proyek nyata membuktikan kebutuhannya.
