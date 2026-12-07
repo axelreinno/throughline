@@ -78,6 +78,7 @@ Prinsipnya: throughline mengatur alur kerja, bukan gaya kode atau arsitektur. Ga
 - `references/CONVENTIONS-TEMPLATE.md`: path yang dicakup, aturan dengan contoh benar dan salah, keputusan atau ADR asalnya, tabel `## Changes`. Tanpa skill baru, seperti ADR.
 - Kunci config `conventions:` berisi `file` dan `paths` (glob). write-plan mengutipnya di `Context:` task yang menyentuh path itu, implement membacanya sebelum menulis kode di sana, dan review menegakkannya seperti `rules:` (pelanggaran = Blocking).
 - Satu baris di write-spec, write-plan, review, dan postmortem: keputusan yang menjadi pola untuk fitur lain → usulkan draf konvensi.
+- Permintaan langsung ("jadikan ini konvensi", "buatkan konvensi untuk …"): kata pemicu "convention, konvensi, coding standard, aturan kode" di description router, dan satu baris di tabel titik masuknya: draf dari template → gate persetujuan → commit di branch `docs/…`.
 - Agent menulis drafnya hanya dari keputusan proyek, pola yang terbukti di kode, atau temuan yang berulang, tidak dari "best practice" umum. Konvensi berlaku setelah user menyetujuinya.
 
 Diputuskan di e1: memakai atomic design atau tidak, Storybook (hanya untuk island Svelte?), dan level tes per jenis komponen. Bentuk `conventions:` dibangun dari draf konvensi pertama yang nyata itu; bila ternyata `rules:` yang ditulis lebih baik sudah cukup, kunci baru tidak dibuat.
