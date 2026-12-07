@@ -83,6 +83,14 @@ Prinsipnya: throughline mengatur alur kerja, bukan gaya kode atau arsitektur. Ga
 
 Diputuskan di e1: memakai atomic design atau tidak, Storybook (hanya untuk island Svelte?), dan level tes per jenis komponen. Bentuk `conventions:` dibangun dari draf konvensi pertama yang nyata itu; bila ternyata `rules:` yang ditulis lebih baik sudah cukup, kunci baru tidak dibuat.
 
+### Instalasi bertahap (sebelum tag 1.0.0)
+
+Sekarang `install.sh` dan plugin Claude Code selalu memasang ke-30 skill. Extension yang tidak terdaftar di config memang tidak jalan, tetapi deskripsinya tetap dimuat di setiap sesi: 18 extension opsional ≈ 9.600 karakter (≈ 2.400 token), hampir dua kali lipat 12 skill inti + wajib (≈ 5.300 karakter). Rencananya:
+
+- `install.sh` default memasang inti + extension wajib (`security-audit`, `dependency-audit`); extension lain menyusul dengan `--ext <nama> ...` atau `--ext all`.
+- Plugin Claude Code `throughline` berisi inti + extension wajib; extension opsional menjadi plugin terpisah di marketplace yang sama (`/plugin install throughline-<nama>@throughline`). Cek dulu apakah `skills` di plugin.json bisa berupa daftar folder; bila tidak, folder extension pindah dan path di tes serta skill ikut berubah.
+- Router: saat menawarkan extension untuk config dan skill-nya belum terpasang, router menampilkan perintah instalnya, dan hook yang skill-nya tidak ada tidak dijalankan diam-diam (dilaporkan sebagai hook yang terlewat).
+
 ## Setelah 1.0.0
 
 Tidak masuk baseline karena belum ada studi kasus yang mengujinya. Masuk rilis 1.x bila proyek nyata membuktikan kebutuhannya.
