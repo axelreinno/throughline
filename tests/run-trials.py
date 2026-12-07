@@ -6,7 +6,7 @@ Usage:
   python3 tests/run-trials.py [--keep] [case ...]  run the cases (default: all); costs money, run before a tag
 
 A case is tests/trials/cases/<name>.json:
-  {"description": "...", "from": "examples/sample-app",
+  {"description": "...", "from": "examples/sample-app", "prepare": "<optional bash, run before the first commit>",
    "turns": [{"say": "<user message>", "expect": [<assertion>, ...]}, ...]}
 
 Each turn is one headless session turn (`claude -p`, resumed), isolated from the user's own plugins and
@@ -15,7 +15,8 @@ settings (--setting-sources project,local). After the turn, its assertions run i
   {"why": "...", "missing": "<glob>"}                      no file matches
   {"why": "...", "file": "<glob>", "has": "<regex>"}        some matching file has the pattern (multiline)
   {"why": "...", "file": "<glob>", "lacks": "<regex>"}      no matching file has the pattern
-  {"why": "...", "sh": "<command>"}                         exits 0 (bash; $TL is this repo)
+  {"why": "...", "sh": "<command>"}                         exits 0 (bash; $TL is this repo; the turn's
+                                                            transcript is ../turn-<n>.jsonl)
 A failed turn stops its case. The work folder is kept on failure or with --keep.
 """
 import glob
@@ -77,6 +78,7 @@ def setup(case, work):
     r = sh("git init -q -b main && git config user.name 'Trial User' && git config user.email trial@example.invalid "
            "&& git add -A && git commit -qm 'chore: initial' "
            f"&& bash '{TL}/skills/throughline-workflow/scripts/init-project.sh' >/dev/null "
+           + (f"&& ( {case['prepare']} ) " if case.get("prepare") else "") +
            "&& git add -A && (git diff --cached --quiet || git commit -qm 'chore: throughline init')", repo)
     if r.returncode:
         raise RuntimeError(f"setup failed: {r.stderr.strip()}")

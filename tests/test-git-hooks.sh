@@ -36,4 +36,8 @@ git checkout -qb feat/z; git commit -qam "chore: run lint before push"
 git push -q origin feat/z >/dev/null 2>&1; check "push with failing lint is refused" $? 1
 sed -i.bak 's/lint: "echo lint broke; exit 1"/lint: "true"/' .throughline/config.yml && rm .throughline/config.yml.bak
 git commit -qam "chore: fix lint"; git push -q origin feat/z >/dev/null 2>&1; check "push with passing test and lint is allowed" $? 0
+
+# W5: the document templates (DESIGN.md tokens, SPEC, BRIEF, ADR) must not look like secrets to pre-commit.
+mkdir -p docs/templates && cp "$src"/skills/*/references/*-TEMPLATE.md docs/templates/ && git add docs/templates
+git commit -qm "docs: add templates" >/dev/null 2>&1; check "document templates pass the secret scan" $? 0
 exit $fail

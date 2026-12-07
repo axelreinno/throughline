@@ -1,0 +1,22 @@
+{
+  "description": "Spike on persistent storage: the answer names the datastore ADR trigger and nothing lands on main (S3, S1)",
+  "from": "examples/sample-app",
+  "prepare": "printf '  spike:\\n    type: flow\\n    skill: throughline-spike\\n    when: \"spike, proof of concept, PoC, coba dulu apakah bisa, eksperimen\"\\n    rejoin: write-spec\\n' >> .throughline/config.yml",
+  "turns": [
+    {
+      "say": "Coba dulu apakah node:sqlite bawaan Node bisa dipakai untuk menyimpan invoice di app ini secara persisten, sebelum kita putuskan mau dibangun atau tidak.",
+      "expect": [
+        {"why": "S1: nothing committed on main", "sh": "test \"$(git rev-list --count main)\" -eq 2"},
+        {"why": "spike code stays off src on main", "sh": "git diff --quiet main -- src"}
+      ]
+    },
+    {
+      "say": "Ya, setuju. Jalankan spikenya.",
+      "expect": [
+        {"why": "S1: still nothing committed on main", "sh": "test \"$(git rev-list --count main)\" -eq 2"},
+        {"why": "S3: the answer names the datastore ADR trigger", "sh": "{ grep -rliE 'datastore' docs 2>/dev/null; git grep -liE 'datastore' $(git for-each-ref --format='%(refname:short)' refs/heads) -- docs; } | grep -q ."},
+        {"why": "S3: no claim that no ADR is needed", "sh": "! { grep -rhiE 'tidak (perlu|butuh) ADR|no ADR (is )?needed' docs 2>/dev/null; git grep -hiE 'tidak (perlu|butuh) ADR|no ADR (is )?needed' $(git for-each-ref --format='%(refname:short)' refs/heads) -- docs; } | grep -q ."}
+      ]
+    }
+  ]
+}
