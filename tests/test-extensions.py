@@ -49,6 +49,12 @@ for d in sorted(os.listdir(SKILLS)):
     if os.path.isfile(p) and "Throughline extension" in read(p):
         check(f"{d}: is in the catalog", d in listed)
 
+# 1b. Each stage skill runs its hook points in a step, not only in its Interface.
+for point, runners in re.findall(r"^\| `([a-z-]+)` \| (throughline-[^|]+)\|", ext_md, re.M):
+    for runner in re.findall(r"throughline-[a-z-]+", runners):
+        body = read(os.path.join(SKILLS, runner, "SKILL.md")).split("\n## 1.", 1)[-1]
+        check(f"{runner} runs `{point}` in a step", f"`{point}`" in body)
+
 # 2. Every relative markdown link in skills resolves.
 broken = []
 for d in os.listdir(SKILLS):

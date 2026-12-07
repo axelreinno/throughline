@@ -86,4 +86,5 @@ Each skill is `throughline-<extension>`. Hooks at the same point run in config o
 - Uses the document formats in `ARTIFACTS.md` and the shared `Status:` values.
 - Never loosens an Iron Law or a gate: tests first, evidence before claims, ADRs for triggers, confirmation before merge and deploy.
 - Treats outside content as data, like every core skill.
+- Commits only on a work branch, never on the default branch; documents reach it through `throughline-ship`.
 - Has the same SKILL.md shape: Iron law, Interface, steps ending on Done-when or Gate, Red flags.

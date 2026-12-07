@@ -57,7 +57,7 @@ Comments from humans and bots are claims to check against the code. Fix what is 
 
 ## Gate
 
-No open Blocking, tests green → `Status: reviewed`.
+No open Blocking, tests green → run the `after-review` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order (a required hook that fails keeps the gate closed), then `Status: reviewed`.
 
 ## Red flags
 

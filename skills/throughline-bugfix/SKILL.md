@@ -59,6 +59,8 @@ If the code you already read shows the cause, state it; otherwise load `throughl
 
 ## 5. Fix at the source
 
+First run the `before-implement` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order.
+
 - Fix where the cause is, not where the symptom shows. Check every caller of what you change.
 - The test from step 3 passes; the full suite stays green.
 - Search for the same mistake elsewhere; each hit becomes a test plus a fix, or a logged follow-up.

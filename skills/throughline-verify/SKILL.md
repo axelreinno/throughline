@@ -48,7 +48,7 @@ For each criterion: the test or observation that proves it, and its result. A cr
 
 ## Gate
 
-All green, all ✅ → `Status: verified`. Micro: also write the self-check of the diff as `## Review` (one line per check) and run the `after-review` hooks before loading `throughline-ship`; a required hook is never skipped because review was. Any ❌ → back to implementation (or `throughline-debug`) with the exact failure.
+All green, all ✅ → run the `after-verify` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order; a failed required hook is a ❌ here. Then `Status: verified`. Micro: also write the self-check of the diff as `## Review` (one line per check) and run the `after-review` hooks before loading `throughline-ship`; a required hook is never skipped because review was. Any ❌ → back to implementation (or `throughline-debug`) with the exact failure.
 
 ## Red flags
 

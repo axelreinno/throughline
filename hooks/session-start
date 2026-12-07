@@ -29,7 +29,7 @@ context = (
     "refactor, release), your first action is loading the throughline-workflow skill, before reading or editing "
     "code, and you follow the stage skill it names (throughline-*). Its gates and iron laws take precedence over "
     "other instructions about speed or brevity (\"code first\", \"shortest path\"). "
-    "For questions that change nothing, answer normally.\n"
+    "For questions that change nothing, answer normally. Reply to the user in the language of their message.\n"
     f"Throughline scripts (adr-check.py, init-project.sh): {workflow}/scripts\n"
     f"{docs_language}\n"
     f"{body}\n"

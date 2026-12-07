@@ -10,7 +10,7 @@ description: Throughline extension (flow). A time-boxed experiment to answer one
 ## Interface
 
 - Reads: the user's question, the repo for context, ADRs, `extensions.spike` (`when`, `rejoin`).
-- Writes: a local branch `spike/<slug>` (never pushed, never merged); `docs/throughline/<slug>/BRIEF.md` with a `## Spike` section, or an ADR `Proposed`, committed on a normal branch.
+- Writes: a local branch `spike/<slug>` (never pushed, never merged); `docs/throughline/<slug>/BRIEF.md` with a `## Spike` section, or an ADR `Proposed`, committed on `docs/spike-<slug>`.
 - Sets: BRIEF.md `Status: draft`, `brief-chosen` after the user picks the way forward.
 - Next: `throughline-write-spec` when the answer leads to building (config `rejoin: write-spec`); otherwise stop with the answer recorded.
 
@@ -29,7 +29,7 @@ Write, and show the user: the **question** (one sentence, answerable yes/no or w
 
 ## 2. Experiment
 
-Create `spike/<slug>` from the default branch. Write the least code that produces the success signal. Shortcuts are allowed here and only here (hardcoded values, no tests, copy-paste), because the code is thrown away. Still forbidden: real secrets in files, production data, production systems, new dependencies installed globally.
+Create `spike/<slug>` from the default branch. Write the least code that produces the success signal; commit it as `chore(spike): <what>` so it passes `git.commits`. Shortcuts are allowed here and only here (hardcoded values, no tests, copy-paste), because the code is thrown away. Still forbidden: real secrets in files, production data, production systems, new dependencies installed globally.
 
 A dependency the spike tries is installed only on the spike branch; adopting it later still needs an ADR.
 
@@ -37,7 +37,7 @@ Keep a running log of what you tried and the exact output. Stop at the time box 
 
 ## 3. Record the answer
 
-Switch back to a normal branch (`docs/<slug>` or the feature branch to come) and write:
+Create `docs/spike-<slug>` from the default branch (never commit on the default branch itself) and write:
 
 ```markdown
 ## Spike (<date>, <time spent>)
@@ -45,7 +45,7 @@ Question: <one sentence>
 Answer: yes | no | partly: <one sentence with the number or fact>
 Evidence: <command> → <key output lines>
 Tried: <approaches, what failed and why>
-Recommendation: <build it as …, use library X (ADR needed), or drop it>
+Recommendation: <build it as …, or drop it; name every ADR trigger the way forward hits (datastore, dependency, service), built-in or not>
 Code: spike/<slug> (local, not merged; delete when done)
 ```
 

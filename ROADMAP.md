@@ -10,7 +10,7 @@ Sudah di `main` (PR #1): 12 skill, guardrail tiga lapis, hook sesi, installer, d
 
 ## 1.0.0: extension per tahap (dipilih 2026-12-07)
 
-Semua opsional per proyek kecuali yang wajib secara default. Setiap extension dibangun tepat sebelum studi kasus yang mengujinya (TRIALS e1–e3), lalu dibuktikan di sana.
+Semua opsional per proyek kecuali yang wajib secara default. **Sudah dibangun** (2026-12-07): 16 hook dan 2 flow, beserta katalog di `EXTENSIONS.md` dan tawaran per stack di router. Uji perilaku awal berjalan di sesi headless; pembuktian penuh tetap di studi kasus e1–e3 sebelum tag `v1.0.0`.
 
 | Titik hook | Extension | Default | Isi | Diuji di |
 |------------|-----------|---------|-----|----------|

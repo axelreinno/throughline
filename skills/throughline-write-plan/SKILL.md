@@ -71,7 +71,7 @@ Branch: feat/<slug>          (must match git.branch from the config)
 
 ## 5. Gate: approval
 
-Show tasks with AC mapping, and any new ADR, in the user's language. Apply corrections. With `approval: pr`, the plan and new ADRs go to a PR for review. On approval set `Status: plan-approved`, set new ADRs to `Accepted`, and load `throughline-implement`.
+Show tasks with AC mapping, and any new ADR, in the user's language. Apply corrections. With `approval: pr`, the plan and new ADRs go to a PR for review. On approval set `Status: plan-approved`, set new ADRs to `Accepted`, run the `after-plan` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order (a hook that asks the user ends your turn), and load `throughline-implement`.
 
 ## Red flags
 

@@ -76,7 +76,7 @@ Run it against production; scan logs/error tracker for new errors. Failure → t
 
 ## 7. Close
 
-Report the merge sha, the deploy run, and the smoke result to the user (and on the PR). A failed smoke check after merge is a rollback plus a new bugfix, not an edit of the merged record; on an unprotected default branch the results may go into `## Ship` in a follow-up commit. Remove the local branch/worktree.
+Smoke check passed → run the `after-ship` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order. Then report the merge sha, the deploy run, and the smoke result to the user (and on the PR). A failed smoke check after merge is a rollback plus a new bugfix, not an edit of the merged record; on an unprotected default branch the results may go into `## Ship` in a follow-up commit. Remove the local branch/worktree.
 
 ## Red flags
 

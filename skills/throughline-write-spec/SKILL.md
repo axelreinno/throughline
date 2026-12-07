@@ -62,7 +62,7 @@ Show a one-screen summary in the user's language: problem, scope, AC list, scope
 - `approval: chat` (default): approval in chat.
 - `approval: pr`: commit SPEC.md and the ADRs on the feature branch, open a PR for a teammate, and wait for approval there.
 
-On approval set SPEC.md `Status: spec-approved`, set each ADR to `Accepted` with `Approved by:`, and load `throughline-write-plan`.
+On approval set SPEC.md `Status: spec-approved`, set each ADR to `Accepted` with `Approved by:`, then run the `after-spec` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order before anything else. A hook that asks the user ends your turn; continue with the next hook after the answer. A failed required hook sends the spec back to step 3. Load `throughline-write-plan` only when every hook has passed or been logged.
 
 ## Red flags
 

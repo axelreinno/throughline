@@ -18,7 +18,7 @@ Throughline is one workflow. Each stage ends on a gate and hands off to the next
 
 ## 1. Read the state
 
-Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read `.throughline/config.yml`. Missing file or key: detect commands from manifests and CI config, ask once for what cannot be detected (in a new repo that includes the document `language`; suggest the one the user writes in), and save the file from [`references/config.yml`](references/config.yml) before the first document is written. When you create the config, offer in that same question the extensions from the [catalog](references/EXTENSIONS.md#extensions-that-ship-with-throughline) that fit `stack.type`, and register only the ones the user picks. Every stage uses the same config; none asks again for what it holds. If `git config core.hooksPath` is not `.throughline/git-hooks`, ask once, before loading any stage, whether to run [`scripts/init-project.sh`](scripts/init-project.sh) (shared git hooks, the ADR folder, the AGENTS.md pointer); log a refusal and do not ask again.
+Find the documents for this work in `docs/throughline/<slug>/` and read their `Status:` and the last lines of `## Log`. Read `.throughline/config.yml`. Missing file or key: detect commands from manifests and CI config, ask once for what cannot be detected (in a new repo that includes the document `language`; suggest the one the user writes in), and save the file from [`references/config.yml`](references/config.yml) before the first document is written. When you create the config, list in that same question every extension from the [catalog](references/EXTENSIONS.md#extensions-that-ship-with-throughline) whose *Offer for* matches `stack.type`, by name with one line each (mark `security-audit` and `dependency-audit` recommended); the user picks, you do not narrow the list, and only the picked ones are registered. Every stage uses the same config; none asks again for what it holds. If `git config core.hooksPath` is not `.throughline/git-hooks`, ask once, before loading any stage, whether to run [`scripts/init-project.sh`](scripts/init-project.sh) (shared git hooks, the ADR folder, the AGENTS.md pointer); log a refusal and do not ask again.
 
 Done when you know whether this is new work or work in progress and who owns it, and, if hooks are not set up, the init question has been asked and your turn has ended.
 
@@ -55,7 +55,7 @@ Say the stage in one line ("Stage 3/6: implement, task 4 of 7") and load the ski
 
 ## 3. Size the work
 
-- **Micro** (1–2 files, no new behaviour to specify): write a 3-line SPEC.md (problem, change, how to verify) and a one-task PLAN.md, get both approved in one message → implement → verify → ship. Review is a self-check of the diff written to `## Review`; `after-review` hooks still run.
+- **Micro** (1–2 files of existing code, no new behaviour to specify; a new app, site, page, or endpoint is never Micro): write a 3-line SPEC.md (problem, change, how to verify) and a one-task PLAN.md, get both approved in one message → implement → verify → ship. Review is a self-check of the diff written to `## Review`; `after-review` hooks still run.
 - **Standard**: one feature or bug with clear edges. Every stage.
 - **Large**: several features or more than ~10 tasks. Brainstorm, then split into several Standard specs.
 
