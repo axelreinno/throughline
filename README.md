@@ -112,7 +112,7 @@ The same skills run in Claude Code, Codex, Cursor, OpenCode, and Gemini CLI, so 
 | 🔐 | `throughline-security-audit` | after review | 8 categories, every finding traced; open Critical/High fails the gate | `## Ext: security-audit` |
 | 📰 | `throughline-changelog` | before ship | Keep a Changelog entry and a semver suggestion | CHANGELOG.md |
 | 🔎 | `throughline-prior-art` | after brainstorm | Existing products, open source and workarounds, every claim with a source | `## Ext` in BRIEF |
-| 🎨 | `throughline-ui-design` | after spec | DESIGN.md + DTCG tokens.json (compiled to CSS variables) and a prototype per screen and state, approved before the plan | `docs/design/`, prototypes |
+| 🎨 | `throughline-ui-design` | after spec | DESIGN.md in Google's design.md format (compiled to CSS variables or a Tailwind v4 theme) and a prototype per screen and state, approved before the plan | `docs/design/`, prototypes |
 | 📜 | `throughline-api-contract` | after spec | OpenAPI 3.1 contract approved before code; a changed operation needs a public-api ADR | `docs/api/openapi.yaml` |
 | 🛡️ | `throughline-threat-model` | after spec | STRIDE per entry point; High threats get testable mitigations as ACs | `## Ext` in SPEC |
 | 🪪 | `throughline-privacy-review` | after spec | Personal-data inventory: purpose, basis, retention, deletion (UU PDP, GDPR) | `## Ext` in SPEC |

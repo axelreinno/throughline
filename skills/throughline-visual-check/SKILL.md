@@ -28,7 +28,7 @@ Name files `<screen>-<state>-<width>-proto.png` and `-build.png`. Stop the app w
 - **With a visual-regression tool** in the project: run it; its diff and threshold decide.
 - **Otherwise**: look at each pair and check, in this order: layout and alignment, hierarchy and type sizes, colours (tokens, not near-misses), spacing rhythm, content of every state, and nothing clipped or overflowing at the narrow width.
 
-Also search the feature's diff for raw colour or size values (`#[0-9a-f]{3,8}`, `\d+px` in styles) that bypass the tokens.
+Also search the feature's diff for raw colour or size values (`#[0-9a-f]{3,8}`, `\d+px` in styles, Tailwind arbitrary values such as `bg-[#123]` or `p-[13px]`) that bypass DESIGN.md.
 
 ## 3. Record and gate
 

@@ -55,22 +55,21 @@ Artefak yang dihasilkan:
 
 | Tingkat | File | Isi |
 |---------|------|-----|
-| Proyek (sekali) | `docs/design/DESIGN.md` | Arah visual dan referensi (sebagai data, tidak disalin), tipografi, peran warna beserta kontras, skala spacing dan radius, breakpoint, inventaris komponen, do/don't |
-| Proyek (sekali) | `docs/design/tokens.json` | Token dalam format W3C Design Tokens (DTCG: `$value`, `$type`), terbaca Style Dictionary dan Tokens Studio; `src/styles/tokens.css` (CSS variables) di-generate darinya, tidak diedit tangan |
+| Proyek (sekali) | `docs/design/DESIGN.md` | Format Google [`design.md`](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (Apache-2.0, `alpha`): token dalam YAML di frontmatter (`colors`, `typography`, `rounded`, `spacing`, `motion`, `components`), prosa per section dengan urutan resmi. Satu-satunya sumber nilai desain |
+| Proyek (hasil generate) | `tokens.css` (`css_out`) | Dari `tokens-to-css.py`: `:root` untuk CSS biasa, atau `@theme` untuk Tailwind v4 (`--tailwind`) sehingga utility seperti `bg-primary` dan `p-sm` tersedia. Tailwind v3: `export --format json-tailwind` ke `theme.extend` |
+| Proyek (opsional) | `docs/design/tokens.json` | DTCG dari `npx @google/design.md export --format dtcg`, hanya bila ada konsumen lain (Figma, mobile, email) |
 | Fitur | `docs/throughline/<slug>/design/<layar>.html` | Prototipe statis per layar dengan semua state, ditautkan dari SPEC; acuan verify dan `visual-check` |
 
 Alurnya:
 
-1. Fitur pertama yang punya layar membuat DESIGN.md, tokens.json, dan prototipenya; satu gate menyetujui keduanya.
+1. Fitur pertama yang punya layar membuat DESIGN.md dan prototipenya; satu gate menyetujui keduanya. Bukti: output `tokens-to-css.py` (kontras AA per pasangan komponen, referensi) dan `npx @google/design.md lint`.
 2. Fitur berikutnya hanya menambah prototipe, memakai token yang sudah ada.
-3. Mengubah token atau aturan DESIGN.md diperlakukan seperti ADR kecil: diusulkan, disetujui user, dicatat di `## Log`.
-4. Proyek yang sudah berjalan (brownfield): DESIGN.md dan tokens.json diturunkan dari kode yang ada (config Tailwind, CSS variables), bukan dirancang ulang.
+3. Mengubah token atau aturan DESIGN.md diperlakukan seperti ADR kecil: diusulkan, disetujui user, dicatat di tabel `## Changes` DESIGN.md.
+4. Proyek yang sudah berjalan (brownfield): DESIGN.md diturunkan dari kode yang ada (tema Tailwind, CSS variables), bukan dirancang ulang.
 
-**Disetujui 2026-12-07, dikerjakan setelah uji perilaku extension:** DESIGN.md mengikuti format Google [`design.md`](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (Apache-2.0, status `alpha`). Token ditulis dalam YAML di frontmatter DESIGN.md sebagai satu-satunya sumber, prosa per section dengan urutan resmi, `tokens.json` (DTCG) dihasilkan oleh `npx @google/design.md export --format dtcg`, `tokens.css` dari `tokens-to-css.py`, dan `lint` menjadi bukti di gate. `designtoken.md` tidak dipakai (lisensi tertutup, tanpa tooling dan validasi).
+Status: format design.md **sudah diterapkan** (2026-12-07). `designtoken.md` tidak dipakai (lisensi tertutup, tanpa tooling dan validasi). Catatan dari mencoba CLI 0.4.0: `lint` keluar dengan kode 0 walau ada peringatan kontras (gate membaca JSON-nya), dan export `css-tailwind` mengutip `system-ui` dan tidak menyertakan `lineHeight`, jadi CSS dibuat oleh `tokens-to-css.py`.
 
-Cek otomatis nanti: review menandai warna hex atau ukuran px yang di-hardcode di luar token; `visual-check` membandingkan screenshot dengan prototipe.
-
-Catatan jujur: untuk satu situs Astro saja, `tokens.css` sudah cukup; `tokens.json` baru benar-benar berguna bila ada lebih dari satu konsumen (Figma, mobile, email). Tetap disarankan sebagai sumber karena formatnya standar dan biayanya kecil; e1 akan menunjukkan apakah layak.
+Cek otomatis: review dan `visual-check` menandai warna hex, ukuran px, atau nilai arbitrer Tailwind (`bg-[#123]`) di luar token; `visual-check` membandingkan screenshot dengan prototipe.
 
 ## Setelah 1.0.0
 

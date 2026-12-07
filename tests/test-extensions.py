@@ -81,33 +81,78 @@ check("reference config parses with extensions", bool(exts))
 for name, e in exts.items():
     check(f"config {name}: skill exists", os.path.isdir(os.path.join(SKILLS, e.get("skill", ""))))
 
-# 4. tokens-to-css.py: example passes, low contrast and broken aliases fail.
-def run_tokens(data):
+# 4. tokens-to-css.py: DESIGN.md (design.md format) is the source; DTCG JSON still works.
+def run_tokens(data, name="DESIGN.md", *flags):
     with tempfile.TemporaryDirectory() as tmp:
-        src, out = os.path.join(tmp, "tokens.json"), os.path.join(tmp, "css", "tokens.css")
+        src, out = os.path.join(tmp, name), os.path.join(tmp, "css", "tokens.css")
         with open(src, "w") as f:
-            json.dump(data, f)
-        r = subprocess.run([sys.executable, TOKENS, src, out], capture_output=True, text=True)
+            f.write(data if isinstance(data, str) else json.dumps(data))
+        r = subprocess.run([sys.executable, TOKENS, *flags, src, out], capture_output=True, text=True)
         css = read(out) if os.path.exists(out) else ""
         return r.returncode, css, r.stderr
 
-example = json.load(open(os.path.join(SKILLS, "throughline-ui-design", "references", "tokens.example.json")))
-code, css, err = run_tokens(example)
-check("tokens: example compiles and passes contrast", code == 0, err)
-check("tokens: alias becomes var()", "--color-link: var(--color-accent);" in css)
-check("tokens: font list joined", "--font-body: Inter, system-ui, sans-serif;" in css)
+DESIGN = """---
+version: alpha
+name: Test
+colors:
+  primary: "#2563EB"
+  on-primary: "#FFFFFF"
+  surface: "#FFFFFF"
+  on-surface: "#14161A"
+typography:
+  body-md:
+    fontFamily: Inter Tight, system-ui, sans-serif
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.6
+rounded:
+  md: 8px
+spacing:
+  sm: 8px
+components:
+  page:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.md}"
+    typography: "{typography.body-md}"
+---
 
-grey = {"$extensions": {"throughline": {"contrast": [["color.fg", "color.bg"]]}},
-        "color": {"bg": {"$type": "color", "$value": "#ffffff"}, "fg": {"$type": "color", "$value": "#aaaaaa"}}}
-code, _, err = run_tokens(grey)
-check("tokens: #aaa on white fails AA", code == 1 and "FAIL" in err, err)
-grey["$extensions"]["throughline"]["contrast"] = [["color.fg", "color.bg", "large"]]
-grey["color"]["fg"]["$value"] = "#888888"
-code, _, err = run_tokens(grey)
-check("tokens: #888 on white passes AA large (3:1)", code == 0, err)
-code, _, err = run_tokens({"color": {"a": {"$type": "color", "$value": "{color.missing}"}}})
-check("tokens: missing alias fails", code == 1 and "does not resolve" in err, err)
-code, css, _ = run_tokens({"space": {"2": {"$type": "dimension", "$value": {"value": 0.5, "unit": "rem"}}}})
-check("tokens: object dimension", code == 0 and "--space-2: 0.5rem;" in css)
+# Test
+
+## Overview
+x
+"""
+code, css, err = run_tokens(DESIGN)
+check("tokens: DESIGN.md compiles and passes contrast", code == 0, err)
+check("tokens: design.md export names", all(v in css for v in ("--color-primary: #2563EB;", "--radius-md: 8px;", "--spacing-sm: 8px;", "--text-body-md: 1rem;", "--leading-body-md: 1.6;")))
+check("tokens: font list keeps generic keywords bare", '--font-body-md: "Inter Tight", system-ui, sans-serif;' in css, css)
+check("tokens: component reference becomes var()", "--button-primary-background-color: var(--color-primary);" in css)
+check("tokens: composite typography reference is skipped", "--button-primary-typography" not in css)
+code, css, _ = run_tokens(DESIGN, "DESIGN.md", "--tailwind")
+check("tokens: --tailwind puts tokens in @theme, components in :root",
+      code == 0 and css.index("@theme {") < css.index("--color-primary") < css.index(":root {") < css.index("--page-text-color"))
+code, _, err = run_tokens(DESIGN.replace('on-primary: "#FFFFFF"', 'on-primary: "#7AA2F7"'))
+check("tokens: low-contrast component pair fails", code == 1 and "FAIL" in err, err)
+code, _, err = run_tokens(DESIGN.replace("{colors.surface}", "{colors.missing}"))
+check("tokens: broken reference fails", code == 1 and "does not resolve" in err, err)
+code, _, err = run_tokens("---\nname: x\ncolors: {a: \"#fff\"\n---\n")
+check("tokens: invalid YAML is an error, not a traceback", code == 1 and "Traceback" not in err, err)
+code, _, err = run_tokens(read(os.path.join(SKILLS, "throughline-ui-design", "references", "DESIGN-TEMPLATE.md")))
+check("tokens: the DESIGN.md template parses", code == 0, err)
+
+dtcg = {"color": {"$type": "color", "bg": {"$value": {"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff"}},
+                  "fg": {"$value": "#aaaaaa"}, "link": {"$value": "{color.fg}"}},
+        "typography": {"body": {"$type": "typography", "$value": {"fontFamily": ["Inter", "sans-serif"], "fontSize": {"value": 1, "unit": "rem"}}}},
+        "$extensions": {"throughline": {"contrast": [["color.fg", "color.bg"]]}}}
+code, css, err = run_tokens(dtcg, "tokens.json")
+check("tokens: DTCG colour object, alias and typography composite", all(v in css for v in ("--color-bg: #ffffff;", "--color-link: var(--color-fg);", "--typography-body-font-size: 1rem;")), css)
+check("tokens: DTCG #aaa on white fails AA", code == 1 and "FAIL" in err, err)
+dtcg["$extensions"]["throughline"]["contrast"] = [["color.fg", "color.bg", "large"]]
+dtcg["color"]["fg"]["$value"] = "#888888"
+code, _, err = run_tokens(dtcg, "tokens.json")
+check("tokens: DTCG #888 on white passes AA large (3:1)", code == 0, err)
 
 sys.exit(fail)

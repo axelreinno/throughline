@@ -1,43 +1,83 @@
-# Design: <project>
+---
+version: alpha
+name: "<project>"
+description: "<one sentence: who it is for and the feel>"
+colors:
+  primary: "<hex>"
+  on-primary: "<hex>"
+  surface: "<hex>"
+  on-surface: "<hex>"
+  muted: "<hex>"
+  error: "<hex>"
+typography:
+  headline-lg:
+    fontFamily: <font>, system-ui, sans-serif
+    fontSize: 2.5rem
+    fontWeight: 700
+    lineHeight: 1.1
+  body-md:
+    fontFamily: system-ui, sans-serif
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.6
+  label-sm:
+    fontFamily: system-ui, sans-serif
+    fontSize: 0.875rem
+    fontWeight: 500
+    lineHeight: 1.4
+rounded:
+  sm: 4px
+  md: 8px
+  full: 9999px
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 16px
+  lg: 32px
+  xl: 64px
+components:
+  page:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.on-surface}"
+  page-muted:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.muted}"
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.sm}"
+---
 
-Status: draft            <!-- draft until the ui-design gate approves it; later changes are proposed and logged -->
-Values from docs/design/tokens.json; CSS generated into <css_out> (do not edit)
+# <project> design
 
-## Direction
+Status: draft
 
-<Three words for the mood, and one sentence on who it is for.>
-References (direction only, nothing copied): <name — what we take from it: layout, rhythm, density>
+## Overview
+
+<Three words for the mood, and who it is for. References (direction only, nothing copied): name, and what we take from it (layout, rhythm, density).>
+
+## Colors
+
+<What each colour role is for. Every text/background pair is a component above, so its contrast is checked.>
 
 ## Typography
 
-| Role | Token | Font, size / line height | Use |
-|------|-------|--------------------------|-----|
-| Display | `font.display` | <font>, <size>/<lh> | page titles |
-| Body | `font.body` | <font>, <size>/<lh> | paragraphs, inputs |
-| Mono | `font.mono` | <font> | code, numbers |
+<Which level is used where; the font licence (system or open-licensed).>
 
-## Colour roles
+## Layout
 
-| Role | Token | Light | Pairs with (contrast) |
-|------|-------|-------|-----------------------|
-| Background | `color.bg` | <hex> | `color.fg` (<ratio>:1) |
-| Text | `color.fg` | <hex> | |
-| Muted text | `color.muted` | <hex> | `color.bg` (<ratio>:1) |
-| Accent | `color.accent` | <hex> | `color.on-accent` (<ratio>:1) |
-| Danger | `color.danger` | <hex> | |
+<Max content width, grid, breakpoints (e.g. md ≥ 768px), how the spacing scale is used.>
 
-## Space, radius, breakpoints
+## Shapes
 
-Spacing scale: `space.1`… `space.8` (<base> step). Radius: `radius.sm`, `radius.md`, `radius.full`.
-Breakpoints: <name> ≥ <width>. Layout: <max content width, grid>.
+<Where each radius is used.>
 
 ## Components
 
-| Component | States | Notes |
-|-----------|--------|-------|
-| Button | default, hover, focus, disabled, loading | <primary/secondary rules> |
+<States per component (default, hover, focus, disabled, loading); variants as separate entries, e.g. button-primary-hover.>
 
-## Do and don't
+## Do's and Don'ts
 
 - Do: <rule>
 - Don't: <rule>

@@ -59,7 +59,7 @@ When the router creates `.throughline/config.yml`, it offers the rows whose **Of
 | Extension | Type | At / rejoin | Required by default | Offer for | Needs |
 |-----------|------|-------------|---------------------|-----------|-------|
 | `prior-art` | hook | after-brainstorm | no | all | web search, or the user's knowledge |
-| `ui-design` | hook | after-spec | no | web, mobile | a browser for screenshots (optional) |
+| `ui-design` | hook | after-spec | no | web, mobile | `npx @google/design.md` for lint (optional); a browser for screenshots (optional) |
 | `api-contract` | hook | after-spec | no | backend, ai-app | — |
 | `threat-model` | hook | after-spec | no | all | — |
 | `privacy-review` | hook | after-spec | no | all that store personal data | — |
