@@ -22,7 +22,7 @@ Pick only what the request and repo leave open.
 
 **Every change**
 - Who is the primary user, and what triggers the need?
-- What does success look like in numbers or observable behaviour?
+- What does success look like in numbers? What is it today (baseline), and where is it measured?
 - What is explicitly out of scope for this round?
 - Deadline or hard constraint (compliance, platform, budget)?
 
@@ -31,7 +31,7 @@ Pick only what the request and repo leave open.
 - Public (SEO, unauthenticated) or behind login?
 
 **Backend/API**
-- Who may call it, and which data relation authorizes them?
+- Which roles may call it, and which data relation authorizes them? What does an outsider get (404)?
 - Sync response or background job? Expected volume?
 - Is a schema migration needed; can it be backward compatible?
 
