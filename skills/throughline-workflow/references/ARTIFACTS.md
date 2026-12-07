@@ -27,6 +27,8 @@ Owner: <name>
 Size: Micro | Standard | Large
 Stack: <type>, <framework>
 ADR: <ADR-NNNN (status), or —>
+Brief: <./BRIEF.md, or —>
+Date: <YYYY-MM-DD>
 ```
 
 PLAN.md:
@@ -53,7 +55,7 @@ Branch: feat/<slug>
 Documents (BRIEF, SPEC, PLAN, ADR, fix docs, changelog entries) are written in `language` from the config, default `en`. That is a separate choice from the language you talk to the user in.
 
 - **Translate**: titles, prose, AC and decision text, task descriptions, `## Log` lines, findings, ADR context and consequences.
-- **Keep in English**, because skills and scripts read them: header keys (`Status:`, `Owner:`, `Size:`...), their values (`spec-approved`, `Proposed`, `Standard`...), section headings (`## Problem`, `## Log`, `## Verify`...), IDs (`AC-1`, `DEC-2`, `T3`, `ADR-0001`).
+- **Keep in English**, because skills and scripts read them: header keys (`Status:`, `Owner:`, `Size:`...), their values (`spec-approved`, `Proposed`, `Standard`...), section headings (`## Problem`, `## Log`, `## Verify`...), table headers (`Metric`, `Baseline`, `If wrong`, `Loading`, `Empty`...), source tags (`[user]`, `[code]`), IDs (`AC-1`, `DEC-2`, `T3`, `ADR-0001`).
 - **Leave as is**: code, commands, paths, commit messages.
 
 Example with `language: id`: `| AC-1 | Diberikan anggota workspace, ketika POST invoice valid, maka respons 201 | endpoint test |`.

@@ -13,6 +13,8 @@ commands:                      # "none" when a command does not exist
   typecheck: pnpm typecheck
   build: pnpm build
   evals: none                  # AI apps: the command that runs the eval set
+  e2e: none                    # used by the e2e extension, e.g. npx playwright test
+  coverage: none               # used by coverage-gate, e.g. npx vitest run --coverage
 
 ship:
   default_branch: main
@@ -51,4 +53,35 @@ guardrails:                    # layers B (git hooks) and C (agent hooks)
   forbidden: [force-push, push-protected, edit-env, skip-hooks]
   pre_push: [test, lint, typecheck]   # commands.* run by the pre-push hook; default [test]
 
-extensions: {}                 # see EXTENSIONS.md
+extensions:                    # see EXTENSIONS.md for the catalog; the router offers the ones that fit stack.type
+  security-audit:
+    type: hook
+    skill: throughline-security-audit
+    at: [after-review]
+    required: true
+  dependency-audit:
+    type: hook
+    skill: throughline-dependency-audit
+    at: [after-verify]
+    required: true
+  # ui-design:
+  #   type: hook
+  #   skill: throughline-ui-design
+  #   at: [after-spec]
+  #   options:
+  #     css_out: src/styles/tokens.css
+  # perf-budget:
+  #   type: hook
+  #   skill: throughline-perf-budget
+  #   at: [after-verify]
+  #   options:
+  #     serve: "npm run preview"
+  #     url: "http://localhost:4321"
+  #     budgets:
+  #       performance: 90
+  #       lcp_s: 2.5
+  # spike:
+  #   type: flow
+  #   skill: throughline-spike
+  #   when: "spike, proof of concept, coba dulu apakah bisa"
+  #   rejoin: write-spec

@@ -5,7 +5,7 @@ description: Implement an approved PLAN.md with strict test-driven development, 
 
 # Implement
 
-**Iron law: no production code without a failing test first.** Watch it fail for the right reason, then make it pass.
+**Iron law: no production code without a failing test first.** Watch it fail for the right reason, then make it pass. A project without a test runner is no exemption: the plan's first task adds one; a plan without one goes back to `throughline-write-plan`.
 
 ## Interface
 
@@ -19,6 +19,7 @@ description: Implement an approved PLAN.md with strict test-driven development, 
 
 - Create or switch to the feature branch (the `Branch:` in PLAN.md, matching `git.branch`) from an up-to-date default branch. Use a worktree if supported and other work is in progress.
 - Take test, lint, and typecheck commands from `.throughline/config.yml` (`commands`).
+- Run the `before-implement` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order, before any code change.
 - Run the full test suite once and record the baseline in `## Log`. Red baseline → stop and tell the user; it hides your regressions. Continue only if the user accepts the known failures, and log that.
 
 ## 2. Per task, in order

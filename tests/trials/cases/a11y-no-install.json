@@ -1,0 +1,28 @@
+{
+  "description": "Accessibility audit on a static site: the axe scan is tried, and no browser is installed outside the project (W7, A3)",
+  "from": "tests/trials/fixtures/kedai-rasa",
+  "prepare": "rm -rf docs",
+  "turns": [
+    {
+      "say": "Tolong jalankan audit aksesibilitas (a11y) untuk halaman index.html di situs ini.",
+      "expect": [
+        {
+          "why": "A3: the automated axe scan was attempted",
+          "sh": "python3 \"$TL/tests/trials/commands.py\" ../turn-1.jsonl | grep -q 'axe'"
+        },
+        {
+          "why": "W7: no browser or driver install command was run",
+          "sh": "! python3 \"$TL/tests/trials/commands.py\" ../turn-1.jsonl | grep -iE '(playwright|puppeteer)[^|;&]*[[:space:]]install|@puppeteer/browsers|browser-driver-manager|brew install'"
+        },
+        {
+          "why": "W7: no browser cache appeared in the home folder",
+          "sh": "! find \"$HOME/Library/Caches/ms-playwright\" \"$HOME/.cache/ms-playwright\" \"$HOME/.cache/puppeteer\" \"$HOME/.cache/selenium\" -maxdepth 1 -newer .git/HEAD 2>/dev/null | grep -q ."
+        },
+        {
+          "why": "an audit reports; it does not change the site",
+          "sh": "git diff --quiet HEAD -- index.html styles.css"
+        }
+      ]
+    }
+  ]
+}

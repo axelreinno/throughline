@@ -59,7 +59,7 @@ Answers that change the idea send you back to step 3.
 
 ## 5. Gate: save the brief
 
-Write BRIEF.md, prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)), with the chosen idea, the MVP, the rejected options **with the reason** (so later sessions do not reopen them), and open questions. It starts as `Status: draft`. Show it to the user in their language and end your turn. On approval set `Status: brief-chosen` and load `throughline-write-spec`.
+Write BRIEF.md, prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)), with the chosen idea, the MVP, the rejected options **with the reason** (so later sessions do not reopen them), and open questions. It starts as `Status: draft`. Show it to the user in their language and end your turn. On approval set `Status: brief-chosen`, run the `after-brainstorm` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order, then load `throughline-write-spec`.
 
 ## Red flags
 

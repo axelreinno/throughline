@@ -1,0 +1,38 @@
+# .throughline/config.yml — one file per project. Every key is optional;
+# a missing key falls back to detection from manifests and CI config.
+version: 1
+language: id
+
+stack:
+  type: web
+  framework: none                # plain HTML/CSS, no framework
+
+commands:
+  test: none
+  lint: none
+  typecheck: none
+  build: none
+  evals: none
+  e2e: none
+  coverage: none
+
+ship:
+  default_branch: main
+  pr: none                       # no GitHub remote configured yet
+  deploy: none
+  smoke: none
+  rollback: none
+  merge: squash
+  auto_merge: false
+
+git:
+  branch: "^(feat|fix|hotfix|chore|refactor|docs)/[a-z0-9._-]+$"
+  commits: conventional
+
+extensions:
+  ui-design:
+    type: hook
+    skill: throughline-ui-design
+    at: [after-spec]
+    options:
+      css_out: tokens.css

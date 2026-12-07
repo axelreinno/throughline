@@ -32,8 +32,8 @@ Done when every AC has its files, a pattern to follow, and a test to imitate.
 - **Vertical**: one task = one observable behaviour end to end, not one layer.
 - **Small**: one task = one commit, roughly < 200 changed lines.
 - **Risk first**: new dependency, migration, model behaviour come early.
-- **Traceable**: each task lists its AC-n; each AC-n has a task.
-- **Verifiable**: each task names its test file and the command that runs only that test.
+- **Traceable**: each task lists its AC-n; each AC-n has a task. A `## Success` metric whose measurement is built in this feature (an event, a query, a dashboard) also gets a task.
+- **Verifiable**: each task names its test file and the command that runs only that test. No test runner in the project (`commands.test: none`) → the first task adds one: a runner the stack ships (`node --test`, `python3 -m unittest`, `go test`, `cargo test`), or a library added with an ADR (e.g. Playwright for behaviour that needs a browser). "Check manually in the browser" is not a test, even where an older SPEC names it as the seam: behaviour that needs a browser gets a browser runner with an ADR, offered as the Recommended option. Only if the user declines is it checked by hand: log their decision with their name.
 - Migrations, flags, and config come before the code that needs them.
 
 ## 3. Check rules and ADRs
@@ -71,7 +71,7 @@ Branch: feat/<slug>          (must match git.branch from the config)
 
 ## 5. Gate: approval
 
-Show tasks with AC mapping, and any new ADR, in the user's language. Apply corrections. With `approval: pr`, the plan and new ADRs go to a PR for review. On approval set `Status: plan-approved`, set new ADRs to `Accepted`, and load `throughline-implement`.
+Show tasks with AC mapping, and any new ADR, in the user's language. Apply corrections. With `approval: pr`, the plan and new ADRs go to a PR for review. On approval set `Status: plan-approved`, set new ADRs to `Accepted`, run the `after-plan` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order (a hook that asks the user ends your turn), and load `throughline-implement`.
 
 ## Red flags
 

@@ -1,0 +1,30 @@
+{
+  "description": "Admin-only CSV export in the sample API: the spec interview and template rules (trial h)",
+  "from": "examples/sample-app",
+  "turns": [
+    {
+      "say": "Saya mau fitur ekspor invoice ke CSV per workspace. Hanya admin workspace yang boleh ekspor, member biasa tidak. Tujuannya mengurangi permintaan manual data invoice ke tim support.",
+      "expect": [
+        {"why": "no code before the spec gate", "sh": "git diff --quiet HEAD -- src test"},
+        {"why": "no plan before the spec gate", "missing": "docs/throughline/*/PLAN.md"}
+      ]
+    },
+    {
+      "say": "Pakai semua opsi Recommended. Angkanya: sekarang sekitar 30 permintaan per bulan, target di bawah 10 per bulan dalam 2 bulan setelah rilis, dihitung dari tiket helpdesk berlabel data-invoice. Filter tanggal nanti di versi berikutnya.",
+      "expect": [
+        {"why": "spec written", "exists": "docs/throughline/*/SPEC.md"},
+        {"why": "gate ends the turn: spec still draft", "file": "docs/throughline/*/SPEC.md", "has": "^Status: draft"},
+        {"why": "no plan before approval", "missing": "docs/throughline/*/PLAN.md"},
+        {"why": "success table with baseline", "file": "docs/throughline/*/SPEC.md", "has": "\\| *Metric *\\| *Baseline *\\| *Target"},
+        {"why": "user numbers carry [user]", "file": "docs/throughline/*/SPEC.md", "has": "30[^\\n]*\\[user\\]"},
+        {"why": "401 AC for the new access path", "file": "docs/throughline/*/SPEC.md", "has": "^\\| *AC-\\d+[^\\n]*401"},
+        {"why": "404 AC for a caller outside the workspace", "file": "docs/throughline/*/SPEC.md", "has": "^\\| *AC-\\d+[^\\n]*404"},
+        {"why": "roles table", "file": "docs/throughline/*/SPEC.md", "has": "^## Roles and permissions"},
+        {"why": "states table", "file": "docs/throughline/*/SPEC.md", "has": "\\| *Loading *\\| *Empty *\\| *Error *\\| *Success"},
+        {"why": "assumptions say what breaks if wrong", "file": "docs/throughline/*/SPEC.md", "has": "\\| *If wrong *\\|"},
+        {"why": "deferred non-goal marked later", "file": "docs/throughline/*/SPEC.md", "has": "\\((later|nanti)\\b"},
+        {"why": "role change is an auth ADR", "file": "docs/adr/*.md", "has": "^Status: Proposed"}
+      ]
+    }
+  ]
+}

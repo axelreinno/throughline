@@ -1,45 +1,124 @@
 # Roadmap Throughline
 
-Apa yang sengaja **tidak** masuk v0.1, dan syarat untuk menambahkannya.
+Rilis pertama adalah **1.0.0**: satu baseline untuk inti dan extension yang dipilih (diputuskan 2026-12-07). Selama dibangun, versi tertulis `1.0.0-dev`; tag `v1.0.0` dibuat setelah studi kasus e1–e3 (TRIALS) membuktikan isinya. Yang tidak punya studi kasus tetap di luar 1.0.0.
 
 Aturan masuk: sebuah item dikerjakan bila uji coba nyata atau proyek nyata membuktikan kebutuhannya. Ujian inti vs extension: kalau setiap proyek yang sampai production pasti butuh, masuk inti; kalau tidak, jadi extension.
 
-## v0.2: extension (dipilih 2026-12-06)
+## 1.0.0: inti
 
-| Extension | Titik hook | Wajib? | Isi | Syarat bisa diuji |
-|-----------|------------|--------|-----|-------------------|
-| `dependency-audit` | `after-verify` | ya | `npm audit` / `osv-scanner` / setara per stack; tolak dependency dengan CVE berat; cek lisensi | sample-app punya dependency + akses jaringan |
-| `eval-gate` | `after-verify` | ya | AI app: jalankan `commands.evals`, skor tidak boleh turun dari baseline, baca setiap kasus gagal | sample-app punya fitur AI tiruan + eval set |
-| `perf-budget` | `after-verify` | opsional | Web: Lighthouse / ukuran bundle di bawah batas di config | sample-app punya halaman web |
-| `a11y-audit` | `after-review` | opsional | Web: axe / pemeriksaan keyboard, label, kontras | sample-app punya halaman web |
-| `release-tag` | `after-ship` | opsional | Buat tag semver dari saran `changelog`, push tag, rilis GitHub/GitLab dengan isi entry changelog | repo uji dengan remote dan `pr: gh` |
-| `sonarqube` | `after-verify` | konfigurabel | `sonar-scanner` + baca quality gate; tentukan aturan bila bertentangan dengan `security-audit` | server SonarQube atau token SonarCloud |
+Sudah di `main` (PR #1): 12 skill, guardrail tiga lapis, hook sesi, installer, dan aturan git/review/ship di config. Diuji lewat uji coba a–d.
 
-Pekerjaan pendukung: perluas `examples/sample-app/` dengan halaman web kecil, fitur AI tiruan beserta eval set, dan beberapa dependency.
+## 1.0.0: extension per tahap (dipilih 2026-12-07)
 
-## Aturan git dan MR (tunggu proyek yang butuh)
+Semua opsional per proyek kecuali yang wajib secara default. **Sudah dibangun** (2026-12-07): 16 hook dan 2 flow, beserta katalog di `EXTENSIONS.md` dan tawaran per stack di router. Uji perilaku awal berjalan di sesi headless; pembuktian penuh tetap di studi kasus e1–e3 sebelum tag `v1.0.0`.
+
+| Titik hook | Extension | Default | Isi | Diuji di |
+|------------|-----------|---------|-----|----------|
+| `after-brainstorm` | `prior-art` | opsional | Riset solusi yang sudah ada dan pesaingnya, untuk menjawab "kenapa orang pakai ini?" dengan data | e1 (bila mulai dari brainstorm) |
+| `after-spec` | `ui-design` | opsional | Prototipe tampilan per layar dan state, disetujui sebelum plan (rincian di bawah) | e1 |
+| `after-spec` | `api-contract` | opsional | Design di SPEC menjadi OpenAPI: kontrak, mock, dan dokumen tersedia sebelum kode | e2 |
+| `after-spec` | `threat-model` | opsional | Threat model ringan (aset, penyerang, mitigasi) untuk fitur auth, data, atau pembayaran | e2 |
+| `after-spec` | `privacy-review` | opsional | Data pribadi apa yang disimpan, berapa lama, dasar hukumnya (UU PDP/GDPR) | e2 |
+| `after-plan` | `test-plan` | opsional | Skenario e2e dan data uji per AC | e1, e2 |
+| `before-implement` | `env-setup` | opsional | Toolchain, seed data, dan `.env.example` siap sebelum task pertama | e1, e2 |
+| `after-verify` | `dependency-audit` | wajib | `npm audit` / `cargo audit` / osv-scanner; tolak CVE berat; cek lisensi | e1 (npm), e2 (cargo) |
+| `after-verify` | `perf-budget` | opsional | Web: Lighthouse dan ukuran bundle di bawah batas di config | e1 |
+| `after-verify` | `e2e` | opsional | Playwright (web) / Maestro (mobile) untuk alur utama | e1, e3 |
+| `after-verify` | `visual-check` | opsional | Screenshot dibandingkan dengan prototipe dari `ui-design` | e1 |
+| `after-verify` | `contract-test` | opsional | Respons API dicocokkan dengan OpenAPI dari `api-contract` | e2, e3 |
+| `after-verify` | `coverage-gate` | opsional | Coverage tidak boleh turun dari baseline | e2 |
+| `after-review` | `a11y-audit` | opsional | Web: axe, keyboard, label, kontras | e1 |
+| `after-review` | `docs-update` | opsional | README, dokumen API, dan `.env.example` ikut diperbarui | e2 |
+| `before-ship` | `migration-dry-run` | opsional | Migrasi dijalankan di salinan data sebelum production | e2 (bila memakai database) |
+
+Sudah ada di inti: `security-audit` (`after-review`, wajib) dan `changelog` (`before-ship`, opsional).
+
+### Flow extension (pintu masuk sendiri)
+
+| Flow | Kapan | Bedanya dari jalur utama | Diuji di |
+|------|-------|--------------------------|----------|
+| `spike` | "Coba dulu apakah X bisa" | Dibatasi waktu, kodenya dibuang, hasilnya ADR atau BRIEF | e2 (mencoba Rust/crate) |
+| `postmortem` | Setelah hotfix | Timeline, akar masalah, tindak lanjut dengan pemilik | e3 (bila ada hotfix) |
+
+### `ui-design` (dibangun bersama uji coba e)
+
+Tidak semua aplikasi punya tampilan (API, CLI, worker, integrasi), jadi fase design bukan inti. Rancangannya empat lapis, supaya hanya muncul saat relevan:
+
+1. **Extension opsional, mati secara default.** Tidak ada di jalur utama; diam sampai didaftarkan di `extensions:`.
+2. **Ditawarkan sekali per proyek, hanya untuk stack bertampilan.** Saat router membuat config dan `stack.type` adalah `web` atau `mobile`, agent bertanya sekali apakah tahap UI design diaktifkan. Proyek backend, CLI, atau AI tanpa UI tidak pernah ditanya.
+3. **Melewati dirinya sendiri per fitur.** Fitur yang tidak menambah atau mengubah layar dilewati otomatis; user bisa bilang "skip design" kapan saja. Setiap lewatan tercatat satu baris di `## Log`, tidak pernah diam-diam.
+4. **Dibangun saat uji coba (e)**, proyek pertama yang benar-benar butuh, supaya bentuk prototipe dan gate-nya teruji di proyek nyata, bukan dirancang dari tebakan.
+
+Isi yang direncanakan: baca daftar layar dan state dari SPEC beserta design system atau komponen yang sudah ada di repo → prototipe yang bisa dilihat (mis. HTML statis per layar, semua state) → catat token desain (warna, tipografi, spacing) dan keputusan visual → **gate**: user menyetujui tampilan sebelum write-plan; prototipe menjadi acuan verify. `required: true` tersedia untuk tim yang mewajibkan persetujuan desain.
+
+Artefak yang dihasilkan:
+
+| Tingkat | File | Isi |
+|---------|------|-----|
+| Proyek (sekali) | `docs/design/DESIGN.md` | Format Google [`design.md`](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (Apache-2.0, `alpha`): token dalam YAML di frontmatter (`colors`, `typography`, `rounded`, `spacing`, `motion`, `components`), prosa per section dengan urutan resmi. Satu-satunya sumber nilai desain |
+| Proyek (hasil generate) | `tokens.css` (`css_out`) | Dari `tokens-to-css.py`: `:root` untuk CSS biasa, atau `@theme` untuk Tailwind v4 (`--tailwind`) sehingga utility seperti `bg-primary` dan `p-sm` tersedia. Tailwind v3: `export --format json-tailwind` ke `theme.extend` |
+| Proyek (opsional) | `docs/design/tokens.json` | DTCG dari `npx @google/design.md export --format dtcg`, hanya bila ada konsumen lain (Figma, mobile, email) |
+| Fitur | `docs/throughline/<slug>/design/<layar>.html` | Prototipe statis per layar dengan semua state, ditautkan dari SPEC; acuan verify dan `visual-check` |
+
+Alurnya:
+
+1. Fitur pertama yang punya layar membuat DESIGN.md dan prototipenya; satu gate menyetujui keduanya. Bukti: output `tokens-to-css.py` (kontras AA per pasangan komponen, referensi) dan `npx @google/design.md lint`.
+2. Fitur berikutnya hanya menambah prototipe, memakai token yang sudah ada.
+3. Mengubah token atau aturan DESIGN.md diperlakukan seperti ADR kecil: diusulkan, disetujui user, dicatat di tabel `## Changes` DESIGN.md.
+4. Proyek yang sudah berjalan (brownfield): DESIGN.md diturunkan dari kode yang ada (tema Tailwind, CSS variables), bukan dirancang ulang.
+
+Status: format design.md **sudah diterapkan** (2026-12-07). `designtoken.md` tidak dipakai (lisensi tertutup, tanpa tooling dan validasi). Catatan dari mencoba CLI 0.4.0: `lint` keluar dengan kode 0 walau ada peringatan kontras (gate membaca JSON-nya), dan export `css-tailwind` mengutip `system-ui` dan tidak menyertakan `lineHeight`, jadi CSS dibuat oleh `tokens-to-css.py`.
+
+Cek otomatis: review dan `visual-check` menandai warna hex, ukuran px, atau nilai arbitrer Tailwind (`bg-[#123]`) di luar token; `visual-check` membandingkan screenshot dengan prototipe.
+
+### Konvensi proyek (dibangun bersama e1)
+
+Prinsipnya: throughline mengatur alur kerja, bukan gaya kode atau arsitektur. Gaya kode dijaga linter (`commands.lint`, `guardrails.pre_push`); aturan arsitektur pendek tetap di `rules:`. Yang ditambahkan untuk konvensi yang butuh contoh kode dan hanya berlaku di sebagian kode (misalnya atomic design di komponen Astro, atau pola handler Go):
+
+- `references/CONVENTIONS-TEMPLATE.md`: path yang dicakup, aturan dengan contoh benar dan salah, keputusan atau ADR asalnya, tabel `## Changes`. Tanpa skill baru, seperti ADR.
+- Kunci config `conventions:` berisi `file` dan `paths` (glob). write-plan mengutipnya di `Context:` task yang menyentuh path itu, implement membacanya sebelum menulis kode di sana, dan review menegakkannya seperti `rules:` (pelanggaran = Blocking).
+- Satu baris di write-spec, write-plan, review, dan postmortem: keputusan yang menjadi pola untuk fitur lain → usulkan draf konvensi.
+- Permintaan langsung ("jadikan ini konvensi", "buatkan konvensi untuk …"): kata pemicu "convention, konvensi, coding standard, aturan kode" di description router, dan satu baris di tabel titik masuknya: draf dari template → gate persetujuan → commit di branch `docs/…`.
+- Agent menulis drafnya hanya dari keputusan proyek, pola yang terbukti di kode, atau temuan yang berulang, tidak dari "best practice" umum. Konvensi berlaku setelah user menyetujuinya.
+
+Diputuskan di e1: memakai atomic design atau tidak, Storybook (hanya untuk island Svelte?), dan level tes per jenis komponen. Bentuk `conventions:` dibangun dari draf konvensi pertama yang nyata itu; bila ternyata `rules:` yang ditulis lebih baik sudah cukup, kunci baru tidak dibuat.
+
+## Setelah 1.0.0
+
+Tidak masuk baseline karena belum ada studi kasus yang mengujinya. Masuk rilis 1.x bila proyek nyata membuktikan kebutuhannya.
+
+### Extension tanpa studi kasus
+
+| Titik hook | Extension | Default | Isi | Yang dibutuhkan untuk menguji |
+|------------|-----------|---------|-----|-------------------------------|
+| `after-verify` | `eval-gate` | wajib | AI app: jalankan `commands.evals`, skor tidak boleh turun, baca setiap kasus gagal | fitur AI tiruan + eval set di `examples/sample-app/` |
+| `after-verify` | `sonarqube` | konfigurabel | `sonar-scanner` + quality gate; aturan bila bertentangan dengan `security-audit` | server SonarQube atau token SonarCloud |
+| `after-ship` | `release-tag` | opsional | Tag semver + rilis GitHub/GitLab dari entry changelog | proyek dengan rilis berversi |
+| `after-ship` | `notify` | opsional | Ringkasan rilis ke Slack/Discord | tim dengan kanal rilis |
+| `after-ship` | `store-release` | opsional | Mobile: TestFlight / Play internal | proyek mobile |
+| `after-ship` | `post-deploy-watch` | opsional | Pantau error tracker atau log N menit setelah deploy, usulkan rollback | proyek dengan error tracker |
+
+Flow `refactor` (tes karakterisasi dulu; AC = perilaku tidak berubah) dan `upgrade` (baseline → upgrade bertahap → bandingkan) menunggu proyek yang membutuhkannya.
+
+### Aturan git dan MR (tunggu proyek yang butuh)
 
 - Nomor tiket di branch dan commit (`git.ticket: "PROJ-[0-9]+"`), dicek `commit-msg` dan `pre-push`: untuk tim dengan Jira/Linear.
 - Menghormati template MR repo (`.github/pull_request_template.md`): isi template digabung dengan Evidence/Risk/Deferred, bukan ditimpa.
 - Reviewer otomatis di ship (`ship.reviewers` atau CODEOWNERS).
 
-## Extension lain (belum dijadwalkan)
+### Extension lain (belum dijadwalkan)
 
-- `to-issues` (`after-plan`): task di PLAN.md menjadi GitHub Issues.
-- `store-release` (`after-ship`): mobile, unggah ke TestFlight / Play internal.
-- `notify` (`after-ship`): ringkasan rilis ke Slack / Discord.
 - Katalog / installer extension pihak ketiga (ala `extensions/catalog.json` spec-kit).
 
-## Inti dan workflow
+### Inti dan workflow
 
 - `throughline-write-architecture` untuk ukuran Large.
 - Spec yang tetap hidup (ala OpenSpec) dan integrasi issue tracker.
 - Retro setelah ship (ala mattpocock `retro`); selama uji coba, T21 sudah berfungsi sebagai retro.
 - Dukungan monorepo (beberapa stack/service per repo): tunggu proyek monorepo nyata.
-- Pemantauan setelah deploy (mis. error tracker 30 menit setelah rilis); smoke check dulu.
 - Feature flag untuk perubahan berisiko: bergantung tool tiap proyek.
 
-## Tooling
+### Tooling
 
 - Slash command pintasan (skill sudah bisa dipanggil `/throughline-*`).
 - Eval untuk skill itu sendiri.

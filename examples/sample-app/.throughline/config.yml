@@ -1,8 +1,25 @@
 version: 1
 language: id
-stack: { type: backend, framework: node-http }
-commands: { test: npm test, lint: none, typecheck: none, build: none, evals: none }
-ship: { default_branch: main, pr: none, deploy: none, smoke: "curl -fsS http://localhost:3000/health", rollback: none, auto_merge: false }
+
+stack:
+  type: backend
+  framework: node-http
+
+commands:
+  test: npm test
+  lint: none
+  typecheck: none
+  build: none
+  evals: none
+
+ship:
+  default_branch: main
+  pr: none
+  deploy: none
+  smoke: "curl -fsS http://localhost:3000/health"
+  rollback: none
+  auto_merge: false
+
 extensions:
   security-audit:
     type: hook

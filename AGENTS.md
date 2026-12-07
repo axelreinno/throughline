@@ -28,8 +28,13 @@ For any feature, bugfix, or change that touches code, read `skills/throughline-w
 bash scripts/check-skills.sh            # frontmatter, required sections, line limit
 python3 tests/test-pre-tool-use.py      # guardrail layer C
 python3 tests/test-session-start.py     # router + project language at session start
+python3 tests/test-extensions.py        # extension catalog, skill links, tokens-to-css
+python3 tests/test-status.py            # status.py: next stage, missed hooks, contradictions
+python3 tests/run-trials.py --validate  # trial case files parse (no cost)
 bash tests/test-git-hooks.sh            # guardrail layer B
 bash tests/test-adr-check.sh            # ADR trigger detection
 claude plugin validate . --strict       # after editing .claude-plugin/ or hooks/
 bash -n scripts/*.sh skills/*/scripts/*.sh   # after editing shell scripts
 ```
+
+Before a tag, replay the trials as behaviour regression: `python3 tests/run-trials.py` runs every case in `tests/trials/cases/` with headless Claude Code (costs money, a few dollars a case). A fix found in a trial gets a case or an assertion there, so it stays proven.

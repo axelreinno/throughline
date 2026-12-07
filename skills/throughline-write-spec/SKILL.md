@@ -29,15 +29,17 @@ Ask only what the brief, the repo, and the request leave open. Follow [`referenc
 
 Record answers as `DEC-n`. "Just write it" or nobody to ask → take Recommended, record as `A-n`, continue.
 
-Done when settled (by user, brief, repo, or assumption): problem and who has it · measurable success · in scope / out of scope · stack items from INTERVIEW.md.
+Done when settled (by user, brief, repo, or assumption): problem and who has it · success metric with baseline (or TBD), target, and how it is measured · roles, when more than one · in scope / out of scope · stack items from INTERVIEW.md.
 
 ## 3. Write SPEC.md
 
 Fill [`references/SPEC-TEMPLATE.md`](references/SPEC-TEMPLATE.md), prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)):
 - `Owner:` is the person driving the work (ask once if unclear).
-- Every user-visible behaviour becomes `AC-n` in Given / When / Then, checkable by a command or scripted check.
-- Include failure paths: invalid input, unauthorized caller, provider/network/LLM failure, empty state.
-- Name the test seam per AC: the highest level that can observe it.
+- Tag every number, timeframe, named standard, vendor, and environment at its first use: `[user]` (the user said it), `[code]` (found in the repo or its docs), or `(A-n)` (you propose it; it is an assumption row).
+- Every user-visible behaviour becomes `AC-n` in Given / When / Then, checkable by a command or scripted check: one observable result and at most one persisted effect per AC.
+- Include failure paths: invalid input, provider/network/LLM failure, empty state, and for every new access path both 401 (no session) and 404 (caller outside the resource).
+- Fill `## States` for every screen or endpoint; every assumption says what breaks if it is wrong.
+- Name the test seam per AC: the highest level that can observe it, as a command or scripted check, never `manual`.
 - Check the design against `rules:` in the config and against `Accepted` ADRs. A conflict is resolved now: change the design, or propose an ADR that supersedes the old one.
 - Delete sections that carry nothing. `Status: draft`.
 
@@ -45,7 +47,7 @@ Done when every in-scope item maps to at least one AC and no rule or ADR is viol
 
 ## 4. Clarify
 
-Reread the draft as the person who will implement it. Mark every place where two readings are possible (a vague quantity, an unnamed error case, an undefined term). Resolve each in one short round with the user, or record it as `A-n`. Blocking items left open go to `## Open questions`.
+Reread the draft as the person who will implement it. Mark every place where two readings are possible (a vague quantity, an unnamed error case, an undefined term). Resolve each in one short round with the user, or record it as `A-n`. Items left open go to `## Open questions`; one is blocking only when a wrong guess could expose data, lose money, or force an irreversible change, otherwise it becomes an `A-n` with a default.
 
 Done when no AC can be read two ways.
 
@@ -62,8 +64,8 @@ Show a one-screen summary in the user's language: problem, scope, AC list, scope
 - `approval: chat` (default): approval in chat.
 - `approval: pr`: commit SPEC.md and the ADRs on the feature branch, open a PR for a teammate, and wait for approval there.
 
-On approval set SPEC.md `Status: spec-approved`, set each ADR to `Accepted` with `Approved by:`, and load `throughline-write-plan`.
+On approval set SPEC.md `Status: spec-approved`, set each ADR to `Accepted` with `Approved by:`, then run the `after-spec` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order before anything else. A hook that asks the user ends your turn; continue with the next hook after the answer. A failed required hook sends the spec back to step 3. Load `throughline-write-plan` only when every hook has passed or been logged.
 
 ## Red flags
 
-Writing code or scaffolding · an AC with "works well" / "is fast" and no number · asking what the repo or brief already answers · a new dependency or datastore in the design with no ADR · more than 3 interview rounds.
+Writing code or scaffolding · an AC with "works well" / "is fast" and no number · a number or vendor with no source tag · a new access path without 401 and 404 ACs · success that is only "the ACs pass" · asking what the repo or brief already answers · a new dependency or datastore in the design with no ADR · more than 3 interview rounds.

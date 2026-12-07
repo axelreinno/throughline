@@ -13,7 +13,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 - Writes: PR, `## Ship` in PLAN.md.
 - Hooks: `before-ship` extensions run before pre-flight; `after-ship` extensions run after the smoke check passes. Optional hooks run too; one that is skipped or fails gets a line in `## Log` ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 - Sets: `Status: shipped` in PLAN.md and SPEC.md.
-- Requires `## Verify`, `## Review` (Micro: the self-check), and a `## Ext: <name>` result for every required `after-review` hook in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
+- Requires `## Verify`, `## Review` (Micro: the self-check), and a `## Ext: <name>` result for every required `after-verify` and `after-review` hook in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
 
 ## 1. Pre-flight
 
@@ -23,6 +23,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 - Diff free of secrets, debug code, stray files (`git diff --stat <default>...HEAD`).
 - Migrations backward compatible with production.
 - `python3 <scripts>/adr-check.py` (located as in `throughline-review`) lists no trigger without an `Accepted` ADR.
+- `python3 <scripts>/status.py --check --slug <slug>` reports no missing hook and no contradiction.
 - Rollback known and written down.
 
 ## 2. PR
@@ -76,7 +77,7 @@ Run it against production; scan logs/error tracker for new errors. Failure → t
 
 ## 7. Close
 
-Report the merge sha, the deploy run, and the smoke result to the user (and on the PR). A failed smoke check after merge is a rollback plus a new bugfix, not an edit of the merged record; on an unprotected default branch the results may go into `## Ship` in a follow-up commit. Remove the local branch/worktree.
+Smoke check passed → run the `after-ship` [hooks](../throughline-workflow/references/EXTENSIONS.md#running-a-hook) in config order. Then report the merge sha, the deploy run, and the smoke result to the user (and on the PR). A failed smoke check after merge is a rollback plus a new bugfix, not an edit of the merged record; on an unprotected default branch the results may go into `## Ship` in a follow-up commit. Remove the local branch/worktree.
 
 ## Red flags
 
