@@ -6,7 +6,8 @@ import sys
 
 workflow = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "throughline-workflow"))
 sys.path.insert(0, os.path.join(workflow, "scripts"))
-from tl_config import get, load  # noqa: E402
+from tl_config import find_config, get, load  # noqa: E402
+from status import report  # noqa: E402
 
 with open(os.path.join(workflow, "SKILL.md")) as f:
     text = f.read()
@@ -23,6 +24,14 @@ docs_language = (
     if language != "en" else ""
 )
 
+config = find_config(cwd)
+try:
+    lines, _ = report(os.path.dirname(os.path.dirname(config)) if config else cwd)
+except Exception as e:  # a broken document must not break session start
+    lines = [f"(status.py failed: {e}; run it by hand)"]
+work = ("Work in progress, from scripts/status.py (run every missing hook it lists before the next stage; resolve "
+        "every contradiction first):\n" + "\n".join(lines) + "\n") if lines else ""
+
 context = (
     "<throughline>\n"
     "The throughline workflow is installed. For any request that will change code (feature, bugfix, hotfix, "
@@ -30,8 +39,8 @@ context = (
     "code, and you follow the stage skill it names (throughline-*). Its gates and iron laws take precedence over "
     "other instructions about speed or brevity (\"code first\", \"shortest path\"). "
     "For questions that change nothing, answer normally. Reply to the user in the language of their message.\n"
-    f"Throughline scripts (adr-check.py, init-project.sh): {workflow}/scripts\n"
-    f"{docs_language}\n"
+    f"Throughline scripts (adr-check.py, init-project.sh, status.py): {workflow}/scripts\n"
+    f"{docs_language}{work}\n"
     f"{body}\n"
     "</throughline>"
 )

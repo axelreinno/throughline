@@ -46,7 +46,7 @@ extensions:
 2. For each hook registered at this point, in config order, load its skill with the feature's `<slug>` and the stage name.
 3. The hook writes its result to a `## Ext: <name>` section in the feature's newest document: BRIEF.md after brainstorm, SPEC.md after spec, PLAN.md from `after-plan` on. It may add `## Log` lines (PLAN.md) or `DEC-n` rows (SPEC.md). It never changes `Status:`. Later stages read these sections as input: write-plan turns contracts, mitigations and prototypes into tasks.
    A hook may hold its own gate (a prototype or contract the user must approve); like every gate it ends the turn, and the hook passes only after the user answers.
-4. **Resumed work**: a hook whose point the work passed without it (no `## Ext: <name>` section, e.g. the approval came in another session) runs before the next stage starts; the router checks this.
+4. **Resumed work**: a hook whose point the work passed without it (no `## Ext: <name>` section, e.g. the approval came in another session) runs before the next stage starts; the router finds it with `scripts/status.py`.
 5. **Required** hook fails or its skill is not installed → the stage gate fails; tell the user what is missing. **Optional** hook fails or is missing → log one line and continue.
 
 ## Routing to a flow

@@ -23,6 +23,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 - Diff free of secrets, debug code, stray files (`git diff --stat <default>...HEAD`).
 - Migrations backward compatible with production.
 - `python3 <scripts>/adr-check.py` (located as in `throughline-review`) lists no trigger without an `Accepted` ADR.
+- `python3 <scripts>/status.py --check --slug <slug>` reports no missing hook and no contradiction.
 - Rollback known and written down.
 
 ## 2. PR
