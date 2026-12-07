@@ -26,7 +26,7 @@ In:
 - ...
 
 Out (non-goals):
-- ...
+- <excluded thing> (later: <version or phase> | not planned)
 
 ## Roles and permissions
 
