@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version: 0.1.0" src="https://img.shields.io/badge/version-0.1.0-E5383B?style=flat-square">
+  <img alt="Version: 1.0.0-dev" src="https://img.shields.io/badge/version-1.0.0--dev-E5383B?style=flat-square">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2F80ED?style=flat-square"></a>
   <img alt="Claude Code ready" src="https://img.shields.io/badge/Claude%20Code-ready-2EA44F?style=flat-square&logo=claude&logoColor=white">
   <img alt="Codex ready" src="https://img.shields.io/badge/Codex-ready-2EA44F?style=flat-square">

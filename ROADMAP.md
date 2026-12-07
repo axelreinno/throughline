@@ -1,10 +1,14 @@
 # Roadmap Throughline
 
-Apa yang sengaja **tidak** masuk v0.1, dan syarat untuk menambahkannya.
+Rilis pertama adalah **1.0.0**: satu baseline untuk inti dan extension yang dipilih (diputuskan 2026-12-07). Selama dibangun, versi tertulis `1.0.0-dev`; tag `v1.0.0` dibuat setelah studi kasus e1–e3 (TRIALS) membuktikan isinya. Yang tidak punya studi kasus tetap di luar 1.0.0.
 
 Aturan masuk: sebuah item dikerjakan bila uji coba nyata atau proyek nyata membuktikan kebutuhannya. Ujian inti vs extension: kalau setiap proyek yang sampai production pasti butuh, masuk inti; kalau tidak, jadi extension.
 
-## v0.2: extension per tahap (dipilih 2026-12-07)
+## 1.0.0: inti
+
+Sudah di `main` (PR #1): 12 skill, guardrail tiga lapis, hook sesi, installer, dan aturan git/review/ship di config. Diuji lewat uji coba a–d.
+
+## 1.0.0: extension per tahap (dipilih 2026-12-07)
 
 Semua opsional per proyek kecuali yang wajib secara default. Setiap extension dibangun tepat sebelum studi kasus yang mengujinya (TRIALS e1–e3), lalu dibuktikan di sana.
 
@@ -23,28 +27,18 @@ Semua opsional per proyek kecuali yang wajib secara default. Setiap extension di
 | `after-verify` | `visual-check` | opsional | Screenshot dibandingkan dengan prototipe dari `ui-design` | e1 |
 | `after-verify` | `contract-test` | opsional | Respons API dicocokkan dengan OpenAPI dari `api-contract` | e2, e3 |
 | `after-verify` | `coverage-gate` | opsional | Coverage tidak boleh turun dari baseline | e2 |
-| `after-verify` | `eval-gate` | wajib | AI app: jalankan `commands.evals`, skor tidak boleh turun, baca setiap kasus gagal | belum ada studi kasus: sample-app perlu fitur AI tiruan + eval set |
-| `after-verify` | `sonarqube` | konfigurabel | `sonar-scanner` + quality gate; aturan bila bertentangan dengan `security-audit` | belum ada: butuh server SonarQube atau token SonarCloud |
 | `after-review` | `a11y-audit` | opsional | Web: axe, keyboard, label, kontras | e1 |
 | `after-review` | `docs-update` | opsional | README, dokumen API, dan `.env.example` ikut diperbarui | e2 |
 | `before-ship` | `migration-dry-run` | opsional | Migrasi dijalankan di salinan data sebelum production | e2 (bila memakai database) |
 
-Sudah ada di v0.1: `security-audit` (`after-review`, wajib) dan `changelog` (`before-ship`, opsional).
+Sudah ada di inti: `security-audit` (`after-review`, wajib) dan `changelog` (`before-ship`, opsional).
 
 ### Flow extension (pintu masuk sendiri)
 
 | Flow | Kapan | Bedanya dari jalur utama | Diuji di |
 |------|-------|--------------------------|----------|
 | `spike` | "Coba dulu apakah X bisa" | Dibatasi waktu, kodenya dibuang, hasilnya ADR atau BRIEF | e2 (mencoba Rust/crate) |
-| `refactor` | Merapikan tanpa mengubah perilaku | Tes karakterisasi dulu; AC = perilaku tidak berubah | belum ada studi kasus |
-| `upgrade` | Naik versi framework atau dependency besar | Baseline → upgrade bertahap → bandingkan | belum ada studi kasus |
 | `postmortem` | Setelah hotfix | Timeline, akar masalah, tindak lanjut dengan pemilik | e3 (bila ada hotfix) |
-
-### Nanti (setelah studi kasus)
-
-Extension `after-ship`: `release-tag` (tag semver + rilis GitHub/GitLab dari entry changelog), `notify` (ringkasan rilis ke Slack/Discord), `store-release` (mobile: TestFlight / Play internal), `post-deploy-watch` (pantau error tracker atau log N menit setelah deploy, usulkan rollback).
-
-Pekerjaan pendukung: perluas `examples/sample-app/` dengan fitur AI tiruan beserta eval set, untuk menguji `eval-gate`.
 
 ### `ui-design` (dibangun bersama uji coba e)
 
@@ -76,17 +70,34 @@ Cek otomatis nanti: review menandai warna hex atau ukuran px yang di-hardcode di
 
 Catatan jujur: untuk satu situs Astro saja, `tokens.css` sudah cukup; `tokens.json` baru benar-benar berguna bila ada lebih dari satu konsumen (Figma, mobile, email). Tetap disarankan sebagai sumber karena formatnya standar dan biayanya kecil; e1 akan menunjukkan apakah layak.
 
-## Aturan git dan MR (tunggu proyek yang butuh)
+## Setelah 1.0.0
+
+Tidak masuk baseline karena belum ada studi kasus yang mengujinya. Masuk rilis 1.x bila proyek nyata membuktikan kebutuhannya.
+
+### Extension tanpa studi kasus
+
+| Titik hook | Extension | Default | Isi | Yang dibutuhkan untuk menguji |
+|------------|-----------|---------|-----|-------------------------------|
+| `after-verify` | `eval-gate` | wajib | AI app: jalankan `commands.evals`, skor tidak boleh turun, baca setiap kasus gagal | fitur AI tiruan + eval set di `examples/sample-app/` |
+| `after-verify` | `sonarqube` | konfigurabel | `sonar-scanner` + quality gate; aturan bila bertentangan dengan `security-audit` | server SonarQube atau token SonarCloud |
+| `after-ship` | `release-tag` | opsional | Tag semver + rilis GitHub/GitLab dari entry changelog | proyek dengan rilis berversi |
+| `after-ship` | `notify` | opsional | Ringkasan rilis ke Slack/Discord | tim dengan kanal rilis |
+| `after-ship` | `store-release` | opsional | Mobile: TestFlight / Play internal | proyek mobile |
+| `after-ship` | `post-deploy-watch` | opsional | Pantau error tracker atau log N menit setelah deploy, usulkan rollback | proyek dengan error tracker |
+
+Flow `refactor` (tes karakterisasi dulu; AC = perilaku tidak berubah) dan `upgrade` (baseline → upgrade bertahap → bandingkan) menunggu proyek yang membutuhkannya.
+
+### Aturan git dan MR (tunggu proyek yang butuh)
 
 - Nomor tiket di branch dan commit (`git.ticket: "PROJ-[0-9]+"`), dicek `commit-msg` dan `pre-push`: untuk tim dengan Jira/Linear.
 - Menghormati template MR repo (`.github/pull_request_template.md`): isi template digabung dengan Evidence/Risk/Deferred, bukan ditimpa.
 - Reviewer otomatis di ship (`ship.reviewers` atau CODEOWNERS).
 
-## Extension lain (belum dijadwalkan)
+### Extension lain (belum dijadwalkan)
 
 - Katalog / installer extension pihak ketiga (ala `extensions/catalog.json` spec-kit).
 
-## Inti dan workflow
+### Inti dan workflow
 
 - `throughline-write-architecture` untuk ukuran Large.
 - Spec yang tetap hidup (ala OpenSpec) dan integrasi issue tracker.
@@ -94,7 +105,7 @@ Catatan jujur: untuk satu situs Astro saja, `tokens.css` sudah cukup; `tokens.js
 - Dukungan monorepo (beberapa stack/service per repo): tunggu proyek monorepo nyata.
 - Feature flag untuk perubahan berisiko: bergantung tool tiap proyek.
 
-## Tooling
+### Tooling
 
 - Slash command pintasan (skill sudah bisa dipanggil `/throughline-*`).
 - Eval untuk skill itu sendiri.

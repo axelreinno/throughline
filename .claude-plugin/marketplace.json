@@ -11,7 +11,7 @@
       "name": "throughline",
       "source": "./",
       "description": "One disciplined thread from idea to production: brainstorm → spec → plan → implement → verify → review → ship, with ADR gates, guardrails and extensions, for web, backend, mobile and AI apps.",
-      "version": "0.1.0"
+      "version": "1.0.0-dev"
     }
   ]
 }
