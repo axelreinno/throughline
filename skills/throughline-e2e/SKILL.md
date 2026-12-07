@@ -17,7 +17,7 @@ description: Throughline extension (hook, after-verify, optional, web and mobile
 
 ## 1. Find the runner
 
-`commands.e2e` set → use it. Otherwise detect Playwright (`@playwright/test` in the manifest) or Maestro (`.maestro/` flows). No runner in the project: adding one is a new dependency, so it needs an ADR and tasks in a plan. Required hook → fail with that; optional → log one line and pass.
+`commands.e2e` set → use it. Otherwise detect Playwright (`@playwright/test` in the manifest) or Maestro (`.maestro/` flows). No runner in the project: adding one is a new dependency, so it needs an ADR and tasks in a plan. Never install a browser, driver, or other tool outside the project yourself (for example into the home folder); give the user the command and let them run it. Required hook → fail with that; optional → log one line and pass.
 
 ## 2. List the main flows
 

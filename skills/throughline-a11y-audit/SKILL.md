@@ -23,7 +23,7 @@ Start the built app. For each screen and state:
 npx --yes @axe-core/cli "<url><page>" --tags wcag2a,wcag2aa,wcag21aa,wcag22aa --exit
 ```
 
-Or the project's own axe integration (`@axe-core/playwright`, `vitest-axe`) when it has one. Mobile: the platform's accessibility scanner or the runner's checks. No browser or network → say so; optional hook → log and pass.
+Or the project's own axe integration (`@axe-core/playwright`, `vitest-axe`) when it has one. Mobile: the platform's accessibility scanner or the runner's checks. No browser or network → say so; optional hook → log and pass. Never install a browser, driver, or other tool outside the project yourself (for example into the home folder); give the user the command and let them run it.
 
 ## 2. Keyboard and focus walk
 

@@ -29,7 +29,7 @@ For each page, `runs` times:
 npx --yes lighthouse "<url><page>" --only-categories=performance --output=json --output-path=<tmp>/lh-<page>-<n>.json --chrome-flags="--headless=new" --quiet
 ```
 
-`npx --yes` runs the tool without adding it to the project. No Chrome or no network → say so; optional hook → log and pass.
+`npx --yes` runs the tool without adding it to the project. No Chrome or no network → say so; optional hook → log and pass. Never install a browser, driver, or other tool outside the project yourself (for example into the home folder); give the user the command and let them run it.
 
 Take the **median** of each metric. Bytes per page: from the Lighthouse `resource-summary` (transfer size) or the build output.
 

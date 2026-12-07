@@ -1,7 +1,7 @@
 # Design: <project>
 
 Status: draft            <!-- draft until the ui-design gate approves it; later changes are proposed and logged -->
-Tokens: docs/design/tokens.json → <css_out> (generated, do not edit)
+Values from docs/design/tokens.json; CSS generated into <css_out> (do not edit)
 
 ## Direction
 
