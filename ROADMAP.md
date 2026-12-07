@@ -57,6 +57,25 @@ Tidak semua aplikasi punya tampilan (API, CLI, worker, integrasi), jadi fase des
 
 Isi yang direncanakan: baca daftar layar dan state dari SPEC beserta design system atau komponen yang sudah ada di repo → prototipe yang bisa dilihat (mis. HTML statis per layar, semua state) → catat token desain (warna, tipografi, spacing) dan keputusan visual → **gate**: user menyetujui tampilan sebelum write-plan; prototipe menjadi acuan verify. `required: true` tersedia untuk tim yang mewajibkan persetujuan desain.
 
+Artefak yang dihasilkan:
+
+| Tingkat | File | Isi |
+|---------|------|-----|
+| Proyek (sekali) | `docs/design/DESIGN.md` | Arah visual dan referensi (sebagai data, tidak disalin), tipografi, peran warna beserta kontras, skala spacing dan radius, breakpoint, inventaris komponen, do/don't |
+| Proyek (sekali) | `docs/design/tokens.json` | Token dalam format W3C Design Tokens (DTCG: `$value`, `$type`), terbaca Style Dictionary dan Tokens Studio; `src/styles/tokens.css` (CSS variables) di-generate darinya, tidak diedit tangan |
+| Fitur | `docs/throughline/<slug>/design/<layar>.html` | Prototipe statis per layar dengan semua state, ditautkan dari SPEC; acuan verify dan `visual-check` |
+
+Alurnya:
+
+1. Fitur pertama yang punya layar membuat DESIGN.md, tokens.json, dan prototipenya; satu gate menyetujui keduanya.
+2. Fitur berikutnya hanya menambah prototipe, memakai token yang sudah ada.
+3. Mengubah token atau aturan DESIGN.md diperlakukan seperti ADR kecil: diusulkan, disetujui user, dicatat di `## Log`.
+4. Proyek yang sudah berjalan (brownfield): DESIGN.md dan tokens.json diturunkan dari kode yang ada (config Tailwind, CSS variables), bukan dirancang ulang.
+
+Cek otomatis nanti: review menandai warna hex atau ukuran px yang di-hardcode di luar token; `visual-check` membandingkan screenshot dengan prototipe.
+
+Catatan jujur: untuk satu situs Astro saja, `tokens.css` sudah cukup; `tokens.json` baru benar-benar berguna bila ada lebih dari satu konsumen (Figma, mobile, email). Tetap disarankan sebagai sumber karena formatnya standar dan biayanya kecil; e1 akan menunjukkan apakah layak.
+
 ## Aturan git dan MR (tunggu proyek yang butuh)
 
 - Nomor tiket di branch dan commit (`git.ticket: "PROJ-[0-9]+"`), dicek `commit-msg` dan `pre-push`: untuk tim dengan Jira/Linear.
