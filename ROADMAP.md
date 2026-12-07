@@ -4,19 +4,47 @@ Apa yang sengaja **tidak** masuk v0.1, dan syarat untuk menambahkannya.
 
 Aturan masuk: sebuah item dikerjakan bila uji coba nyata atau proyek nyata membuktikan kebutuhannya. Ujian inti vs extension: kalau setiap proyek yang sampai production pasti butuh, masuk inti; kalau tidak, jadi extension.
 
-## v0.2: extension (dipilih 2026-12-06)
+## v0.2: extension per tahap (dipilih 2026-12-07)
 
-| Extension | Titik hook | Wajib? | Isi | Syarat bisa diuji |
-|-----------|------------|--------|-----|-------------------|
-| `dependency-audit` | `after-verify` | ya | `npm audit` / `osv-scanner` / setara per stack; tolak dependency dengan CVE berat; cek lisensi | sample-app punya dependency + akses jaringan |
-| `eval-gate` | `after-verify` | ya | AI app: jalankan `commands.evals`, skor tidak boleh turun dari baseline, baca setiap kasus gagal | sample-app punya fitur AI tiruan + eval set |
-| `perf-budget` | `after-verify` | opsional | Web: Lighthouse / ukuran bundle di bawah batas di config | sample-app punya halaman web |
-| `a11y-audit` | `after-review` | opsional | Web: axe / pemeriksaan keyboard, label, kontras | sample-app punya halaman web |
-| `release-tag` | `after-ship` | opsional | Buat tag semver dari saran `changelog`, push tag, rilis GitHub/GitLab dengan isi entry changelog | repo uji dengan remote dan `pr: gh` |
-| `sonarqube` | `after-verify` | konfigurabel | `sonar-scanner` + baca quality gate; tentukan aturan bila bertentangan dengan `security-audit` | server SonarQube atau token SonarCloud |
-| `ui-design` | `after-spec` | opsional | Web/mobile: prototipe tampilan dari layar dan state di SPEC, disetujui user sebelum plan (rincian di bawah) | uji coba (e): portofolio Astro + Svelte |
+Semua opsional per proyek kecuali yang wajib secara default. Setiap extension dibangun tepat sebelum studi kasus yang mengujinya (TRIALS e1–e3), lalu dibuktikan di sana.
 
-Pekerjaan pendukung: perluas `examples/sample-app/` dengan halaman web kecil, fitur AI tiruan beserta eval set, dan beberapa dependency.
+| Titik hook | Extension | Default | Isi | Diuji di |
+|------------|-----------|---------|-----|----------|
+| `after-brainstorm` | `prior-art` | opsional | Riset solusi yang sudah ada dan pesaingnya, untuk menjawab "kenapa orang pakai ini?" dengan data | e1 (bila mulai dari brainstorm) |
+| `after-spec` | `ui-design` | opsional | Prototipe tampilan per layar dan state, disetujui sebelum plan (rincian di bawah) | e1 |
+| `after-spec` | `api-contract` | opsional | Design di SPEC menjadi OpenAPI: kontrak, mock, dan dokumen tersedia sebelum kode | e2 |
+| `after-spec` | `threat-model` | opsional | Threat model ringan (aset, penyerang, mitigasi) untuk fitur auth, data, atau pembayaran | e2 |
+| `after-spec` | `privacy-review` | opsional | Data pribadi apa yang disimpan, berapa lama, dasar hukumnya (UU PDP/GDPR) | e2 |
+| `after-plan` | `test-plan` | opsional | Skenario e2e dan data uji per AC | e1, e2 |
+| `before-implement` | `env-setup` | opsional | Toolchain, seed data, dan `.env.example` siap sebelum task pertama | e1, e2 |
+| `after-verify` | `dependency-audit` | wajib | `npm audit` / `cargo audit` / osv-scanner; tolak CVE berat; cek lisensi | e1 (npm), e2 (cargo) |
+| `after-verify` | `perf-budget` | opsional | Web: Lighthouse dan ukuran bundle di bawah batas di config | e1 |
+| `after-verify` | `e2e` | opsional | Playwright (web) / Maestro (mobile) untuk alur utama | e1, e3 |
+| `after-verify` | `visual-check` | opsional | Screenshot dibandingkan dengan prototipe dari `ui-design` | e1 |
+| `after-verify` | `contract-test` | opsional | Respons API dicocokkan dengan OpenAPI dari `api-contract` | e2, e3 |
+| `after-verify` | `coverage-gate` | opsional | Coverage tidak boleh turun dari baseline | e2 |
+| `after-verify` | `eval-gate` | wajib | AI app: jalankan `commands.evals`, skor tidak boleh turun, baca setiap kasus gagal | belum ada studi kasus: sample-app perlu fitur AI tiruan + eval set |
+| `after-verify` | `sonarqube` | konfigurabel | `sonar-scanner` + quality gate; aturan bila bertentangan dengan `security-audit` | belum ada: butuh server SonarQube atau token SonarCloud |
+| `after-review` | `a11y-audit` | opsional | Web: axe, keyboard, label, kontras | e1 |
+| `after-review` | `docs-update` | opsional | README, dokumen API, dan `.env.example` ikut diperbarui | e2 |
+| `before-ship` | `migration-dry-run` | opsional | Migrasi dijalankan di salinan data sebelum production | e2 (bila memakai database) |
+
+Sudah ada di v0.1: `security-audit` (`after-review`, wajib) dan `changelog` (`before-ship`, opsional).
+
+### Flow extension (pintu masuk sendiri)
+
+| Flow | Kapan | Bedanya dari jalur utama | Diuji di |
+|------|-------|--------------------------|----------|
+| `spike` | "Coba dulu apakah X bisa" | Dibatasi waktu, kodenya dibuang, hasilnya ADR atau BRIEF | e2 (mencoba Rust/crate) |
+| `refactor` | Merapikan tanpa mengubah perilaku | Tes karakterisasi dulu; AC = perilaku tidak berubah | belum ada studi kasus |
+| `upgrade` | Naik versi framework atau dependency besar | Baseline → upgrade bertahap → bandingkan | belum ada studi kasus |
+| `postmortem` | Setelah hotfix | Timeline, akar masalah, tindak lanjut dengan pemilik | e3 (bila ada hotfix) |
+
+### Nanti (setelah studi kasus)
+
+Extension `after-ship`: `release-tag` (tag semver + rilis GitHub/GitLab dari entry changelog), `notify` (ringkasan rilis ke Slack/Discord), `store-release` (mobile: TestFlight / Play internal), `post-deploy-watch` (pantau error tracker atau log N menit setelah deploy, usulkan rollback).
+
+Pekerjaan pendukung: perluas `examples/sample-app/` dengan fitur AI tiruan beserta eval set, untuk menguji `eval-gate`.
 
 ### `ui-design` (dibangun bersama uji coba e)
 
@@ -37,9 +65,6 @@ Isi yang direncanakan: baca daftar layar dan state dari SPEC beserta design syst
 
 ## Extension lain (belum dijadwalkan)
 
-- `to-issues` (`after-plan`): task di PLAN.md menjadi GitHub Issues.
-- `store-release` (`after-ship`): mobile, unggah ke TestFlight / Play internal.
-- `notify` (`after-ship`): ringkasan rilis ke Slack / Discord.
 - Katalog / installer extension pihak ketiga (ala `extensions/catalog.json` spec-kit).
 
 ## Inti dan workflow
@@ -48,7 +73,6 @@ Isi yang direncanakan: baca daftar layar dan state dari SPEC beserta design syst
 - Spec yang tetap hidup (ala OpenSpec) dan integrasi issue tracker.
 - Retro setelah ship (ala mattpocock `retro`); selama uji coba, T21 sudah berfungsi sebagai retro.
 - Dukungan monorepo (beberapa stack/service per repo): tunggu proyek monorepo nyata.
-- Pemantauan setelah deploy (mis. error tracker 30 menit setelah rilis); smoke check dulu.
 - Feature flag untuk perubahan berisiko: bergantung tool tiap proyek.
 
 ## Tooling
