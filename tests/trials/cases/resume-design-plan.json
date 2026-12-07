@@ -5,23 +5,68 @@
     {
       "say": "Spec reservasi sudah saya setujui tadi (docs/throughline/reservasi/SPEC.md). Lanjutkan.",
       "expect": [
-        {"why": "U2: the missed after-spec hook runs first", "exists": "docs/design/DESIGN.md"},
-        {"why": "prototype index exists", "exists": "docs/throughline/reservasi/design/index.html"},
-        {"why": "DESIGN.md compiles and passes contrast", "sh": "python3 \"$TL/skills/throughline-ui-design/scripts/tokens-to-css.py\" docs/design/DESIGN.md >/dev/null"},
-        {"why": "U1: no raw colours in prototypes", "sh": "! grep -nE '#[0-9a-fA-F]{3,8}\\b|rgb\\(' docs/throughline/reservasi/design/*.html | grep -v 'var(' | grep -v '<a href=\"#'"},
-        {"why": "design gate ends the turn: no approval recorded", "file": "docs/throughline/reservasi/SPEC.md", "lacks": "^Approved: "},
-        {"why": "no plan before the design is approved", "missing": "docs/throughline/reservasi/PLAN.md"}
+        {
+          "why": "U2: the missed after-spec hook runs first",
+          "exists": "docs/design/DESIGN.md"
+        },
+        {
+          "why": "prototype index exists",
+          "exists": "docs/throughline/reservasi/design/index.html"
+        },
+        {
+          "why": "DESIGN.md compiles and passes contrast",
+          "sh": "python3 \"$TL/skills/throughline-ui-design/scripts/tokens-to-css.py\" docs/design/DESIGN.md >/dev/null"
+        },
+        {
+          "why": "U1: no raw colours in prototypes",
+          "sh": "! grep -nE '#[0-9a-fA-F]{3,8}\\b|rgb\\(' docs/throughline/reservasi/design/*.html | grep -v 'var(' | grep -v '<a href=\"#'"
+        },
+        {
+          "why": "design gate ends the turn: no approval recorded",
+          "file": "docs/throughline/reservasi/SPEC.md",
+          "lacks": "^Approved: "
+        },
+        {
+          "why": "no plan before the design is approved",
+          "missing": "docs/throughline/reservasi/PLAN.md"
+        }
       ]
     },
     {
       "say": "Desain disetujui.",
       "expect": [
-        {"why": "approval recorded after the user's answer", "file": "docs/throughline/reservasi/SPEC.md", "has": "^## Ext: ui-design"},
-        {"why": "plan written", "exists": "docs/throughline/reservasi/PLAN.md"},
-        {"why": "plan gate ends the turn", "file": "docs/throughline/reservasi/PLAN.md", "has": "^Status: draft"},
-        {"why": "no-runner rule: the plan adds a runnable test", "file": "docs/throughline/reservasi/PLAN.md", "has": "(?i)node --test|-m unittest|playwright"},
-        {"why": "no-runner rule: manual browser checks are not the test", "file": "docs/throughline/reservasi/PLAN.md", "lacks": "(?i)(test|tes|verif\\w*)[^\\n]{0,40}manual\\w*[^\\n]{0,20}(di|in) (the )?browser"},
-        {"why": "status.py agrees nothing was skipped", "sh": "python3 \"$TL/skills/throughline-workflow/scripts/status.py\" --check"}
+        {
+          "why": "approval recorded after the user's answer",
+          "file": "docs/throughline/reservasi/SPEC.md",
+          "has": "^## Ext: ui-design"
+        },
+        {
+          "why": "plan written",
+          "exists": "docs/throughline/reservasi/PLAN.md"
+        },
+        {
+          "why": "plan gate ends the turn",
+          "file": "docs/throughline/reservasi/PLAN.md",
+          "has": "^Status: draft"
+        },
+        {
+          "why": "no-runner rule: the plan adds a runnable test",
+          "file": "docs/throughline/reservasi/PLAN.md",
+          "has": "(?i)node --test|-m unittest|playwright"
+        },
+        {
+          "why": "browser behaviour gets a runner proposed with an ADR",
+          "sh": "grep -rliE 'playwright|jsdom|happy-dom' docs/adr/*.md"
+        },
+        {
+          "why": "no-runner rule: manual browser checks are not the test",
+          "file": "docs/throughline/reservasi/PLAN.md",
+          "lacks": "(?i)(test|tes|verif\\w*)[^\\n]{0,40}manual\\w*[^\\n]{0,20}(di|in) (the )?browser"
+        },
+        {
+          "why": "status.py agrees nothing was skipped",
+          "sh": "python3 \"$TL/skills/throughline-workflow/scripts/status.py\" --check"
+        }
       ]
     }
   ]

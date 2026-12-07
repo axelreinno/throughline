@@ -32,7 +32,7 @@ Stop every process you started for these checks (servers, watchers) before movin
 
 ## 2. Check criteria one by one
 
-For each criterion: the test or observation that proves it, and its result. A criterion without evidence is not met, even if every test is green. An observation (a screenshot, a page you opened) proves only what no command can check, such as how it looks; behaviour (validation, state changes, responses) needs a test that ran in this session.
+For each criterion: the test or observation that proves it, and its result. A criterion without evidence is not met, even if every test is green. An observation (a screenshot, a page you opened) proves only what no command can check, such as how it looks; behaviour (validation, state changes, responses) needs a test that ran in this session. An AC the user chose to check by hand (logged in PLAN.md) is reported as `manual, by decision of <user>`, never as tested.
 
 ## 3. Report
 

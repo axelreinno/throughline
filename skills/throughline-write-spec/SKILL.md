@@ -39,7 +39,7 @@ Fill [`references/SPEC-TEMPLATE.md`](references/SPEC-TEMPLATE.md), prose in the 
 - Every user-visible behaviour becomes `AC-n` in Given / When / Then, checkable by a command or scripted check: one observable result and at most one persisted effect per AC.
 - Include failure paths: invalid input, provider/network/LLM failure, empty state, and for every new access path both 401 (no session) and 404 (caller outside the resource).
 - Fill `## States` for every screen or endpoint; every assumption says what breaks if it is wrong.
-- Name the test seam per AC: the highest level that can observe it.
+- Name the test seam per AC: the highest level that can observe it, as a command or scripted check, never `manual`.
 - Check the design against `rules:` in the config and against `Accepted` ADRs. A conflict is resolved now: change the design, or propose an ADR that supersedes the old one.
 - Delete sections that carry nothing. `Status: draft`.
 

@@ -33,7 +33,7 @@ Done when every AC has its files, a pattern to follow, and a test to imitate.
 - **Small**: one task = one commit, roughly < 200 changed lines.
 - **Risk first**: new dependency, migration, model behaviour come early.
 - **Traceable**: each task lists its AC-n; each AC-n has a task. A `## Success` metric whose measurement is built in this feature (an event, a query, a dashboard) also gets a task.
-- **Verifiable**: each task names its test file and the command that runs only that test. No test runner in the project (`commands.test: none`) → the first task adds one: a runner the stack ships (`node --test`, `python3 -m unittest`, `go test`, `cargo test`), or a library added with an ADR (e.g. Playwright for behaviour that needs a browser). "Check manually in the browser" is not a test.
+- **Verifiable**: each task names its test file and the command that runs only that test. No test runner in the project (`commands.test: none`) → the first task adds one: a runner the stack ships (`node --test`, `python3 -m unittest`, `go test`, `cargo test`), or a library added with an ADR (e.g. Playwright for behaviour that needs a browser). "Check manually in the browser" is not a test, even where an older SPEC names it as the seam: behaviour that needs a browser gets a browser runner with an ADR, offered as the Recommended option. Only if the user declines is it checked by hand: log their decision with their name.
 - Migrations, flags, and config come before the code that needs them.
 
 ## 3. Check rules and ADRs
