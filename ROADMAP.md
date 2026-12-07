@@ -66,6 +66,8 @@ Alurnya:
 3. Mengubah token atau aturan DESIGN.md diperlakukan seperti ADR kecil: diusulkan, disetujui user, dicatat di `## Log`.
 4. Proyek yang sudah berjalan (brownfield): DESIGN.md dan tokens.json diturunkan dari kode yang ada (config Tailwind, CSS variables), bukan dirancang ulang.
 
+**Disetujui 2026-12-07, dikerjakan setelah uji perilaku extension:** DESIGN.md mengikuti format Google [`design.md`](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (Apache-2.0, status `alpha`). Token ditulis dalam YAML di frontmatter DESIGN.md sebagai satu-satunya sumber, prosa per section dengan urutan resmi, `tokens.json` (DTCG) dihasilkan oleh `npx @google/design.md export --format dtcg`, `tokens.css` dari `tokens-to-css.py`, dan `lint` menjadi bukti di gate. `designtoken.md` tidak dipakai (lisensi tertutup, tanpa tooling dan validasi).
+
 Cek otomatis nanti: review menandai warna hex atau ukuran px yang di-hardcode di luar token; `visual-check` membandingkan screenshot dengan prototipe.
 
 Catatan jujur: untuk satu situs Astro saja, `tokens.css` sudah cukup; `tokens.json` baru benar-benar berguna bila ada lebih dari satu konsumen (Figma, mobile, email). Tetap disarankan sebagai sumber karena formatnya standar dan biayanya kecil; e1 akan menunjukkan apakah layak.

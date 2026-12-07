@@ -25,7 +25,7 @@ Done when you can name every screen in the feature and every state each one has 
 
 - **`docs/design/` exists**: read it; use its tokens. A change to tokens or DESIGN.md rules is proposed like a small ADR (what, why, what it affects) and waits for the gate in step 5.
 - **Brownfield** (styles exist, no `docs/design/`): derive DESIGN.md and tokens.json from what the code already uses. Do not redesign.
-- **Greenfield**: ask the user, in one message, for direction (mood in three words, one to three references, brand colours or fonts if any). Then write DESIGN.md from [`references/DESIGN-TEMPLATE.md`](references/DESIGN-TEMPLATE.md) and tokens.json in DTCG format like [`references/tokens.example.json`](references/tokens.example.json).
+- **Greenfield**: ask the user, in one message, for direction (mood in three words, one to three references, brand colours or fonts if any). Then write DESIGN.md from [`references/DESIGN-TEMPLATE.md`](references/DESIGN-TEMPLATE.md) and tokens.json in DTCG format like [`references/tokens.example.json`](references/tokens.example.json). The example shows the shape only: every value comes from the user's answers or is derived from them, never copied from the example. A value the user chose that fails contrast is reported with the nearest passing value; the user picks.
 
 Never copy text, images, logos, or code from a reference; take layout ideas and proportions only. Fonts must be licensed for the use (system or open-licensed by default).
 
@@ -41,7 +41,7 @@ Colour pairs used for text must reach WCAG AA contrast (4.5:1 body, 3:1 large te
 
 One static HTML file per screen in `docs/throughline/<slug>/design/`, plus `index.html` linking them all.
 
-- Link the generated CSS with a relative path; no other stylesheet values except layout. No hex, px font sizes, or spacing outside the tokens.
+- Every file, `index.html` included, links the generated CSS with a relative path. Colours, font families and sizes, spacing, and radii come only from `var(--…)`. Literal values are allowed only for layout that CSS variables cannot express or the tokens do not cover: breakpoints in `@media` (as listed in DESIGN.md), max content width, 1px borders, and image dimensions.
 - Show every state from step 1 side by side or as sections with headings, with realistic content in the document language (never lorem ipsum, never the reference's text).
 - Real semantics: headings in order, labels on inputs, buttons that are buttons, alt text. These carry into the code.
 - No JavaScript frameworks or external requests; a few lines of inline JS only to toggle states.
