@@ -30,4 +30,9 @@ git:
   commits: conventional
 
 extensions:
-  ui-design: { type: hook, skill: throughline-ui-design, at: [after-spec], options: { css_out: tokens.css } }
+  ui-design:
+    type: hook
+    skill: throughline-ui-design
+    at: [after-spec]
+    options:
+      css_out: tokens.css
