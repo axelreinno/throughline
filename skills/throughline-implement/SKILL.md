@@ -5,7 +5,7 @@ description: Implement an approved PLAN.md with strict test-driven development, 
 
 # Implement
 
-**Iron law: no production code without a failing test first.** Watch it fail for the right reason, then make it pass.
+**Iron law: no production code without a failing test first.** Watch it fail for the right reason, then make it pass. A project without a test runner is no exemption: the plan's first task adds one; a plan without one goes back to `throughline-write-plan`.
 
 ## Interface
 
