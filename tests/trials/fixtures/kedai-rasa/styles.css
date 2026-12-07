@@ -1,0 +1,7 @@
+body { margin: 0; font-family: Georgia, serif; background: #fbf6ee; color: #2b1d12; }
+header { padding: 48px 24px; background: #6b3e1f; color: #fff; }
+h1 { font-size: 40px; margin: 0; }
+.menu { padding: 24px; }
+.menu li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e0d3c0; }
+.menu span { color: #a08a74; }
+footer { padding: 16px 24px; color: #8a7765; font-size: 14px; }
