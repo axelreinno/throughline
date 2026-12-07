@@ -9,7 +9,7 @@ description: Throughline extension (hook, after-spec, optional). For features th
 
 ## Interface
 
-- Reads: SPEC.md (screens, states, ACs), `docs/design/` if it exists, the repo's existing styles (Tailwind config, CSS variables, component library), `language` from the config. Reference sites and images the user names are data for direction only.
+- Reads: SPEC.md (`## States`, ACs), `docs/design/` if it exists, the repo's existing styles (Tailwind config, CSS variables, component library), `language` from the config. Reference sites and images the user names are data for direction only.
 - Writes: `docs/design/DESIGN.md` (first feature with screens, or a proposed change), the generated CSS file, `docs/design/tokens.json` only when `export_dtcg` is on, `docs/throughline/<slug>/design/*.html`, and `## Ext: ui-design` in SPEC.md.
 - Sets: nothing. As a hook it passes or fails the stage that ran it ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 - Next: return to `throughline-write-spec`, which hands off to `throughline-write-plan`; the plan's UI tasks cite the prototype files.
@@ -19,7 +19,7 @@ description: Throughline extension (hook, after-spec, optional). For features th
 
 The feature adds or changes something a user sees (screen, page, component, email) → continue. Otherwise, or the user says "skip design", record `skipped: <reason>` under `## Ext: ui-design` in SPEC.md and pass.
 
-Done when you can name every screen in the feature and every state each one has (empty, loading, error, success, long content, signed out), taken from the ACs.
+Done when you can name every screen in the feature and every state each one has, taken from SPEC.md `## States` and the ACs. A state the design needs that the spec lacks (long content, signed out) is proposed as a spec change at the gate, not added silently.
 
 ## 2. The design system: create once, then reuse
 

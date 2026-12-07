@@ -32,7 +32,7 @@ Done when every AC has its files, a pattern to follow, and a test to imitate.
 - **Vertical**: one task = one observable behaviour end to end, not one layer.
 - **Small**: one task = one commit, roughly < 200 changed lines.
 - **Risk first**: new dependency, migration, model behaviour come early.
-- **Traceable**: each task lists its AC-n; each AC-n has a task.
+- **Traceable**: each task lists its AC-n; each AC-n has a task. A `## Success` metric whose measurement is built in this feature (an event, a query, a dashboard) also gets a task.
 - **Verifiable**: each task names its test file and the command that runs only that test.
 - Migrations, flags, and config come before the code that needs them.
 

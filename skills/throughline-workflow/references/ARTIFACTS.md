@@ -27,6 +27,8 @@ Owner: <name>
 Size: Micro | Standard | Large
 Stack: <type>, <framework>
 ADR: <ADR-NNNN (status), or —>
+Brief: <./BRIEF.md, or —>
+Date: <YYYY-MM-DD>
 ```
 
 PLAN.md:
