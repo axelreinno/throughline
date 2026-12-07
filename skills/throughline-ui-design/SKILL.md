@@ -60,6 +60,8 @@ Done when each screen opens from `index.html` and every state in step 1 is visib
 
 Open the prototypes in a browser when the harness can (screenshots at each width in `widths`); otherwise say you could not and why. Check: nothing overflows at the narrowest width, the focus order follows reading order, text contrast passes (step 2 output).
 
+Then search the prototypes for raw values (`#[0-9a-fA-F]{3,8}`, `rgb(`, `\d+(px|rem)` outside the allowed literals) and fix each hit: use a token, or propose a new one in DESIGN.md and regenerate. Every text-on-background combination the prototypes use (inputs, alerts, buttons) is a component pair in DESIGN.md, so its contrast was checked.
+
 ## 5. Gate
 
 Show the user: the files (with the command to open `index.html`), the screens and states covered, the design decisions in three to six bullets, and any token or DESIGN.md change proposed. Ask for approval or changes, then end your turn.

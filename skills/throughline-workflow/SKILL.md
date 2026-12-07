@@ -49,7 +49,7 @@ Unsure between two rows (a "bug" that is really a new feature, or the reverse)? 
 
 A stage whose input is missing or not approved stops and routes back to the stage that produces it. Skip a stage only when the user says so, and log the skip with the reason.
 
-Hook extensions run at stage boundaries; each stage skill runs its own hook points ([`references/EXTENSIONS.md`](references/EXTENSIONS.md)).
+Hook extensions run at stage boundaries; each stage skill runs its own hook points ([`references/EXTENSIONS.md`](references/EXTENSIONS.md)). Work in progress may have passed a boundary in another session: before loading the next stage, every hook registered at a point the work has already passed (for example `after-spec` once SPEC.md is `spec-approved`) must have its `## Ext: <name>` section; run each missing one first.
 
 Say the stage in one line ("Stage 3/6: implement, task 4 of 7") and load the skill. `throughline-debug` can be loaded from any stage when something fails.
 
