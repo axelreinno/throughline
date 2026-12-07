@@ -231,22 +231,62 @@ Turn a rule off per project by removing it from `guardrails.forbidden`.
 
 ```yaml
 version: 1
-language: en                     # language of the documents; the agent talks to you in yours
-stack: { type: web, framework: nextjs }       # web | backend | mobile | ai-app
-commands: { test: pnpm test, lint: pnpm lint, typecheck: pnpm typecheck, build: pnpm build, evals: none }
-ship: { default_branch: main, pr: gh, deploy: "auto on merge via Vercel",
-        smoke: "curl -fsS https://example.com/health", rollback: "vercel rollback", merge: squash, auto_merge: false }
-git: { branch: "^(feat|fix|hotfix|chore|refactor|docs)/[a-z0-9._-]+$", commits: conventional, update: merge }
-review: { nits: report, max_diff_lines: 400 }   # nits: report | fix | ignore
-approval: chat                   # chat | pr  (pr: spec, plan and ADRs approved in a PR)
-adr: { dir: docs/adr, triggers: [dependency, datastore, breaking-migration, public-api, auth, infra, llm-provider] }
-rules:                           # guardrail layer A, checked in spec, plan and review
+language: en                   # language of the documents; the agent talks to you in yours
+
+stack:
+  type: web                    # web | backend | mobile | ai-app
+  framework: nextjs
+
+commands:                      # "none" when a command does not exist
+  test: pnpm test
+  lint: pnpm lint
+  typecheck: pnpm typecheck
+  build: pnpm build
+  evals: none
+
+ship:
+  default_branch: main
+  pr: gh                       # gh | glab | none
+  deploy: "auto on merge via Vercel"
+  smoke: "curl -fsS https://example.com/health"
+  rollback: "vercel rollback"
+  merge: squash                # squash | merge | rebase
+  auto_merge: false
+
+git:
+  branch: "^(feat|fix|hotfix|chore|refactor|docs)/[a-z0-9._-]+$"
+  commits: conventional        # conventional | none
+  update: merge                # merge | rebase
+
+review:
+  nits: report                 # report | fix | ignore
+  max_diff_lines: 400
+
+approval: chat                 # chat | pr  (pr: spec, plan and ADRs approved in a PR)
+
+adr:
+  dir: docs/adr
+  triggers: [dependency, datastore, breaking-migration, public-api, auth, infra, llm-provider]
+
+rules:                         # guardrail layer A, checked in spec, plan and review
   - "Every new endpoint has a resource-level authz check"
-guardrails: { protected_branches: [main], forbidden: [force-push, push-protected, edit-env, skip-hooks],
-              pre_push: [test, lint, typecheck] }
+
+guardrails:
+  protected_branches: [main]
+  forbidden: [force-push, push-protected, edit-env, skip-hooks]
+  pre_push: [test, lint, typecheck]
+
 extensions:
-  security-audit:   { type: hook, skill: throughline-security-audit, at: [after-review], required: true }
-  dependency-audit: { type: hook, skill: throughline-dependency-audit, at: [after-verify], required: true }
+  security-audit:
+    type: hook
+    skill: throughline-security-audit
+    at: [after-review]
+    required: true
+  dependency-audit:
+    type: hook
+    skill: throughline-dependency-audit
+    at: [after-verify]
+    required: true
 ```
 
 ## 🧪 Try it
