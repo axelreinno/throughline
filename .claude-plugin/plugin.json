@@ -1,10 +1,21 @@
 {
-  "name": "spec2ship",
+  "name": "throughline",
   "version": "0.1.0",
-  "description": "Strict spec → plan → implement → verify → review → ship pipeline for web, backend, mobile and AI apps.",
+  "description": "One disciplined thread from idea to production: brainstorm → spec → plan → implement → verify → review → ship, with ADR gates, guardrails and extensions, for web, backend, mobile and AI apps.",
   "license": "MIT",
   "skills": "./skills",
   "author": {
-    "name": "spec2ship"
-  }
+    "name": "axelreinno",
+    "url": "https://github.com/axelreinno"
+  },
+  "homepage": "https://github.com/axelreinno/throughline",
+  "repository": "https://github.com/axelreinno/throughline",
+  "keywords": [
+    "workflow",
+    "spec-driven",
+    "tdd",
+    "adr",
+    "guardrails",
+    "skills"
+  ]
 }

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# throughline guardrail, layer B: commit messages follow git.commits from .throughline/config.yml.
+set -uo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+style=$(python3 "$here/tl_config.py" get git.commits none 2>/dev/null || echo none)
+[[ "$style" == conventional ]] || exit 0
+
+subject=$(grep -v '^#' "$1" | grep -m1 -v '^[[:space:]]*$')
+# Messages git writes itself (merge, revert, fixup/squash for autosquash) pass.
+[[ "$subject" =~ ^(Merge\ |Revert\ \"|fixup!\ |squash!\ |amend!\ ) ]] && exit 0
+re='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'
+[[ "$subject" =~ $re ]] && exit 0
+
+echo "throughline: commit message is not a Conventional Commit: '$subject'"
+echo "  use <type>(<scope>)?: <summary>, type one of feat fix docs style refactor perf test build ci chore revert"
+echo "  e.g. 'feat(invoices): add discount field (T3)' or 'fix: multiply unit price by quantity (T1)'"
+exit 1

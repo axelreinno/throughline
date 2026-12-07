@@ -1,0 +1,16 @@
+version: 1
+language: id
+stack: { type: backend, framework: node-http }
+commands: { test: npm test, lint: none, typecheck: none, build: none, evals: none }
+ship: { default_branch: main, pr: none, deploy: none, smoke: "curl -fsS http://localhost:3000/health", rollback: none, auto_merge: false }
+extensions:
+  security-audit:
+    type: hook
+    skill: throughline-security-audit
+    at: [after-review]
+    required: true
+  changelog:
+    type: hook
+    skill: throughline-changelog
+    at: [before-ship]
+    required: false

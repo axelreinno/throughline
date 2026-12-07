@@ -1,0 +1,83 @@
+---
+name: throughline-ship
+description: Take a finished branch to production - PR with evidence and risk, CI green, merge, deploy, smoke check, rollback ready. Use when PLAN.md has Status reviewed, or the user says "ship it", "open a PR", "merge", "deploy", "rilis", "naikkan ke production". Last stage of throughline.
+---
+
+# Ship
+
+**Iron law: ask the user before merge and before production deploy, every time** (unless project config says `Auto-merge allowed: yes`).
+
+## Interface
+
+- Reads: the branch; `PLAN.md` Verify and Review sections; `.throughline/config.yml` for PR tool, deploy, smoke check, rollback. Missing config → ask once, offer to save it.
+- Writes: PR, `## Ship` in PLAN.md.
+- Hooks: `before-ship` extensions run before pre-flight; `after-ship` extensions run after the smoke check passes. Optional hooks run too; one that is skipped or fails gets a line in `## Log` ([contract](../throughline-workflow/references/EXTENSIONS.md)).
+- Sets: `Status: shipped` in PLAN.md and SPEC.md.
+- Requires `## Verify`, `## Review` (Micro: the self-check), and a `## Ext: <name>` result for every required `after-review` hook in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
+
+## 1. Pre-flight
+
+- Each `before-ship` extension in `extensions:` has run (optional ones too) and left its result or a `## Log` line.
+- The work is on its own branch, not the default branch (work committed straight on it: stop and tell the user). Up to date with the default branch, by `git.update` (default `merge`; `rebase` on a pushed branch needs `--force-with-lease`, which asks the user); tests green after the update.
+- Branch name and every commit message (and the squash title) follow `git:` in the config.
+- Diff free of secrets, debug code, stray files (`git diff --stat <default>...HEAD`).
+- Migrations backward compatible with production.
+- `python3 <scripts>/adr-check.py` (located as in `throughline-review`) lists no trigger without an `Accepted` ADR.
+- Rollback known and written down.
+
+## 2. PR
+
+Push the branch (the pre-push hook checks its name and runs `guardrails.pre_push`) and open the PR (`gh pr create` / `glab mr create`). With `pr: none` there is no PR: push the branch if a remote exists and merge locally in step 4. PR body:
+
+```markdown
+## What
+<1–3 lines; link to docs/throughline/<slug>/SPEC.md if any>
+
+## Evidence
+<test counts, eval score, screenshots for UI>
+
+## Risk
+- Door: one-way | two-way
+- Blast radius: <who is affected if it breaks>
+- Rollback: <command/procedure>
+
+## Deferred
+<Should findings deferred and open Nits from ## Review; omit when empty>
+```
+
+With `ship.merge: squash` the PR title becomes the commit message, so it follows `git.commits`.
+
+## 3. CI
+
+Watch until done. Failure → read the log, reproduce locally, fix, push (load `throughline-debug` when the cause is not obvious). Re-run only for a proven infrastructure flake, and say so.
+
+## 4. Record, then merge
+
+Documents merge with the code, and a protected default branch takes no follow-up commit, so the record is the branch's last commit before the merge:
+
+```markdown
+## Ship (<date>)
+- PR: <url or "none (pr: none)">, merge: <ship.merge>
+- Deploy: <how, or none> · Smoke: <check> · Rollback: <command>
+```
+
+Set `Status: shipped` in PLAN.md and SPEC.md in that commit. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
+
+## 5. Deploy
+
+- Auto-deploy on merge → watch that run to completion.
+- Manual command → ask, then run.
+- Mobile → build and submit to the configured beta track; the store release is the user's call.
+- AI app → if prompts/models changed, confirm evals on the deployed config.
+
+## 6. Smoke check
+
+Run it against production; scan logs/error tracker for new errors. Failure → tell the user now, propose rollback, run it on their go.
+
+## 7. Close
+
+Report the merge sha, the deploy run, and the smoke result to the user (and on the PR). A failed smoke check after merge is a rollback plus a new bugfix, not an edit of the merged record; on an unprotected default branch the results may go into `## Ship` in a follow-up commit. Remove the local branch/worktree.
+
+## Red flags
+
+Merging on yellow CI · `Status: shipped` with an empty `## Ship` · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.

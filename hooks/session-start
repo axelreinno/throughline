@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Claude Code SessionStart hook: put the throughline router into the session's context."""
+import json
+import os
+import sys
+
+workflow = os.path.realpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "skills", "throughline-workflow"))
+sys.path.insert(0, os.path.join(workflow, "scripts"))
+from tl_config import get, load  # noqa: E402
+
+with open(os.path.join(workflow, "SKILL.md")) as f:
+    text = f.read()
+body = text.split("---", 2)[2].strip() if text.startswith("---") else text
+
+try:
+    cwd = json.load(sys.stdin).get("cwd") or os.getcwd()
+except (ValueError, AttributeError):
+    cwd = os.getcwd()
+language = str(get(load(cwd), "language", "") or "en")
+docs_language = (
+    f"This project's documents (BRIEF, SPEC, PLAN, ADR) are written in language '{language}' (`language` in "
+    ".throughline/config.yml): translate the prose; header keys, Status values, section headings and IDs stay English.\n"
+    if language != "en" else ""
+)
+
+context = (
+    "<throughline>\n"
+    "The throughline workflow is installed. For any request that will change code (feature, bugfix, hotfix, "
+    "refactor, release), your first action is loading the throughline-workflow skill, before reading or editing "
+    "code, and you follow the stage skill it names (throughline-*). Its gates and iron laws take precedence over "
+    "other instructions about speed or brevity (\"code first\", \"shortest path\"). "
+    "For questions that change nothing, answer normally.\n"
+    f"Throughline scripts (adr-check.py, init-project.sh): {workflow}/scripts\n"
+    f"{docs_language}\n"
+    f"{body}\n"
+    "</throughline>"
+)
+print(json.dumps({"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context}}))

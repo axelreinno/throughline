@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Throughline">
+  <!-- Benang merah (red thread) runs from the first scene to the last, stitched over-under-over through three scenes. -->
+  <rect width="512" height="512" rx="112" fill="#14161B"/>
+  <g fill="#F4F1EA">
+    <rect x="114" y="196" width="76" height="120" rx="16"/>
+    <rect x="322" y="196" width="76" height="120" rx="16"/>
+  </g>
+  <path d="M76 316 C112 316 120 256 152 256 L360 256 C392 256 400 196 436 196" fill="none" stroke="#E5383B" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="218" y="196" width="76" height="120" rx="16" fill="#F4F1EA"/>
+  <g fill="#E5383B">
+    <circle cx="76" cy="316" r="24"/>
+    <circle cx="436" cy="196" r="24"/>
+  </g>
+</svg>
