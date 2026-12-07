@@ -209,8 +209,16 @@ All are opt-in except the two required by default (🔐 `security-audit`, 📦 `
 
 ```yaml
 extensions:
-  security-audit: { type: hook, skill: throughline-security-audit, at: [after-review], required: true }
-  changelog:      { type: hook, skill: throughline-changelog, at: [before-ship], required: false }
+  security-audit:
+    type: hook
+    skill: throughline-security-audit
+    at: [after-review]
+    required: true
+  changelog:
+    type: hook
+    skill: throughline-changelog
+    at: [before-ship]
+    required: false
 ```
 
 What each one needs, when to offer it, and how to write your own: [`EXTENSIONS.md`](skills/throughline-workflow/references/EXTENSIONS.md#extensions-that-ship-with-throughline). The test for core vs extension: does every project that reaches production need it? Planned extensions are in [ROADMAP.md](ROADMAP.md).
