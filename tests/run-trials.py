@@ -100,7 +100,10 @@ def turn(repo, work, n, say, session, model):
             continue
         if event.get("type") == "result":
             result = event
-    return result.get("session_id", session), float(result.get("total_cost_usd") or 0), result.get("result", ""), log
+    reply = result.get("result") or ""
+    # A turn cut off by an error or a usage limit proves nothing, even if the files happen to match.
+    finished = bool(result) and not result.get("is_error") and not re.search(r"hit your \w+ limit|usage limit", reply, re.I)
+    return result.get("session_id", session), float(result.get("total_cost_usd") or 0), reply, log, finished
 
 
 def check(a, repo):
@@ -123,9 +126,12 @@ def run(name, case, keep, model):
     repo, session, cost, ok = setup(case, work), None, 0.0, True
     print(f"\n== {name}: {case.get('description', '')}\n   folder: {work}")
     for n, t in enumerate(case["turns"], 1):
-        session, c, reply, log = turn(repo, work, n, t["say"], session, model)
+        session, c, reply, log, finished = turn(repo, work, n, t["say"], session, model)
         cost += c
         print(f"-- turn {n} (${c:.2f}): {t['say'][:70]}")
+        if not finished:
+            ok = False
+            print(f"   FAIL the turn did not finish (error or usage limit): {reply[-200:]!r}")
         for a in t.get("expect", []):
             passed = check(a, repo)
             ok &= passed

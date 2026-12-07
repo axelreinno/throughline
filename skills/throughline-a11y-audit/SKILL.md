@@ -23,7 +23,9 @@ Start the built app. For each screen and state:
 npx --yes @axe-core/cli "<url><page>" --tags wcag2a,wcag2aa,wcag21aa,wcag22aa --exit
 ```
 
-Or the project's own axe integration (`@axe-core/playwright`, `vitest-axe`) when it has one. Mobile: the platform's accessibility scanner or the runner's checks. No browser or network → say so; optional hook → log and pass. Never install a browser, driver, or other tool outside the project yourself (for example into the home folder); give the user the command and let them run it.
+Or the project's own axe integration (`@axe-core/playwright`, `vitest-axe`) when it has one. Mobile: the platform's accessibility scanner or the runner's checks. A static site with no server: serve it with `python3 -m http.server` and scan that URL.
+
+Always try the scan; reading the markup is no substitute. Only a failed attempt counts as "no browser": quote its error, say the scan did not run, and for an optional hook log it and continue with step 2. The npx cache may hold the scanner and its driver package; a browser itself (Chrome, Chrome for Testing via `browser-driver-manager` or `playwright install`) is never installed by you, inside or outside the project: give the user the command and let them run it.
 
 ## 2. Keyboard and focus walk
 
