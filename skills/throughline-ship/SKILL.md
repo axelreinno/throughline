@@ -13,7 +13,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 - Writes: PR, `## Ship` in PLAN.md.
 - Hooks: `before-ship` extensions run before pre-flight; `after-ship` extensions run after the smoke check passes. Optional hooks run too; one that is skipped or fails gets a line in `## Log` ([contract](../throughline-workflow/references/EXTENSIONS.md)).
 - Sets: `Status: shipped` in PLAN.md and SPEC.md.
-- Requires `## Verify`, `## Review` (Micro: the self-check), and a `## Ext: <name>` result for every required `after-review` hook in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
+- Requires `## Verify`, `## Review` (Micro: the self-check), and a `## Ext: <name>` result for every required `after-verify` and `after-review` hook in PLAN.md. Missing → stop and load that stage first. Never open a PR on unverified code.
 
 ## 1. Pre-flight
 

@@ -28,6 +28,7 @@ For any feature, bugfix, or change that touches code, read `skills/throughline-w
 bash scripts/check-skills.sh            # frontmatter, required sections, line limit
 python3 tests/test-pre-tool-use.py      # guardrail layer C
 python3 tests/test-session-start.py     # router + project language at session start
+python3 tests/test-extensions.py        # extension catalog, skill links, tokens-to-css
 bash tests/test-git-hooks.sh            # guardrail layer B
 bash tests/test-adr-check.sh            # ADR trigger detection
 claude plugin validate . --strict       # after editing .claude-plugin/ or hooks/

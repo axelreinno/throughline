@@ -109,8 +109,28 @@ The same skills run in Claude Code, Codex, Cursor, OpenCode, and Gemini CLI, so 
 
 | | Skill | Stage | What it does | Writes |
 |---|-------|-------|--------------|--------|
-| 🔐 | `throughline-security-audit` | extension | Hook after review: 8 categories, every finding traced; open Critical/High fails the gate | `## Ext: security-audit` |
-| 📰 | `throughline-changelog` | extension | Hook before ship: Keep a Changelog entry and a semver suggestion | CHANGELOG.md |
+| 🔐 | `throughline-security-audit` | after review | 8 categories, every finding traced; open Critical/High fails the gate | `## Ext: security-audit` |
+| 📰 | `throughline-changelog` | before ship | Keep a Changelog entry and a semver suggestion | CHANGELOG.md |
+| 🔎 | `throughline-prior-art` | after brainstorm | Existing products, open source and workarounds, every claim with a source | `## Ext` in BRIEF |
+| 🎨 | `throughline-ui-design` | after spec | DESIGN.md + DTCG tokens.json (compiled to CSS variables) and a prototype per screen and state, approved before the plan | `docs/design/`, prototypes |
+| 📜 | `throughline-api-contract` | after spec | OpenAPI 3.1 contract approved before code; a changed operation needs a public-api ADR | `docs/api/openapi.yaml` |
+| 🛡️ | `throughline-threat-model` | after spec | STRIDE per entry point; High threats get testable mitigations as ACs | `## Ext` in SPEC |
+| 🪪 | `throughline-privacy-review` | after spec | Personal-data inventory: purpose, basis, retention, deletion (UU PDP, GDPR) | `## Ext` in SPEC |
+| 🧭 | `throughline-test-plan` | after plan | Scenarios per AC with level, data and the task that writes them | `## Ext` in PLAN |
+| 🧰 | `throughline-env-setup` | before implement | Toolchain, install, `.env.example`, seed, and a green baseline | `## Ext` in PLAN |
+| 📦 | `throughline-dependency-audit` | after verify | npm/cargo/pip audit + licences of added packages; open Critical/High fails | `## Ext` in PLAN |
+| ⚡ | `throughline-perf-budget` | after verify | Lighthouse and bytes per page on a production build, median of 3 | `## Ext` in PLAN |
+| 🎭 | `throughline-e2e` | after verify | Playwright / Maestro for the main flows, flaky counts as failing | `## Ext` in PLAN |
+| 🖼️ | `throughline-visual-check` | after verify | Built screens vs approved prototypes, every state and width | screenshots |
+| 🤝 | `throughline-contract-test` | after verify | Running API validated against the OpenAPI contract, errors included | `## Ext` in PLAN |
+| 📈 | `throughline-coverage-gate` | after verify | Coverage vs the default branch, and of new lines | `## Ext` in PLAN |
+| ♿ | `throughline-a11y-audit` | after review | axe scan + keyboard walk against WCAG 2.2 AA | `## Ext` in PLAN |
+| 📝 | `throughline-docs-update` | after review | README, API docs and `.env.example` follow the change | docs commit |
+| 🗃️ | `throughline-migration-dry-run` | before ship | Migration forward and back on a copy of realistic data | `## Ext` in PLAN |
+| 🧪 | `throughline-spike` | flow | Time-boxed experiment on a throwaway branch; the answer becomes a BRIEF or an ADR | BRIEF / ADR |
+| 🧯 | `throughline-postmortem` | flow | Blameless incident review; follow-ups with owners enter the workflow | POSTMORTEM.md |
+
+All are opt-in except the two required by default (`security-audit`, `dependency-audit`). The router offers the ones that fit your stack when it creates the config.
 
 ## 📦 Install
 
@@ -165,7 +185,9 @@ rules:                           # guardrail layer A, checked in spec, plan and 
   - "Every new endpoint has a resource-level authz check"
 guardrails: { protected_branches: [main], forbidden: [force-push, push-protected, edit-env, skip-hooks],
               pre_push: [test, lint, typecheck] }
-extensions: {}
+extensions:
+  security-audit:   { type: hook, skill: throughline-security-audit, at: [after-review], required: true }
+  dependency-audit: { type: hook, skill: throughline-dependency-audit, at: [after-verify], required: true }
 ```
 
 ## 🗂️ What lands in your repo
@@ -213,7 +235,7 @@ extensions:
   changelog:      { type: hook, skill: throughline-changelog, at: [before-ship], required: false }
 ```
 
-Write your own: [`EXTENSIONS.md`](skills/throughline-workflow/references/EXTENSIONS.md). The test for core vs extension: does every project that reaches production need it? Planned extensions are in [ROADMAP.md](ROADMAP.md).
+The full catalog with defaults and what each needs: [`EXTENSIONS.md`](skills/throughline-workflow/references/EXTENSIONS.md#extensions-that-ship-with-throughline), which is also how to write your own. The test for core vs extension: does every project that reaches production need it? Planned extensions are in [ROADMAP.md](ROADMAP.md).
 
 ## 🧪 Try it
 
