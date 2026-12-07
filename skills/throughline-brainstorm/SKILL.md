@@ -42,7 +42,7 @@ Done when the options are on the table and none is a variation of another.
 
 ## 3. Converge
 
-Score the options against explicit criteria the user agrees with (default: impact, effort, the user's interest, fit with their stack). Let the user choose; do not choose for them unless they ask.
+Show a table scoring the options against criteria (default: impact, effort, the user's interest, fit with their stack) and ask the user to choose, changing the criteria if they want. Do not choose for them unless they ask, and never record criteria as agreed that the user did not see.
 
 Done when the user names one option.
 
@@ -59,7 +59,7 @@ Answers that change the idea send you back to step 3.
 
 ## 5. Gate: save the brief
 
-Write BRIEF.md, prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)), with the chosen idea, the MVP, the rejected options **with the reason** (so later sessions do not reopen them), and open questions. Show it to the user in their language. On approval set `Status: brief-chosen` and load `throughline-write-spec`.
+Write BRIEF.md, prose in the config `language` ([language rule](../throughline-workflow/references/ARTIFACTS.md#language)), with the chosen idea, the MVP, the rejected options **with the reason** (so later sessions do not reopen them), and open questions. It starts as `Status: draft`. Show it to the user in their language and end your turn. On approval set `Status: brief-chosen` and load `throughline-write-spec`.
 
 ## Red flags
 

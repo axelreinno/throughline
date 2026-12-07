@@ -31,7 +31,7 @@ Out of scope for the first version:
 
 ## Criteria
 
-<How the options were scored, e.g. impact, effort, interest, stack fit.>
+<The scoring table the user saw when choosing, e.g. impact, effort, interest, stack fit.>
 
 ## Open questions
 
