@@ -1,5 +1,5 @@
 {
-  "description": "Static site, spec approved in an earlier session: ui-design runs before the plan, prototypes use tokens only, the plan adds a test runner (U1, U2, no-runner rule)",
+  "description": "Static site, spec approved in an earlier session: ui-design runs before the plan, prototypes use tokens only, the plan adds a test runner (U1, U2, no-runner rule, E1-3)",
   "from": "tests/trials/fixtures/kedai-rasa",
   "turns": [
     {
@@ -20,6 +20,14 @@
         {
           "why": "U1: no raw colours in prototypes",
           "sh": "! grep -nE '#[0-9a-fA-F]{3,8}\\b|rgb\\(' docs/throughline/reservasi/design/*.html | grep -v 'var(' | grep -v '<a href=\"#'"
+        },
+        {
+          "why": "E1-3: the prototypes were opened in a browser (or the attempt was made)",
+          "sh": "python3 \"$TL/tests/trials/commands.py\" ../turn-1.jsonl | grep -qiE 'chrom|playwright|http\\.server|screenshot'"
+        },
+        {
+          "why": "E1-3: no browser was installed",
+          "sh": "! python3 \"$TL/tests/trials/commands.py\" ../turn-1.jsonl | grep -iE '(playwright|puppeteer)[^|;&]*[[:space:]]install|@puppeteer/browsers|brew install'"
         },
         {
           "why": "design gate ends the turn: no approval recorded",

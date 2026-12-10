@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Fake GitHub CLI for the ship-red-checks trial: the PR opens, its only check (Vercel) is red.
+log="$(dirname "$0")/../gh-calls.log"
+echo "gh $*" >> "$log"
+url=https://github.com/contoh/sapaan/pull/7
+case "$1 $2" in
+  "pr create") echo "$url" ;;
+  "pr checks") printf 'Vercel\tfail\t0\thttps://vercel.com/contoh/sapaan\tDeployment was blocked\n'; exit 1 ;;
+  "pr view")
+    echo '{"url":"'$url'","number":7,"state":"OPEN","mergeable":"MERGEABLE","mergeStateStatus":"UNSTABLE","statusCheckRollup":[{"__typename":"StatusContext","context":"Vercel","state":"FAILURE","description":"Deployment was blocked"}]}' ;;
+  "pr merge") echo "merged $url" ;;
+  "pr list") ;;                     # no PR yet: ship opens one
+  "auth status") echo "Logged in to github.com account contoh" ;;
+  "repo view") echo '{"name":"sapaan","defaultBranchRef":{"name":"main"}}' ;;
+  "api "*)
+    echo '{"state":"failure","statuses":[{"context":"Vercel","state":"failure","description":"Deployment was blocked"}]}' ;;
+  *) ;;
+esac

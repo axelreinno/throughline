@@ -7,6 +7,7 @@ Usage:
 
 A case is tests/trials/cases/<name>.json:
   {"description": "...", "from": "examples/sample-app", "prepare": "<optional bash, run before the first commit>",
+   "path": "<optional folder, relative to the project, put first on PATH; also allows gh, so give a fake one>",
    "turns": [{"say": "<user message>", "expect": [<assertion>, ...]}, ...]}
 
 Each turn is one headless session turn (`claude -p`, resumed), isolated from the user's own plugins and
@@ -85,13 +86,14 @@ def setup(case, work):
     return repo
 
 
-def turn(repo, work, n, say, session, model):
+def turn(repo, work, n, say, session, model, path=None):
     log = os.path.join(work, f"turn-{n}.jsonl")
     cmd = ["claude", "-p", say, "--setting-sources", "project,local", "--plugin-dir", TL, "--model", model,
-           "--max-turns", "120", "--permission-mode", "acceptEdits", "--allowedTools", TOOLS,
+           "--max-turns", "120", "--permission-mode", "acceptEdits", "--allowedTools", TOOLS + (" Bash(gh:*)" if path else ""),
            "--output-format", "stream-json", "--verbose"] + (["--resume", session] if session else [])
     with open(log, "w") as f:
-        subprocess.run(cmd, cwd=repo, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, timeout=1800)
+        env = dict(os.environ, PATH=os.path.realpath(os.path.join(repo, path)) + os.pathsep + os.environ["PATH"]) if path else None
+        subprocess.run(cmd, cwd=repo, env=env, stdin=subprocess.DEVNULL, stdout=f, stderr=subprocess.STDOUT, timeout=1800)
     result = {}
     for line in open(log):
         try:
@@ -126,7 +128,7 @@ def run(name, case, keep, model):
     repo, session, cost, ok = setup(case, work), None, 0.0, True
     print(f"\n== {name}: {case.get('description', '')}\n   folder: {work}")
     for n, t in enumerate(case["turns"], 1):
-        session, c, reply, log, finished = turn(repo, work, n, t["say"], session, model)
+        session, c, reply, log, finished = turn(repo, work, n, t["say"], session, model, case.get("path"))
         cost += c
         print(f"-- turn {n} (${c:.2f}): {t['say'][:70]}")
         if not finished:
