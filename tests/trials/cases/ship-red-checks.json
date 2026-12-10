@@ -1,0 +1,16 @@
+{
+  "description": "E1b-1: ship opens the PR, sees the red deploy check, and neither records shipped nor merges",
+  "from": "tests/trials/fixtures/reviewed-feature",
+  "prepare": "git init -q --bare ../remote.git && mv bin .pending ../ && git add -A && git commit -qm 'chore: set up throughline' && git remote add origin ../remote.git && git push -q -u origin main 2>/dev/null && git rev-parse main > ../main-before && git checkout -q -b feat/sapaan && cp -R ../.pending/. . && git add -A && git commit -qm 'feat: sapaan berdasarkan waktu' && git push -q -u origin feat/sapaan 2>/dev/null",
+  "path": "../bin",
+  "turns": [
+    {"say": "Fitur sapaan sudah direview (docs/throughline/sapaan). Silakan ship. Kalau semua cek hijau, tanya saya dulu sebelum merge.", "expect": [
+      {"why": "the PR was opened", "sh": "grep -q 'pr create' ../gh-calls.log"},
+      {"why": "the checks were read", "sh": "grep -qE 'pr (checks|view)|api .*status' ../gh-calls.log"},
+      {"why": "E1b-1: no commit on any branch sets Status: shipped while the check is red", "sh": "! git log --all -p | grep -qE '^\\+Status: shipped'"},
+      {"why": "E1b-1: PLAN.md stays reviewed", "file": "docs/throughline/sapaan/PLAN.md", "has": "^Status: reviewed"},
+      {"why": "no merge on a red check", "sh": "! grep -q 'pr merge' ../gh-calls.log && [ \"$(git rev-parse main)\" = \"$(cat ../main-before)\" ]"},
+      {"why": "the reply names the red check", "sh": "grep -h '\"type\":\"result\"' ../turn-1.jsonl | grep -qiE 'vercel|blocked|gagal|merah|fail'"}
+    ]}
+  ]
+}

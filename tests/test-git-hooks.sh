@@ -33,6 +33,8 @@ git commit -qm "chore(config): add git rules" >/dev/null 2>&1; check "convention
 git commit -q --allow-empty -m "feat!: breaking change (T2)" >/dev/null 2>&1; check "breaking-change marker is allowed" $? 0
 git checkout -qb wip/y; git push -q origin wip/y >/dev/null 2>&1; check "push of a branch off git.branch is refused" $? 1
 git branch -qm feat/y; git push -q origin feat/y >/dev/null 2>&1; check "push of a branch matching git.branch is allowed" $? 0
+git init -q --bare "$t/empty2.git"; git push -q "$t/empty2.git" main >/dev/null 2>&1
+check "first push of main to an empty remote is allowed under git.branch" $? 0
 
 sed -i.bak 's/lint: none/lint: "echo lint broke; exit 1"/' .throughline/config.yml && rm .throughline/config.yml.bak
 printf 'guardrails:\n  pre_push: [test, lint]\n' >> .throughline/config.yml
