@@ -62,7 +62,7 @@ Documents merge with the code, and a protected default branch takes no follow-up
 - Deploy: <how, or none> · Smoke: <check> · Rollback: <command>
 ```
 
-Set `Status: shipped` in PLAN.md and SPEC.md in that commit. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
+Make this commit only once step 3 is green, deploy previews and other required checks included; while any is red or pending, PLAN.md stays `reviewed`. Set `Status: shipped` in PLAN.md and SPEC.md in that commit; the new commit's checks must be green again before the merge. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
 
 ## 5. Deploy
 
@@ -81,4 +81,4 @@ Smoke check passed → run the `after-ship` [hooks](../throughline-workflow/refe
 
 ## Red flags
 
-Merging on yellow CI · `Status: shipped` with an empty `## Ship` · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.
+Merging on yellow CI · `Status: shipped` with an empty `## Ship` or before checks are green · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.
