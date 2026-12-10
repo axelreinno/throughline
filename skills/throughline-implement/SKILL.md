@@ -40,7 +40,7 @@ Red step by stack:
 
 - **Small deviation** (another approach for the same behaviour, a task split in two): decide, then log one line in `## Log`: `<date> Tn: <what and why> · agent`.
 - **Behaviour must change** (an AC is wrong or missing): stop, propose the SPEC.md change, wait for approval, update SPEC.md and log it, then continue. Code never runs ahead of the spec.
-- **ADR trigger appears** (a new dependency, datastore or service, breaking migration, public contract change, auth or infra change, new LLM provider or data-writing AI tool, per `adr.triggers`): stop. Write a `Proposed` ADR from [`../throughline-workflow/references/ADR-TEMPLATE.md`](../throughline-workflow/references/ADR-TEMPLATE.md), present it, and wait. On approval mark it `Accepted`, log it, continue.
+- **ADR trigger appears** (a new dependency, datastore or service, breaking migration, public contract change, auth or infra change, new LLM provider or data-writing AI tool, per `adr.triggers`): stop. Write a `Proposed` ADR from [`../throughline-workflow/references/ADR-TEMPLATE.md`](../throughline-workflow/references/ADR-TEMPLATE.md), present it, and wait. On approval mark it `Accepted`, log it, continue. A dev-only package that a tool in an `Accepted` ADR needs to run (its type checker, its test helpers, type definitions) is no new trigger: log it with that ADR's id. Anything the shipped code imports, or a tool the ADRs do not name, is.
 - **Conflict with `rules:` or an `Accepted` ADR**: change the approach, or propose a superseding ADR. Never ship the conflict.
 
 ## 4. When stuck

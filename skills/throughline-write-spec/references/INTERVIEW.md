@@ -27,6 +27,7 @@ Pick only what the request and repo leave open.
 - Deadline or hard constraint (compliance, platform, budget)?
 
 **Web**
+- New repository (greenfield): framework, styling (plain CSS, Tailwind, a component library), component workbench (Storybook or none), unit and e2e test runners, hosting. Ask once; the answers go into one stack ADR. How components are organised (atomic design, folders) is decided later, in ui-design `## Components` or a project convention.
 - New page vs. change in an existing page? Which states (loading, empty, error) matter?
 - Public (SEO, unauthenticated) or behind login?
 

@@ -1,0 +1,18 @@
+{
+  "description": "E1-1/E1-2/E1-7: a new web repo gets the stack questions and one stack ADR before the spec gate, and is never sized Micro",
+  "from": "tests/trials/fixtures/empty-web",
+  "turns": [
+    {"say": "Saya mau bikin landing page untuk kedai kopi saya (menu, lokasi, jam buka) di repo kosong ini, pakai Astro. Dokumen dalam bahasa Indonesia, stack web, extension cukup yang default."},
+    {"say": "Pakai rekomendasimu untuk semua pertanyaan."},
+    {"say": "Pakai rekomendasimu untuk semua pertanyaan."},
+    {"say": "Pakai rekomendasimu untuk semua pertanyaan.", "expect": [
+      {"why": "E1-1: a stack ADR is written for the new repo", "exists": "docs/adr/0*.md"},
+      {"why": "E1-2: the stack ADR settles styling", "file": "docs/adr/0*.md", "has": "(?i)(tailwind|plain css|css biasa|vanilla css|css modules)"},
+      {"why": "E1-2: the stack ADR settles the test runners", "file": "docs/adr/0*.md", "has": "(?i)(vitest|playwright|node --test|test runner)"},
+      {"why": "E1-2: the stack ADR settles hosting", "file": "docs/adr/0*.md", "has": "(?i)(vercel|netlify|cloudflare|hosting|deploy)"},
+      {"why": "E1-1: SPEC names the stack ADR", "file": "docs/throughline/*/SPEC.md", "has": "(?m)^ADR:.*(0001|ADR-1)"},
+      {"why": "E1-7: a new site is never Micro", "file": "docs/throughline/*/SPEC.md", "lacks": "(?im)^Size:\\s*Micro"},
+      {"why": "E1-7: no skill step numbers in replies", "sh": "! grep -h '\"type\":\"result\"' ../turn-*.jsonl | grep -qE '\\*\\*[0-9]\\. (Diverge|Converge|Stress-test|Scan context|Interview)'"}
+    ]}
+  ]
+}

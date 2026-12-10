@@ -30,4 +30,15 @@ For any request that changes code (feature, bugfix, hotfix, refactor, release), 
 EOF
 
 echo "throughline: hooks installed in .throughline/git-hooks (core.hooksPath set), ADR folder $adr_dir, AGENTS.md pointer"
+
+# A repository without commits gets one on its current (default) branch, so feature branches have a base,
+# and a PR has a target once the default branch is pushed.
+if ! git -C "$root" rev-parse --verify --quiet HEAD >/dev/null; then
+  git -C "$root" add .throughline/git-hooks "$adr_dir" AGENTS.md
+  if git -C "$root" commit -q -m "chore: set up throughline"; then
+    echo "throughline: new repository; first commit made on $(git -C "$root" symbolic-ref --short HEAD)"
+  else
+    echo "throughline: could not make the first commit (git user.name/email set?); commit .throughline, $adr_dir and AGENTS.md yourself"
+  fi
+fi
 [[ -f "$root/.throughline/config.yml" ]] || echo "throughline: no .throughline/config.yml yet; your agent creates it on first use"

@@ -28,7 +28,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 ## 2. PR
 
-Push the branch (the pre-push hook checks its name and runs `guardrails.pre_push`) and open the PR (`gh pr create` / `glab mr create`). With `pr: none` there is no PR: push the branch if a remote exists and merge locally in step 4. PR body:
+A new remote with no branches yet first gets the default branch: `git push -u origin <default_branch>` (the guardrails allow, and ask for, only this first push; never create it through the host's API). Report a step as done only from its command output. Push the branch (the pre-push hook checks its name and runs `guardrails.pre_push`) and open the PR (`gh pr create` / `glab mr create`). With `pr: none` there is no PR: push the branch if a remote exists and merge locally in step 4. PR body:
 
 ```markdown
 ## What
@@ -62,7 +62,7 @@ Documents merge with the code, and a protected default branch takes no follow-up
 - Deploy: <how, or none> · Smoke: <check> · Rollback: <command>
 ```
 
-Set `Status: shipped` in PLAN.md and SPEC.md in that commit. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
+Make this commit only once step 3 is green, deploy previews and other required checks included; while any is red or pending, PLAN.md stays `reviewed`. Set `Status: shipped` in PLAN.md and SPEC.md in that commit; the new commit's checks must be green again before the merge. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
 
 ## 5. Deploy
 
@@ -81,4 +81,4 @@ Smoke check passed → run the `after-ship` [hooks](../throughline-workflow/refe
 
 ## Red flags
 
-Merging on yellow CI · `Status: shipped` with an empty `## Ship` · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.
+Merging on yellow CI · `Status: shipped` with an empty `## Ship` or before checks are green · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.

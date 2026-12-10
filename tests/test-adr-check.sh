@@ -26,4 +26,12 @@ mkdir -p src/auth && echo "export {};" > src/auth/session.ts && echo "FROM node:
 out=$($check)
 expect "auth folder fires auth" "auth: src/auth/session.ts" "$out"
 expect "Dockerfile fires infra" "infra: Dockerfile" "$out"
+
+# E1-10: a new repo whose first commits are on a feature branch has no main; that must not read as "no triggers".
+g="$t/greenfield"; mkdir "$g" && cd "$g" && git init -q -b main && git checkout -qb feat/site
+echo '{"dependencies":{"astro":"^7.0.0"}}' > package.json && echo "x" > bun.lock && git add -A && git commit -qm init
+out=$($check)
+expect "missing base is said, not silent" "base main not found" "$out"
+expect "missing base: package.json fires dependency" "dependency: package.json" "$out"
+expect "missing base: bun.lock fires dependency" "dependency: bun.lock" "$out"
 exit $fail

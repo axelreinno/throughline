@@ -16,7 +16,11 @@ echo 'X=1' > .env; git add -f .env
 git commit -qm e >/dev/null 2>&1; check "commit of .env is refused" $? 1; git reset -q HEAD .env; rm .env
 echo 'export const k = process.env.API_KEY_FOR_PAYMENTS;' > src/key.ts; git add src/key.ts
 git commit -qm k >/dev/null 2>&1; check "commit of an env reference is allowed" $? 0
-git push -q origin main >/dev/null 2>&1; check "push to main is refused" $? 1
+git log --oneline | grep -q "chore: set up throughline"; check "init-project makes the first commit in a new repo" $? 0
+git push -q origin main >/dev/null 2>&1; check "first push of main to an empty remote is allowed" $? 0
+git commit -q --allow-empty -m "chore: direct change"
+git push -q origin main >/dev/null 2>&1; check "push to main is refused once it exists" $? 1
+git reset -q --hard HEAD~1
 git checkout -qb feat/x; sed -i.bak 's/"ws-acme"\]/"ws-globex"]/' src/invoices.ts && rm src/invoices.ts.bak; git commit -qam red
 git push -q origin feat/x >/dev/null 2>&1; check "push with failing tests is refused" $? 1
 git revert --no-edit HEAD >/dev/null

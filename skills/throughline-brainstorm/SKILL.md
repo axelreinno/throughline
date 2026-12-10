@@ -33,7 +33,7 @@ Offer 3–5 options that differ in kind, not in detail (a CLI, a bot, and a web 
 
 - One line: what it is.
 - Who uses it and why they would switch from what they do today.
-- Rough size: Micro / Standard / Large (as in `throughline-workflow`).
+- Rough size: Standard or Large (as in `throughline-workflow`); a new app, site, page or endpoint is never Micro.
 - Biggest risk.
 
 Prefer options that reuse the user's stack and skills. Mark the one you would pick and why.
