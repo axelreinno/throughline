@@ -12,12 +12,17 @@ root=$(python3 "$here/tl_config.py" root 2>/dev/null)
 [[ -n "$root" ]] || root=$(git rev-parse --show-toplevel)
 
 zero=0000000000000000000000000000000000000000
+# A remote with no branches at all is a new repository: its first push may create the default branch.
+empty_remote=0
+[[ -n "${1:-}" ]] && [[ -z "$(git ls-remote --heads "$1" 2>/dev/null)" ]] && git ls-remote "$1" >/dev/null 2>&1 && empty_remote=1
 pushing=0
 while read -r _local_ref local_sha remote_ref _remote_sha; do
   [[ "$local_sha" == "$zero" ]] && continue   # deleting a remote branch
   branch=${remote_ref#refs/heads/}
   for p in $protected; do
-    if [[ "$branch" == "$p" ]]; then
+    if [[ "$branch" == "$p" ]] && (( empty_remote )); then
+      echo "throughline: first push of '$p' to an empty remote allowed (creates the default branch); later changes need a PR."
+    elif [[ "$branch" == "$p" ]]; then
       echo "throughline: direct push to protected branch '$p' refused. Push a feature branch and open a PR."
       exit 1
     fi

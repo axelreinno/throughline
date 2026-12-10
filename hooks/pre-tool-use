@@ -46,6 +46,17 @@ def push_targets(tokens, cwd):
     return [r.lstrip("+").split(":")[-1].removeprefix("refs/heads/") for r in refspecs]
 
 
+def empty_remote(tokens, cwd):
+    """True when the push goes to a remote that has no branches yet (a new, empty repository)."""
+    args = [t for t in tokens[tokens.index("push") + 1:] if not t.startswith("-")]
+    remote = args[0] if args else (git(cwd, "config", "branch." + git(cwd, "rev-parse", "--abbrev-ref", "HEAD") + ".remote") or "origin")
+    try:
+        r = subprocess.run(["git", "-C", cwd, "ls-remote", "--heads", remote], capture_output=True, text=True, timeout=15)
+    except subprocess.TimeoutExpired:
+        return False
+    return r.returncode == 0 and not r.stdout.strip()
+
+
 def check_bash(cmd, cwd, forbidden, protected, cfg):
     for seg in re.split(r"&&|\|\||;|\||\n", cmd):
         try:
@@ -69,6 +80,9 @@ def check_bash(cmd, cwd, forbidden, protected, cfg):
                     decide("ask", "force push with lease rewrites remote history; confirm with the user.")
             if "push-protected" in forbidden:
                 hit = [b for b in push_targets(tokens, cwd) if b in protected]
+                if hit and empty_remote(tokens, cwd):
+                    decide("ask", f"first push of {hit[0]} to an empty remote (creates the default branch, nothing to "
+                                  "review yet); confirm with the user. Every later change goes through a PR.")
                 if hit:
                     decide("deny", f"direct push to protected branch {hit[0]}; push a feature branch and open a PR.")
         if tokens[0] == "rm" and any(t.startswith("-") and "r" in t.lower() for t in tokens[1:]):

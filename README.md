@@ -228,8 +228,8 @@ What each one needs, when to offer it, and how to write your own: [`EXTENSIONS.m
 | Layer | Where | What it stops |
 |-------|-------|---------------|
 | 📏 A: rules | `rules:` in config | Project rules checked by spec, plan, and review |
-| 🪝 B: git hooks | `.throughline/git-hooks/` | Commits with secrets or `.env` files; commit messages that are not Conventional Commits; pushes to protected branches or of branches off `git.branch`; pushes whose `guardrails.pre_push` checks (test, lint, typecheck...) fail. Works for every agent and every human |
-| 🛑 C: agent hook | Claude Code `PreToolUse` | Force push, push to protected branches, `--no-verify`, changing `core.hooksPath`, `rm -r` outside the repo, writing secret files; asks before deploy commands |
+| 🪝 B: git hooks | `.throughline/git-hooks/` | Commits with secrets or `.env` files; commit messages that are not Conventional Commits; pushes to protected branches (except the first push that creates the default branch on an empty remote) or of branches off `git.branch`; pushes whose `guardrails.pre_push` checks (test, lint, typecheck...) fail. Works for every agent and every human |
+| 🛑 C: agent hook | Claude Code `PreToolUse` | Force push, push to protected branches (asks for the first push to an empty remote), `--no-verify`, changing `core.hooksPath`, `rm -r` outside the repo, writing secret files; asks before deploy commands |
 
 Turn a rule off per project by removing it from `guardrails.forbidden`.
 

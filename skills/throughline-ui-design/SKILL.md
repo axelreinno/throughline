@@ -25,11 +25,11 @@ Done when you can name every screen in the feature and every state each one has,
 
 `docs/design/DESIGN.md` follows [Google's design.md spec](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md): YAML frontmatter holds the tokens (`colors`, `typography`, `rounded`, `spacing`, `motion`, `components`, references as `{colors.primary}`), and `##` sections in the spec's order explain how to use them. It is the only source of design values.
 
-- **DESIGN.md exists**: read it; use its tokens. A change to tokens or rules is proposed like a small ADR (what, why, what it affects), waits for the gate in step 5, and is added to its `## Changes` table.
+- **DESIGN.md exists**: read it; use its tokens. A change to tokens or rules (including one found later, in write-plan or implement) is proposed like a small ADR (what, why, what it affects), waits for the gate in step 5, and is added to its `## Changes` table.
 - **Brownfield** (styles exist, no DESIGN.md): derive it from what the code already uses (Tailwind theme, CSS variables). Do not redesign.
 - **Greenfield**: ask the user, in one message, for direction (mood in three words, one to three references, brand colours or fonts if any). Then write DESIGN.md from [`references/DESIGN-TEMPLATE.md`](references/DESIGN-TEMPLATE.md). The template shows the shape only: every value comes from the user's answers or is derived from them. A value the user chose that fails contrast is reported with the nearest passing value; the user picks.
 
-Every text colour on a background is a `components` entry with `backgroundColor` and `textColor` (the template's `page` and `page-muted`), so its contrast is checked. Never copy text, images, logos, or code from a reference; take layout ideas and proportions only. Fonts must be licensed for the use (system or open-licensed by default).
+Every text colour on a background is a `components` entry with `backgroundColor` and `textColor` (the template's `page` and `page-muted`), so its contrast is checked. Never copy text, images, logos, or code from a reference; take layout ideas and proportions only. Fonts must be licensed for the use (system or open-licensed by default). A non-system font also needs a way to load it, which the user chooses before the gate: a package (a new dependency, so an ADR), font files in the project, or a font service. The prototypes load the font the same way, so what the user approves is what ships.
 
 Generate the CSS, never hand-edit it, then lint:
 
@@ -58,7 +58,7 @@ Done when each screen opens from `index.html` and every state in step 1 is visib
 
 ## 4. Check before showing
 
-Open the prototypes in a browser when the harness can (screenshots at each width in `widths`); otherwise say you could not and why. Check: nothing overflows at the narrowest width, the focus order follows reading order, text contrast passes (step 2 output).
+Always try to open the prototypes in a browser and screenshot each width in `widths`: the harness's browser tool, or a headless run of an installed Chrome or the project's Playwright against `file://` or `python3 -m http.server`. Reading the CSS is no substitute. Only a failed attempt counts as "no browser": quote its error and say what was checked instead. Never install a browser for this. Check: nothing overflows at the narrowest width, the focus order follows reading order, text contrast passes (step 2 output).
 
 Then search the prototypes for raw values (`#[0-9a-fA-F]{3,8}`, `rgb(`, `\d+(px|rem)` outside the allowed literals) and fix each hit: use a token, or propose a new one in DESIGN.md and regenerate. Every text-on-background combination the prototypes use (inputs, alerts, buttons) is a component pair in DESIGN.md, so its contrast was checked.
 

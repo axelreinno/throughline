@@ -28,7 +28,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 
 ## 2. PR
 
-Push the branch (the pre-push hook checks its name and runs `guardrails.pre_push`) and open the PR (`gh pr create` / `glab mr create`). With `pr: none` there is no PR: push the branch if a remote exists and merge locally in step 4. PR body:
+A new remote with no branches yet first gets the default branch: `git push -u origin <default_branch>` (the guardrails allow, and ask for, only this first push; never create it through the host's API). Report a step as done only from its command output. Push the branch (the pre-push hook checks its name and runs `guardrails.pre_push`) and open the PR (`gh pr create` / `glab mr create`). With `pr: none` there is no PR: push the branch if a remote exists and merge locally in step 4. PR body:
 
 ```markdown
 ## What

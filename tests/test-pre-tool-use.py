@@ -47,4 +47,13 @@ with tempfile.TemporaryDirectory() as tmp:
         got = run(tool, inp, cwd)
         bad += got != want
         print("ok  " if got == want else "FAIL", f"{want:5} | {tool}: {inp.get('command') or os.path.basename(inp['file_path'])}" + ("" if got == want else f"  (got {got})"))
+    # E1-12: the first push of main to an empty remote creates the default branch: ask, not deny; later: deny.
+    remote = os.path.join(tmp, "remote.git")
+    subprocess.run(["git", "init", "-q", "--bare", remote], check=True)
+    git("remote", "add", "origin", remote)
+    for want, label in (("ask", "first push of main to an empty remote"), ("deny", "push to main once the remote has branches")):
+        got = run("Bash", {"command": "git push -u origin main"}, cwd)
+        bad += got != want
+        print("ok  " if got == want else "FAIL", f"{want:5} | {label}" + ("" if got == want else f"  (got {got})"))
+        git("push", "-q", "origin", "feat/x")
 sys.exit(1 if bad else 0)
