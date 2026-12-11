@@ -64,7 +64,7 @@ Then search the prototypes for raw values (`#[0-9a-fA-F]{3,8}`, `rgb(`, `\d+(px|
 
 ## 5. Gate
 
-Show the user: the files (with the command to open `index.html`), the screens and states covered, the design decisions in three to six bullets, and any token or DESIGN.md change proposed. Ask for approval or changes, then end your turn.
+Show the user: the files (with the command to open `index.html`), the screens and states covered, the design decisions in three to six bullets, and any token or DESIGN.md change proposed. When the user named a reference site, also show it beside the prototypes, section by section at each width, and name what still differs. Walk every AC in the SPEC against the prototypes and list each one the design changes as a proposed spec change, all of them now: a difference found later, in write-plan, means this gate approved a design the spec does not describe. Ask for approval or changes, then end your turn.
 
 - Changes requested → revise, show again.
 - Approved → record it (only now, with the user's name):
@@ -80,4 +80,4 @@ Pass the hook. The prototypes are what `throughline-verify` and `throughline-vis
 
 ## Red flags
 
-Prototyping before naming the states · a hex value or px size in a prototype, or a Tailwind arbitrary value (`bg-[#123]`, `p-[13px]`) in code · copying a reference site's text or images · recording approval the user did not give · redesigning an existing product's look when asked for one feature · generated CSS or tokens.json edited by hand · a second place that defines colours besides DESIGN.md.
+Prototyping before naming the states · a hex value or px size in a prototype, or a Tailwind arbitrary value (`bg-[#123]`, `p-[13px]`) in code · copying a reference site's text or images · recording approval the user did not give · a gate that leaves an AC the design contradicts unlisted · redesigning an existing product's look when asked for one feature · generated CSS or tokens.json edited by hand · a second place that defines colours besides DESIGN.md.
