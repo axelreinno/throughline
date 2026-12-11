@@ -23,7 +23,7 @@ Feature: <docs/throughline/<slug>/ or —>
 
 ## Consequences
 
-<Cost, risk, operational load, what becomes harder, and how to undo it.>
+<Cost, risk, operational load, what becomes harder, and how to undo it. Name every configured budget or limit it moves (bundle size, performance, cost) with the new number, so the check is not a surprise later.>
 
 <!--
 File name: NNNN-kebab-title.md in docs/adr/ (or adr.dir), numbered after the highest existing ADR.
