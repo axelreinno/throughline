@@ -19,7 +19,7 @@ description: Turn an idea, chosen brief, or feature request into an implementati
 
 Read before you ask: BRIEF.md (its MVP, rejected options, and open questions are settled input; do not reopen them), `README*`, `AGENTS.md` / `CLAUDE.md`, manifests (`package.json`, `pyproject.toml`, `go.mod`, `pubspec.yaml`, `build.gradle`, ...), existing `docs/throughline/` and ADRs, and the code the change touches.
 
-Classify greenfield (stack is open) or brownfield (stack is a fact; list what the change can reuse: auth, logging, flags, queues, LLM client, design system). Greenfield: every tool the project starts with is a new dependency, so the stack questions in INTERVIEW.md are asked and the answers become one stack ADR in step 5.
+Classify greenfield (stack is open) or brownfield (stack is a fact; list what the change can reuse: auth, logging, flags, queues, LLM client, design system). Greenfield: every tool the project starts with is a new dependency, so the stack questions in INTERVIEW.md are asked and the answers become one stack ADR in step 5. The same holds for a brownfield change that rebuilds a layer (a redesign, a new frontend, a rewrite): ask that layer's stack questions again instead of carrying the old answers over.
 
 Done when you can say in two lines what exists today and which stack it runs on.
 

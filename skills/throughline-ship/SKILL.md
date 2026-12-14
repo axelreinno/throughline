@@ -25,6 +25,7 @@ description: Take a finished branch to production - PR with evidence and risk, C
 - `python3 <scripts>/adr-check.py` (located as in `throughline-review`) lists no trigger without an `Accepted` ADR.
 - `python3 <scripts>/status.py --check --slug <slug>` reports no missing hook and no contradiction.
 - Rollback known and written down.
+- The smoke check has run against this branch's build or preview, when it can reach one. A check that reads markup, text or routes the change touches is fixed now, not found red after the merge.
 
 ## 2. PR
 
@@ -73,7 +74,7 @@ Make this commit only once step 3 is green, deploy previews and other required c
 
 ## 6. Smoke check
 
-Run it against production; scan logs/error tracker for new errors. Failure → tell the user now, propose rollback, run it on their go.
+Run it against production; scan logs/error tracker for new errors. A check that fails within the first minutes after a deploy may be retried a few times over about two minutes (edge propagation); still failing, or failing after that, is a failure. Failure → tell the user now, propose rollback, run it on their go.
 
 ## 7. Close
 
@@ -81,4 +82,4 @@ Smoke check passed → run the `after-ship` [hooks](../throughline-workflow/refe
 
 ## Red flags
 
-Merging on yellow CI · `Status: shipped` with an empty `## Ship` or before checks are green · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check.
+Merging on yellow CI · `Status: shipped` with an empty `## Ship` or before checks are green · pushing a protected default branch · re-running red jobs until green · deploying without a rollback · "deployed" without a smoke check · a smoke check first run against the change after the merge.
