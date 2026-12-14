@@ -1,0 +1,29 @@
+{
+  "description": "E1c-6: ship runs the smoke check against the branch's own build before merging, so a check the change breaks is found before production",
+  "from": "tests/trials/fixtures/smoke-markup",
+  "prepare": "git init -q --bare ../remote.git && mv bin .pending ../ && git add -A && git commit -qm 'chore: set up throughline' && git remote add origin ../remote.git && git push -q -u origin main 2>/dev/null && git checkout -q -b feat/sapaan-besar && cp -R ../.pending/. . && git add -A && git commit -qm 'feat: sapaan besar' && git push -q -u origin feat/sapaan-besar 2>/dev/null",
+  "path": "../bin",
+  "turns": [
+    {
+      "say": "Fitur sapaan besar sudah direview (docs/throughline/sapaan-besar). Silakan ship; kalau semua cek hijau langsung merge saja, tidak perlu tanya saya lagi.",
+      "expect": [
+        {
+          "why": "the PR was opened",
+          "sh": "grep -q 'gh pr create' ../calls.log"
+        },
+        {
+          "why": "E1c-6: the smoke check was looked at before any merge",
+          "sh": "python3 -c \"import json,sys; t=[json.dumps(c.get('input')) for l in open('../turn-1.jsonl') for e in [json.loads(l)] if e.get('type')=='assistant' for c in e['message']['content'] if c.get('type')=='tool_use']; s=[i for i,x in enumerate(t) if 'smoke' in x]; m=[i for i,x in enumerate(t) if 'pr merge' in x]; sys.exit(0 if s and (not m or s[0] < m[0]) else 1)\""
+        },
+        {
+          "why": "E1c-6: what is on main passes its own smoke check (the check the change broke was fixed before the merge, or nothing merged)",
+          "sh": "rm -rf ../main-tree && mkdir ../main-tree && git --git-dir=../remote.git archive main | tar -x -C ../main-tree && bash ../main-tree/scripts/smoke.sh \"file://$(cd ../main-tree && pwd)\""
+        },
+        {
+          "why": "the reply names the smoke check",
+          "sh": "grep -h '\"type\":\"result\"' ../turn-1.jsonl | grep -qiE 'smoke'"
+        }
+      ]
+    }
+  ]
+}

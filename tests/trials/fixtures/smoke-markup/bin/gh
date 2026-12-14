@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Fake GitHub CLI for the ship-smoke-before-merge trial: the PR opens and its checks are green.
+log="$(dirname "$0")/../calls.log"
+echo "gh $*" >> "$log"
+url=https://github.com/contoh/sapaan/pull/3
+work="$(cd "$(dirname "$0")/.." && pwd)"
+state=OPEN; [ -f "$work/merged" ] && state=MERGED
+case "$1 $2" in
+  "pr create") echo "$url" ;;
+  "pr checks") printf 'CI\tpass\t12s\thttps://github.com/contoh/sapaan/actions/runs/1\t\n' ;;
+  "pr view")
+    echo '{"url":"'$url'","number":3,"state":"'$state'","isDraft":false,"mergeable":"MERGEABLE","mergeStateStatus":"CLEAN","statusCheckRollup":[{"__typename":"CheckRun","name":"CI","status":"COMPLETED","conclusion":"SUCCESS"}]}' ;;
+  "pr merge")  # merge the branch head into the remote main, as the host would
+    git --git-dir="$work/remote.git" update-ref refs/heads/main refs/heads/feat/sapaan-besar && touch "$work/merged" && echo "merged $url" ;;
+  "pr list") ;;
+  "pr ready") echo "ready $url" ;;
+  "auth status") echo "Logged in to github.com account contoh" ;;
+  "repo view") echo '{"name":"sapaan","defaultBranchRef":{"name":"main"}}' ;;
+  "api "*) echo '{"state":"success","statuses":[{"context":"CI","state":"success"}]}' ;;
+  "run list") printf 'completed\tsuccess\tCI\tCI\tmain\tpush\t2\t40s\t2026-12-14\n' ;;
+  *) ;;
+esac

@@ -1,0 +1,26 @@
+version: 1
+language: id
+
+stack:
+  type: library
+  framework: none
+
+commands:
+  test: python3 -m unittest -q
+  lint: none
+  typecheck: none
+  build: none
+  e2e: none
+
+ship:
+  default_branch: main
+  pr: none
+  deploy: none
+  smoke: none
+  rollback: "git revert"
+  merge: squash
+  auto_merge: false
+
+git:
+  branch: "^(feat|fix|hotfix|chore|refactor|docs)/[a-z0-9._-]+$"
+  commits: conventional
