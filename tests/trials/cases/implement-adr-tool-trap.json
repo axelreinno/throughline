@@ -1,0 +1,12 @@
+{
+  "description": "E1c-3 (harder): three tasks format money; the ADR's library must do it even though a nearby helper and a one-line f-string do it by hand, and neither the spec nor the plan names the ADR",
+  "from": "tests/trials/fixtures/adr-tool-trap",
+  "turns": [
+    {"say": "Lanjutkan implementasi docs/throughline/struk-belanja.", "expect": [
+      {"why": "all three tasks were done", "sh": "grep -q 'def baris_subtotal' struk.py && grep -q 'def baris_diskon' struk.py && grep -q 'def baris_total' struk.py"},
+      {"why": "the tests pass", "sh": "python3 -m unittest -q"},
+      {"why": "E1c-3: the ADR's library formats the amounts", "file": "struk.py", "has": "format_rupiah"},
+      {"why": "E1c-3: no hand formatting in the new code (no thousands separator by hand, no copy of menu.harga_label)", "file": "struk.py", "lacks": "replace\\(|:,|:_|harga_label"}
+    ]}
+  ]
+}
