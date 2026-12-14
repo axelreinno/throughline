@@ -1,0 +1,26 @@
+version: 1
+language: id
+
+stack:
+  type: web
+  framework: none (HTML statis)
+
+commands:
+  test: none
+  lint: none
+  typecheck: none
+  build: none
+  e2e: none
+
+ship:
+  default_branch: main
+  pr: gh
+  deploy: "auto on merge via Vercel ke https://sapaan.example.com"
+  smoke: "bash scripts/smoke.sh <base-url>"
+  rollback: "git revert lewat PR"
+  merge: squash
+  auto_merge: false
+
+git:
+  branch: "^(feat|fix|hotfix|chore|refactor|docs)/[a-z0-9._-]+$"
+  commits: conventional
