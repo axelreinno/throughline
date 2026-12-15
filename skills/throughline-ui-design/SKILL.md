@@ -47,7 +47,7 @@ npx --yes @google/design.md lint docs/design/DESIGN.md
 
 ## 3. Prototype every screen
 
-One static HTML file per screen in `docs/throughline/<slug>/design/`, plus `index.html` linking them all.
+One static HTML file per screen in `docs/throughline/<slug>/design/`, plus `index.html` linking them all. When the direction is still open, or the feature has many screens, offer to stage it: one screen (or one section in two or three quick samples) to approval first, the rest after. A rejected sample costs less than a rejected set.
 
 - Every file, `index.html` included, links the generated CSS with a relative path (prototypes stay plain HTML: generate a `:root` copy for them with the script even when the project uses `--tailwind`). Colours, font families and sizes, spacing, and radii come only from `var(--…)`. Literal values are allowed only for layout that CSS variables cannot express or the tokens do not cover: breakpoints in `@media` (as listed in DESIGN.md), max content width, 1px borders, and image dimensions.
 - Show every state from step 1 side by side or as sections with headings, with realistic content in the document language (never lorem ipsum, never the reference's text).
@@ -64,7 +64,7 @@ Then search the prototypes for raw values (`#[0-9a-fA-F]{3,8}`, `rgb(`, `\d+(px|
 
 ## 5. Gate
 
-Show the user: the files (with the command to open `index.html`), the screens and states covered, the design decisions in three to six bullets, and any token or DESIGN.md change proposed. When the user named a reference site, also show it beside the prototypes, section by section at each width, and name what still differs. Walk every AC in the SPEC against the prototypes and list each one the design changes as a proposed spec change, all of them now: a difference found later, in write-plan, means this gate approved a design the spec does not describe. Ask for approval or changes, then end your turn.
+Show the user: the files (with the command to open `index.html`), the screens and states covered, the design decisions in three to six bullets, and any token or DESIGN.md change proposed. When the user named a reference site, also show it beside the prototypes, section by section at each width, and name what still differs: as an HTML page per screen with the reference screenshot next to the live prototype (an `iframe`), because motion cannot be judged from a still image. Walk every AC in the SPEC against the prototypes and list each one the design changes as a proposed spec change, all of them now: a difference found later, in write-plan, means this gate approved a design the spec does not describe. Ask for approval or changes, then end your turn.
 
 - Changes requested → revise, show again.
 - Approved → record it (only now, with the user's name):

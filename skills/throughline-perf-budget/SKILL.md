@@ -33,6 +33,8 @@ npx --yes lighthouse "<url><page>" --only-categories=performance --output=json -
 
 Take the **median** of each metric. Bytes per page: from the Lighthouse `resource-summary` (transfer size) or the build output.
 
+Lighthouse measures the load only. A page with scroll-driven motion (pins, sticky parts, content that grows) also gets its layout shift measured while it is scrolled from top to bottom: a short Playwright script that sums `layout-shift` entries from a `PerformanceObserver` without `hadRecentInput`, reported as `CLS (scroll)` against the same `cls` budget.
+
 ## 3. Compare
 
 Do the same on the default branch only when a page existed before (a temporary `git worktree`, removed afterwards), to show the change the feature made.
