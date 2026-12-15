@@ -21,7 +21,9 @@ No approved ui-design for this feature → record `skipped: no prototype` and pa
 
 Start the built app. For each screen, each state, each width, take two screenshots with the same viewport: the prototype file and the built page in that state (seed data or URL params to reach empty, error, loading). Use the harness's browser tool or a short Playwright script run with `npx --yes playwright` outside the project's dependencies. No browser available → say so; optional hook → log and pass. Never install a browser, driver, or other tool outside the project yourself (for example into the home folder); give the user the command and let them run it.
 
-Name files `<screen>-<state>-<width>-proto.png` and `-build.png`. Stop the app when done.
+A section that moves with scroll (pinned, scrubbed, revealed) is captured with motion on, at the same scroll positions in both: the start, middle and end of its scroll range. A static or reduced-motion mode is an extra state, never the only one: what scroll does (gaps at the end of a pin, overlapping sticky headings, backgrounds between sections) shows only while scrolling.
+
+Name files `<screen>-<state>-<width>[-<scroll>]-proto.png` and `-build.png`. Stop the app when done.
 
 ## 2. Compare
 
@@ -46,4 +48,4 @@ Pass when every pair matches and no raw values bypass the tokens. Fail with each
 
 ## Red flags
 
-Comparing against memory of the design · checking one state or one width · "close enough" on token colours · updating the prototype to match a bug · a pixel-diff threshold raised to pass.
+Comparing against memory of the design · checking one state or one width · comparing scroll-driven sections only with motion off · "close enough" on token colours · updating the prototype to match a bug · a pixel-diff threshold raised to pass.

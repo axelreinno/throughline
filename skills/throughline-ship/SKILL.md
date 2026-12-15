@@ -25,7 +25,8 @@ description: Take a finished branch to production - PR with evidence and risk, C
 - `python3 <scripts>/adr-check.py` (located as in `throughline-review`) lists no trigger without an `Accepted` ADR.
 - `python3 <scripts>/status.py --check --slug <slug>` reports no missing hook and no contradiction.
 - Rollback known and written down.
-- The smoke check has run against this branch's build or preview, when it can reach one. A check that reads markup, text or routes the change touches is fixed now, not found red after the merge.
+- The smoke check has run against this branch's build or preview, when it can reach one. A check that reads markup, text or routes the change touches is fixed now, not found red after the merge. A preview behind a login (Vercel Authentication and the like) is reached with the host's own bypass the user already has (`vercel curl`, a protection-bypass token they give), never by turning the protection off; ask for it before the PR, not after.
+- A change the user sees (a new look, new pages): the user has looked at the build on their own screen and said it is right, before the PR. Serve the production build locally (with the LAN address for a phone) and name what shows only once (a first-visit intro: use a private window) and what to scroll through. Their findings go back through implement and verify.
 
 ## 2. PR
 
@@ -63,7 +64,7 @@ Documents merge with the code, and a protected default branch takes no follow-up
 - Deploy: <how, or none> · Smoke: <check> · Rollback: <command>
 ```
 
-Make this commit only once step 3 is green, deploy previews and other required checks included; while any is red or pending, PLAN.md stays `reviewed`. Set `Status: shipped` in PLAN.md and SPEC.md in that commit; the new commit's checks must be green again before the merge. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
+Make this commit only once step 3 is green, deploy previews and other required checks included; while any is red or pending, PLAN.md stays `reviewed`. Set `Status: shipped` in PLAN.md and SPEC.md in that commit; the new commit's checks must be green again before the merge. The record is part of getting ready to merge, so it is pushed before you ask: the user may merge on the host themselves the moment they say yes. Show CI status, review state, risk block; ask. Merge with `ship.merge` (`squash` by default, `merge` or `rebase`). With `pr: none` and a protected default branch, stop after the local merge: pushing it is the user's step (the guardrails refuse it); say so.
 
 ## 5. Deploy
 
