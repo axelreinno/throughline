@@ -17,7 +17,7 @@ description: Review a branch diff for spec conformance, drift from SPEC.md, miss
 
 ## 1. Fresh eyes
 
-With subagent support, give the review to a fresh subagent with only the diff, SPEC.md, PLAN.md, the ADRs, and `rules:`. Otherwise read the diff top to bottom as if someone else wrote it.
+With subagent support, give the review to a fresh subagent with only the diff, SPEC.md, PLAN.md, the ADRs, and `rules:`. Otherwise read the diff top to bottom as if someone else wrote it, write `Reviewer: self (no subagent available)` as the first line of `## Review`, and at the gate tell the user the review was not independent and offer one (a fresh session or a teammate).
 
 ## 2. Check, in order
 
@@ -28,7 +28,7 @@ First the size: a diff over `review.max_diff_lines` (default 400; lockfiles and 
 3. **ADRs**: run `python3 <scripts>/adr-check.py` (`<scripts>` is the throughline scripts folder named at session start, else `../throughline-workflow/scripts` from this skill's folder; never search the disk for it, and if it is missing say so and mark the ADR check unverified) for the candidate triggers, then judge: every real trigger has an `Accepted` ADR; nothing contradicts an `Accepted` ADR. Triggers the script cannot see by file (a new external service called over HTTP, a model change in code) are checked by reading the diff.
 4. **Rules**: every item in `rules:` holds for the diff; branch name and commit messages follow `git:`.
 5. **Correctness**: empty/null/max, concurrency, time zones, error paths, cleanup.
-6. **Security**: authz on every new access path, validation at trust boundaries, no secrets in code or logs, injection (SQL, shell, prompt), needless new dependencies.
+6. **Security**: authz on every new access path, validation at trust boundaries, no secrets in code or logs, no plain value stored as a CI secret (a user name, a public host or host key: the host masks that word in every log), injection (SQL, shell, prompt), needless new dependencies.
 7. **Data safety**: reversible migrations, backward compatible with the running version during deploy.
 8. **Simplicity**: re-implemented helpers, single-use abstractions, dead code.
 9. **Tests**: assert behaviour, would fail if the code broke, cover failure paths.

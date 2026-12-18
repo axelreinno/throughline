@@ -28,7 +28,7 @@ Commands from `.throughline/config.yml` if present; else detect from manifests a
    - **Mobile**: build each platform; run on simulator/emulator; flows marked for device checks; offline path if spec'd.
    - **AI app**: run evals; compare to the spec target and previous run; read every failed case; check latency/cost budget.
 
-Stop every process you started for these checks (servers, watchers) before moving on.
+A failure that may predate the change is checked on the default branch in a temporary worktree (`git worktree add`, removed afterwards), never by switching the working tree. Stop every process you started for these checks (servers, watchers) before moving on.
 
 ## 2. Check criteria one by one
 
