@@ -50,7 +50,9 @@ Done when every in-scope item maps to at least one AC and no rule or ADR is viol
 
 Reread the draft as the person who will implement it. Mark every place where two readings are possible (a vague quantity, an unnamed error case, an undefined term). Resolve each in one short round with the user, or record it as `A-n`. Items left open go to `## Open questions`; one is blocking only when a wrong guess could expose data, lose money, or force an irreversible change, otherwise it becomes an `A-n` with a default.
 
-Done when no AC can be read two ways.
+For work that runs on a server, in CI, or as another user: trace each step's actor and rights (which user, which permission, which secret) and check it against every limit the spec sets; a step that needs more than the spec grants is a contradiction, resolved now. Facts about an environment the repo cannot show (the server's login user and OS, what a provider gives) are asked, not assumed; when nobody can answer yet they become `A-n`, checked at first access.
+
+Done when no AC can be read two ways and no step needs rights the spec denies.
 
 ## 5. ADR check
 
@@ -71,4 +73,4 @@ On approval set SPEC.md `Status: spec-approved`, set each ADR to `Accepted` with
 
 ## Red flags
 
-Writing code or scaffolding · an AC with "works well" / "is fast" and no number · a number or vendor with no source tag · a new access path without 401 and 404 ACs · success that is only "the ACs pass" · asking what the repo or brief already answers · a new dependency or datastore in the design with no ADR (in a new repo, the whole stack) · more than 3 interview rounds.
+Writing code or scaffolding · an AC with "works well" / "is fast" and no number · a number or vendor with no source tag · a new access path without 401 and 404 ACs · success that is only "the ACs pass" · asking what the repo or brief already answers · a new dependency or datastore in the design with no ADR (in a new repo, the whole stack) · more than 3 interview rounds · a deploy step that needs root while the spec says the deploy user has none.
